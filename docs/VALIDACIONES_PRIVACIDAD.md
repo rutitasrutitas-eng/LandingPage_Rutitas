@@ -151,3 +151,19 @@ Estas referencias fueron entregadas dentro del paquete; Codex no las revisó com
 - https://support.google.com/googleplay/android-developer/answer/13327111 — enlace web de eliminación y mecanismo dentro de app.
 - https://legal.blablacar.com/es-mx/privacy-policy/ — categorías por comunidad/viajes.
 - https://privacycenter.didiglobal.com/MX/privacy-notice/e092a6655fadcc7f615083bd284e1a22/es_MX — referencia sector transporte; no copiar texto ni asumir tratamientos de DiDi.
+
+## Revalidación de consolas — LANDING-FINAL-001 (2026-11-30)
+
+Esta adenda registra observaciones posteriores, separadas de los informes históricos. Se revisó en modo lectura bajo la cuenta oficial de Rutitas cuando correspondía.
+
+| Superficie | Estado observado | Límite de lo que demuestra |
+|---|---|---|
+| Backend / Azure / Atlas | Se conserva el reporte previo de infraestructura: siete endpoints desplegados/verificados en Azure con MongoDB Atlas. | No se inspeccionaron los recursos ni tráfico de producción en esta actividad; la infraestructura y el contrato de endpoints no prueban tratamiento efectivo de datos personales ni disponibilidad pública. |
+| Android | El estado reportado/documentado continúa `DEMO_MODE=true`, con almacenamiento local de DEMO. | No se probaron llamadas reales Android→Backend. Viajes multiusuario/reservas siguen sin operación confirmada. |
+| Eliminación | El mecanismo remoto continúa pendiente/no operativo. | El correo no inicia el plazo de recuperación ni confirma identidad o eliminación. No hay endpoint/formulario público confirmado. |
+| GA4 | Propiedad 565238699 / flujo `G-MKN6YXXZ8Y`; retención usuario/eventos 2 meses; reset con nueva actividad apagado; Signals, datos de usuario, ads en 0/307 regiones, ubicación/dispositivo granular y medición mejorada apagados; ocultación de correo y 17 parámetros activa. | El flujo indicó que la recogida no está activada y no mostró datos recibidos. La Landing local y las variables del proyecto Vercel no contienen el ID real. La configuración no acredita ausencia de actividad histórica ni aprueba finalidad/base legal. |
+| Search Console | La cuenta oficial pudo consultar la propiedad `https://landing-page-rutitas.vercel.app/`; el panel mostraba `sitemap.xml` Correcto y una página indexada. | No se reenvió sitemap ni se solicitó indexación. La lectura del panel no revalidó método de verificación ni garantiza accesibilidad pública actual. |
+| Google Tag Manager | Contenedor `GTM-NFJDHQXM`; no hay etiquetas en el workspace y la pestaña Versiones indica que no existe ninguna versión. | No se publicó ni modificó el contenedor. La observación no equivale a auditoría de cada permiso del producto Google. |
+| Vercel | Plan Hobby, proyecto/repo correctos, `Only build production`; `Require Log In` y Standard Protection activos para dominios predeterminados; lista de variables del proyecto vacía. | La URL `.vercel.app` no fue verificada como accesible sin sesión. La consulta actual completa de Billing no estuvo disponible; no se afirma saldo total/cargos de la cuenta iguales a cero. |
+
+El proyecto no activa Analytics/GTM ni transmite eventos reales desde la Landing en esta revisión. Las páginas legales se mantienen como **BORRADOR NO RATIFICADO**. Antes de hacer pública la URL predeterminada de Vercel, la coordinación debe decidir sobre el bloqueo de `Require Log In`: desactivarlo reduce materialmente la protección de acceso y requiere autorización específica al momento de aplicar el cambio; alternativamente, debe elegir y validar un dominio público autorizado, su titularidad y costo.

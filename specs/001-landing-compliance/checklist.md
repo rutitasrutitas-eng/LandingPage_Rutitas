@@ -159,3 +159,16 @@
 - [ ] Ratificación humana/legal de carácter del responsable, tratamientos, finalidades/bases, proveedores/transferencias, retención, ARCO y aviso final.
 - [ ] Mark y Ame implementan/prueban eliminación remota; no se ofrece canal por email como operativo.
 - [ ] No merge, producción, GA4/GTM, cambios Vercel ni gastos adicionales en esta tarea.
+
+## LANDING-FINAL-001 — validación de entrega (2026-11-30)
+
+- [x] Se creó `feature/landing-final-001` desde `origin/main` actualizado; `LANDING_013.diff` y `evidence/` permanecen fuera del staging.
+- [x] El aviso candidato conserva «BORRADOR NO RATIFICADO», no publica domicilio y diferencia Backend reportado/desplegado de tratamiento efectivo, Android DEMO y funciones no operativas.
+- [x] GA4 reabierto en modo lectura bajo la cuenta oficial: retención evento/usuario 2 meses; reset, Signals, datos de usuario, personalización 0/307 regiones, ubicación/dispositivo granular y medición mejorada apagados; redacción de correo y 17 claves activa. Flujo sin recogida/datos; ID real no configurado localmente ni en variables Vercel.
+- [x] Search Console, cuenta oficial: panel muestra sitemap correcto y 1 página indexada; no se volvió a enviar sitemap ni se solicitó indexación.
+- [x] Vercel: equipo Hobby, repositorio correcto, `Only build production`, `Require Log In`/Standard Protection activos para dominios no personalizados, sin variables de entorno del proyecto. La URL `.vercel.app` no se ha verificado accesible públicamente sin sesión.
+- [x] `cross-spawn` transitivo de ESLint actualizado solo en `package-lock.json` de 7.0.6 a 7.1.2; `npm audit --audit-level=high` reporta 0. No se usa excepción de audit.
+- [ ] La consulta actual de facturación completa no está disponible; no afirmar que el gasto real total de la cuenta sea cero. Antes de un deployment, confirmar el gate económico en Vercel.
+- [ ] Publicación requiere identificar al responsable jurídico y completar/revisar tratamientos, finalidades, proveedores/transferencias, retención y procedimiento ARCO; revisión legal final y firma humana de riesgo residual.
+- [ ] Para que la URL de producción sea pública, coordinación debe autorizar en el momento el cambio de protección `Require Log In` (debilita el control de acceso) o definir un dominio público alternativo y su autorización/costo. No modificar protección ni desplegar en esta actividad.
+- [ ] Eliminación remota sigue no operativa; Android continúa DEMO; reservas y viajes multiusuario no se ofrecen.

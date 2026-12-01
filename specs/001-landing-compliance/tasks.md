@@ -13,6 +13,7 @@
 | T-009 | completado | Mejorar foco/modal y hacer páginas legales responsive. | Playwright teclado, rutas y anchos 320 px y móvil. |
 | T-010 | completado | Añadir lockfile y scripts de calidad mínimos. | `npm ci`, lint, typecheck, build, Vitest, Playwright y auditoría de dependencias. |
 | T-011 | completado | Añadir workflow GitHub Actions de PR, seguridad y evidencias. | YAML/JSON revisados; ejecución remota pendiente de GitHub. |
+| LFINAL-T-001 | en_progreso | Conciliar la candidata legal y SDD con las comprobaciones actuales de GA4, Search Console, Vercel, seguridad y costo; aplicar únicamente una corrección patch transitiva confirmada; preservar el domicilio fuera de publicación. | LP-REQ-033; cambios trazados en `docs/matriz-trazabilidad.md`; `npm ci`, pruebas locales, auditoría y reporte LANDING-FINAL-001. Merge/producción solo si los gates expresos quedan satisfechos. |
 | T-012 | completado | Cerrar memoria, trazabilidad, checklist y reporte final. | Revisión documental y del árbol Git sin commit/push. |
 | L5-T-001 | completado | Trazar cambios de presentación antes de editar interfaz. | LP-REQ-015–017 añadidos a `spec.md`/`plan.md` y enlazados en matriz. |
 | L5-T-002 | completado | Explicar propósito, funcionamiento y seguridad con estados precisos. | Pruebas de contenido; revisión Android/Backend y SHAs en `docs/REPORTE_LANDING_005.md`. |

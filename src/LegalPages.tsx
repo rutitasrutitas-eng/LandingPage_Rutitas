@@ -32,7 +32,7 @@ export function PrivacyPage() {
         <p className="legal-eyebrow">PRIVACIDAD EN RUTITAS</p>
         <h1>Aviso de privacidad</h1>
         <p className="legal-lead">Este borrador reúne los temas que el equipo debe completar y revisar con base en las prácticas reales de Rutitas antes de aprobar o publicar un aviso definitivo.</p>
-        <p className="legal-updated">Versión candidata: 25 de noviembre de 2026 · entrada en vigor pendiente de aprobación</p>
+        <p className="legal-updated">Versión candidata: 30 de noviembre de 2026 · entrada en vigor pendiente de aprobación</p>
 
         <section aria-labelledby="privacy-controller">
           <h2 id="privacy-controller">Responsable del tratamiento</h2>
@@ -73,11 +73,11 @@ export function PrivacyPage() {
         </section>
         <section aria-labelledby="privacy-third-parties">
           <h2 id="privacy-third-parties">Servicios de terceros</h2>
-          <p>Vercel aloja la Landing; Azure y MongoDB Atlas son infraestructura del Backend reportada por coordinación. La propiedad/flujo GA4 están configurados, pero no se recopilan eventos desde la Landing. Search Console está creada y pendiente de verificación publicada. Maps y Google Play siguen previstos o pendientes de confirmar como proveedores efectivos. Funciones, regiones, contratos y transferencias requieren confirmación.</p>
+          <p>Vercel aloja la Landing; Azure y MongoDB Atlas son infraestructura del Backend reportada por coordinación. La propiedad/flujo GA4 están configurados, pero la consola indica que la recogida web no está activada y no muestra datos recibidos. La cuenta oficial pudo consultar la propiedad de Search Console, cuyo panel mostraba el sitemap como Correcto y una página indexada; la consulta no revalidó el método técnico de titularidad. Maps y Google Play siguen previstos o pendientes de confirmar como proveedores efectivos. Funciones, regiones, contratos y transferencias requieren confirmación.</p>
         </section>
         <section aria-labelledby="privacy-analytics">
           <h2 id="privacy-analytics">Analítica y tecnologías similares</h2>
-          <p>La propiedad y el flujo GA4 están configurados, pero la Landing no tiene el ID de medición y no envía eventos. El código preparado exige aceptación expresa y permite revocación y nueva aceptación sin recarga; el ID real sigue desactivado y GTM no está habilitado. La revisión de retención, Google Signals, personalización publicitaria, datos proporcionados por usuarios y recopilación efectiva no quedó verificada. Search Console tiene una propiedad creada que aún requiere verificación publicada.</p>
+          <p>La propiedad y el flujo GA4 están configurados, pero la Landing no tiene el ID de medición y no envía eventos. El código preparado exige aceptación expresa y permite revocación y nueva aceptación sin recarga; el ID real sigue desactivado y GTM no está habilitado. En la consola revisada el 30 de noviembre de 2026, la retención de eventos y usuarios estaba en dos meses; el reinicio con actividad nueva, Google Signals, datos proporcionados por usuarios, personalización publicitaria en las 307 regiones, recogida granular de ubicación/dispositivo y medición mejorada estaban desactivados. La ocultación de correo y 17 claves de parámetros URL estaba activa. El flujo reportaba que la recogida no estaba activada y no mostraba datos. Esta configuración no ratifica el aviso ni confirma tratamientos efectivos. La cuenta oficial pudo consultar Search Console, que mostraba el sitemap como Correcto y una página indexada; no se repitió el envío ni se solicitó indexación.</p>
         </section>
         <div className="draft-notice draft-notice-bottom">Este texto sigue pendiente de revisión legal y validación del equipo. No lo uses como aviso definitivo.</div>
       </main>

@@ -412,3 +412,21 @@ La primera corrida dirigida encontró tres aserciones desactualizadas/accesibili
 | Transmisión y despliegue | Observación de consola | No se activó GA4/GTM, no se enviaron eventos reales, no se accedió a Vercel ni Search Console y no se inició despliegue. |
 
 Esta actualización supersede los estados **NO VERIFICADOS** de la consola GA4 registrados para el intento del 25-11-2026; esos registros son históricos. La comprobación no representa una prueba de recepción de datos, no prueba ausencia de tratamientos anteriores y no sustituye la aprobación legal. La retención de GA4 no ratifica la conservación general propuesta para otras superficies de Rutitas.
+
+## LANDING-FINAL-001 — cierre de revisión local (2026-11-30)
+
+| Control | Ejecución | Resultado real |
+|---|---|---|
+| Estado Git | `git fetch origin main`; inspección de rama/HEAD/status | Rama `feature/landing-final-001`, base `origin/main` y HEAD inicial `e869bd2283dca9d11b633de5b78ed30df31d72c0`. `evidence/` y `LANDING_013.diff` estaban sin seguimiento antes de la revisión y se excluyen. No hay cambios remotos publicados para esta actividad. |
+| Dependencia | `npm ci`; `npm ls cross-spawn --all`; `npm audit --json`; `npm audit --audit-level=high` | `cross-spawn` transitivo de ESLint pasó de 7.0.6 a 7.1.2 por corrección patch en el lockfile; `package.json` no cambió. Instalación limpia: 233 paquetes; audit reportó 0 vulnerabilidades. No se usó `--force`, downgrade ni excepción. El script de instalación de esbuild no se aprobó; no impidió build o pruebas. |
+| Unitarias | `npm run test` | 4 archivos; **24/24 aprobadas**, 0 fallidas. |
+| E2E | `npm run test:e2e` | **27 aprobadas, 7 omitidas, 0 fallidas** (34 casos). Las omisiones son las condiciones previstas por la suite, incluida la ruta sintética de GA4 fuera de esta ejecución general. No se cuentan como aprobadas. |
+| Calidad y build | `npm run lint`; `npm run typecheck`; `npm run build` | Los tres comandos terminaron con exit 0. Build Vite 6.4.5; 37 módulos. El ID GA real permanece vacío. |
+| SDD y headers | `npm run sdd:verify`; `npm run test:vercel-headers` | Ambos exit 0. SDD valida 30 documentos y la trazabilidad vigente. La prueba local valida cuatro rutas legales, valores `X-Robots-Tag` declarados, Home y rewrite SPA; no es una respuesta HTTP de Vercel. |
+| Formato y audit | `npm audit --audit-level=high`; `git diff --check`; `git diff --cached --check` | Audit 0 vulnerabilidades; ambos diff-check exit 0. Audit limpio no equivale a riesgo cero ni a aceptación humana. |
+| Lighthouse local | Lighthouse CLI 13.6.0 con Chromium instalado, contra `vite preview` local | Escritorio: Performance 100, Accessibility 100, Best Practices 100, SEO 100; LCP 0.6 s, CLS 0, TBT 0 ms. Móvil: 98/100/100/100; LCP 2.4 s, CLS 0, TBT 0 ms. JSON de laboratorio en `%TEMP%\rutitas-landing-final-001-desktop.json` y `...-mobile.json`; no son datos de usuarios ni Production. |
+| Escaneo de secretos | Gitleaks local | No ejecutado: CLI no está instalada. No se instaló herramienta. El workflow de GitHub incluye Gitleaks, pero no se ejecutó en el SHA de esta rama. |
+| Consolas | Edge / GA4, GSC, GTM, Vercel, solo lectura | Resultados actuales resumidos en `LANDING_FINAL_001.md`. No se emitieron eventos GA4, no se activó GTM, no hubo Preview/deployment ni cambio de configuración. |
+| CI / publicación | GitHub | No hay CI para esta rama hasta crear el PR. `gh` CLI no está instalada. Ningún commit o push de LANDING-FINAL-001 se había realizado al momento de esta evidencia. |
+
+Las capturas automatizadas refrescadas por Playwright permanecen en `evidence/landing-014/` sin seguimiento y no se añaden al commit por la excepción documentada. No se afirma validación manual de Firefox/WebKit ni conformidad WCAG completa.

@@ -40,9 +40,9 @@ export default function PrivacyRutitas() {
             <p className="pr-lead">Queremos que sepas qué información utiliza Rutitas, para qué la necesita y cómo puedes ejercer tus derechos.</p>
             <div className="pr-notice" role="status">
               <span className="pr-notice-dot" aria-hidden="true" />
-              <p><strong>Borrador no ratificado.</strong> Coordinación proporcionó la identidad y el domicilio indicados abajo para esta versión candidata. Aún deben confirmarse legalmente el carácter del responsable, los tratamientos efectivos, los proveedores y la aplicación de los plazos antes de usar este texto como aviso vigente.</p>
+              <p><strong>Borrador no ratificado.</strong> Coordinación comunicó una identidad candidata, cuyo carácter legal aún requiere ratificación. No se publica domicilio; su inclusión requiere autorización expresa. También deben confirmarse los tratamientos efectivos, los proveedores y la aplicación de los plazos antes de usar este texto como aviso vigente.</p>
             </div>
-            <p className="pr-version">Versión de trabajo: 25 de noviembre de 2026 · Entrada en vigor: pendiente de aprobación</p>
+            <p className="pr-version">Versión de trabajo: 30 de noviembre de 2026 · Entrada en vigor: pendiente de aprobación</p>
           </div>
         </div>
 
@@ -93,7 +93,7 @@ export default function PrivacyRutitas() {
               <span className="pr-section-num">05 / TERCEROS</span>
               <h2 id="h-compartir">Con quién podría compartirse</h2>
               <p>Vercel aloja esta Landing. El equipo reportó que Azure y MongoDB Atlas alojan la infraestructura del Backend, pero no se comprobó que ese servicio esté procesando datos personales de usuarios.</p>
-              <p>La cuenta de Google Analytics 4 está preparada para la Landing, pero el sitio no tiene configurado el ID de medición y no muestra datos recibidos. Google Tag Manager no tiene etiquetas publicadas. La propiedad de Google Search Console se creó para el sitio, pero no se ha verificado ni se confirmaron informes disponibles. Google indica que la recopilación para una propiedad puede empezar al añadirla, antes de verificarla.</p>
+              <p>La propiedad y el flujo de Google Analytics 4 están configurados, pero la consola indica que la recogida del flujo web no está activada y no muestra datos recibidos. En la revisión del 30 de noviembre de 2026, la cuenta oficial pudo consultar en Search Console la propiedad del sitio; el panel mostraba el sitemap como Correcto y una página indexada. Esta observación no vuelve pública la Landing ni acredita por sí sola el método de verificación o el tratamiento efectivo de datos.</p>
               <p>Google Maps Platform y Google Play se consideran servicios futuros o pendientes de confirmar. La disponibilidad de estos servicios no se debe inferir de su mención en este aviso.</p>
             </section>
 
@@ -130,8 +130,8 @@ export default function PrivacyRutitas() {
               <span className="pr-section-num">10 / SITIO WEB</span>
               <h2 id="h-analitica">Analítica y almacenamiento del navegador</h2>
               <p>La Landing no tiene configurado el ID de medición y no envía eventos a GA4. El código preparado solo cargaría la etiqueta tras el consentimiento afirmativo; permite rechazar o revocar la preferencia y, tras una nueva aceptación, reanudar la medición sin recargar. El ID real permanece desactivado y Google Tag Manager no está habilitado.</p>
-              <p>La propiedad de GA4 tiene desactivada la medición mejorada y guardada la ocultación de correo y de claves de parámetros URL. La revisión de retención de eventos, restablecimiento de actividad, Google Signals, personalización publicitaria y recopilación de datos proporcionados por usuarios no se completó en esta revisión. Si se autoriza en el futuro, los eventos preparados se limitan a vistas de página sin query y acciones generales; no incluyen texto libre ni identificadores personales. El proveedor puede recibir datos técnicos de conexión, dispositivo o navegador; las categorías, plazos y condiciones deben confirmarse antes de activar el servicio.</p>
-              <p>La propiedad de Search Console se creó para esta dirección, pero aún no está verificada. Google indica que la recopilación de datos de esa propiedad puede comenzar desde su creación; no se confirmó que Rutitas ya tenga informes disponibles.</p>
+              <p>En la consola de GA4 revisada el 30 de noviembre de 2026, la retención de eventos y de usuarios estaba en dos meses; el reinicio con actividad nueva, Google Signals, los datos proporcionados por usuarios, la personalización publicitaria en 307 regiones, la recogida granular de ubicación/dispositivo y la medición mejorada estaban desactivados. La ocultación de correo y 17 claves de parámetros URL estaba activa. El flujo web indicaba que la recogida no está activada y no mostraba datos recibidos. La Landing no tiene configurado el ID real. Si se autorizara en el futuro, los eventos preparados se limitarían a vistas de página sin query y acciones generales, sin texto libre ni identificadores personales. Estos controles describen la configuración observada; no aprueban un tratamiento ni sustituyen la revisión legal.</p>
+              <p>Search Console, consultada bajo la cuenta oficial, mostraba el sitemap como Correcto y una página indexada. La consulta del panel no revalidó el método técnico de titularidad. No se volvió a enviar el sitemap ni se solicitó indexación.</p>
             </section>
 
             <section id="cambios" aria-labelledby="h-cambios" className="pr-section">
