@@ -430,3 +430,16 @@ Esta actualización supersede los estados **NO VERIFICADOS** de la consola GA4 r
 | CI / publicación | GitHub | No hay CI para esta rama hasta crear el PR. `gh` CLI no está instalada. Ningún commit o push de LANDING-FINAL-001 se había realizado al momento de esta evidencia. |
 
 Las capturas automatizadas refrescadas por Playwright permanecen en `evidence/landing-014/` sin seguimiento y no se añaden al commit por la excepción documentada. No se afirma validación manual de Firefox/WebKit ni conformidad WCAG completa.
+
+### Actualización remota posterior al push — 2026-12-01
+
+La fila “CI / publicación” anterior es evidencia histórica del momento de la validación local y queda supersedida por esta actualización:
+
+| Control | Ejecución | Resultado observado |
+|---|---|---|
+| PR | GitHub PR [#19](https://github.com/rutitasrutitas-eng/LandingPage_Rutitas/pull/19) | Draft, rama `feature/landing-final-001` hacia `main`; commit `ddf6af17a48ace69fbc8b62085493f30218e3453`. |
+| GitHub Actions | Workflow [run 46586890383](https://github.com/rutitasrutitas-eng/LandingPage_Rutitas/actions/runs/46586890383), job `Verify landing page` | Estado `completed`, conclusión `success` en el SHA señalado. El workflow ejecuta los controles de Gitleaks, dependencias, SDD, lint, typecheck, build, Vitest, Playwright y npm audit definidos en `quality.yml`. No se atribuyen conteos de pruebas de CI que el resumen de ejecución no expuso. |
+| Check de Vercel en PR | Checks del PR #19 | `Vercel Preview Comments` pasó. El status de deployment fue `Canceled by Ignored Build Step`; el registro de Vercel quedó `CANCELED`, destino `null`, sin eventos de build observados. GitHub mostró `1 Skipped Deployment`. No hubo Preview compilada ni deployment de producción observado. |
+| Costos | Evidencia disponible para el proyecto | Plan Hobby observado previamente; no se observó build para este SHA ni hubo consumo de créditos de IA. La lectura completa de facturación no estuvo disponible, por lo que no se declara que el gasto total de la cuenta sea cero. |
+
+El PR sigue Draft. El éxito de CI no equivale a aprobación legal, aceptación del riesgo residual ni autorización para fusionar/publicar.

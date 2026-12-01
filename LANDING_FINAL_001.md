@@ -13,7 +13,7 @@
 
 **CIERRE TÉCNICO LOCAL: PASS CON BLOQUEOS DE RELEASE. Publicación en producción: BLOCKED.** La rama de trabajo parte del `main` remoto actual y conserva la historia de LANDING-004 a LANDING-021. La UI, las rutas legales, el consentimiento sintético, el SEO local y las pruebas disponibles pasan. El lockfile recibió una corrección patch transitiva y `npm audit` reporta cero vulnerabilidades en esta ejecución.
 
-No se afirma que la Landing sea públicamente accesible: Vercel `Require Log In`/Standard Protection sigue activo para los dominios predeterminados. La lectura completa actual de facturación no estuvo disponible, así que no se declara gasto total de la cuenta igual a cero. El aviso continúa **BORRADOR NO RATIFICADO**. No se activó GA4/GTM, no se emitieron eventos reales y no se inició Preview ni deployment.
+No se afirma que la Landing sea públicamente accesible: Vercel `Require Log In`/Standard Protection sigue activo para los dominios predeterminados. La lectura completa actual de facturación no estuvo disponible, así que no se declara gasto total de la cuenta igual a cero. El aviso continúa **BORRADOR NO RATIFICADO**. No se activó GA4/GTM ni se emitieron eventos reales. Tras el push se creó un registro de deployment cancelado por `Ignored Build Step`; la evidencia disponible indica que no se ejecutó un build ni se produjo una Preview lista.
 
 ## Estado inicial y cambios
 
@@ -78,7 +78,7 @@ La integración de código mantiene consentimiento afirmativo como requisito y l
 
 ## Vercel, acceso y costo
 
-Observado en modo lectura: equipo Hobby, proyecto `landing-page-rutitas`, repositorio `rutitasrutitas-eng/LandingPage_Rutitas`, `Only build production` guardado. `Require Log In` y Standard Protection están activos para los dominios predeterminados; no se observó dominio personalizado. La lista de variables del proyecto estaba vacía. No se inició deployment ni se alteró la configuración.
+Observado en modo lectura: equipo Hobby, proyecto `landing-page-rutitas`, repositorio `rutitasrutitas-eng/LandingPage_Rutitas`, `Only build production` guardado. `Require Log In` y Standard Protection están activos para los dominios predeterminados; no se observó dominio personalizado. La lista de variables del proyecto estaba vacía. No se alteró la configuración. Después del push, Vercel mostró un registro de deployment para la rama y el SHA de esta entrega con estado `CANCELED`, destino `null`; la consulta de eventos no mostró eventos de build. GitHub reportó `Canceled by Ignored Build Step` y el bot de Preview marcó `1 Skipped Deployment`. Esto es evidencia de build omitido, no de una Preview compilada ni una comprobación de consumo completo de la cuenta.
 
 El sitio no se verificó como accesible anónimamente en `https://landing-page-rutitas.vercel.app/`. Para hacer público ese dominio es necesario decidir sobre `Require Log In`. Desactivarlo debilita materialmente una protección de autenticación y requiere confirmación explícita en el momento de cambiarla. No se ejecutó ese cambio. Alternativamente, coordinación debe aportar un dominio público ya autorizado y confirmar su titularidad/costo.
 
@@ -104,9 +104,9 @@ Se excluyen del commit `evidence/`, `LANDING_013.diff` y cualquier archivo tempo
 
 ## GitHub y Preview
 
-**Al corte de creación de este informe:** SHA local `e869bd2283dca9d11b633de5b78ed30df31d72c0` antes de consolidar los cambios; no hay SHA final, URL de PR, Preview ni CI de LANDING-FINAL-001 todavía. El flujo `quality.yml` corre en pull request, incluye Gitleaks, `npm ci`, SDD, lint, typecheck, build, Vitest, Playwright, `npm audit` y artefactos; sus acciones están fijadas a SHA. No hay activador `push` en ese workflow.
+**Estado actualizado al 2026-12-01:** commit `ddf6af17a48ace69fbc8b62085493f30218e3453` publicado en `feature/landing-final-001`; PR Draft #19 hacia `main`: https://github.com/rutitasrutitas-eng/LandingPage_Rutitas/pull/19. El workflow `Quality and security checks` (run [46586890383](https://github.com/rutitasrutitas-eng/LandingPage_Rutitas/actions/runs/46586890383)) terminó `success` para ese SHA; el job `Verify landing page` concluyó exitosamente. Incluye Gitleaks, instalación limpia, SDD, lint, typecheck, build, Vitest, Playwright, `npm audit` y publicación de artefactos según `quality.yml`. El check `Vercel Preview Comments` pasó; el estado de deployment indicó `Canceled by Ignored Build Step`, sin eventos de build observados. El PR permanece Draft. El workflow `quality.yml` se activa en pull request y no tiene activador `push`.
 
-No se realizó commit/push/PR en este corte. La autorización de coordinación y la excepción SDD permiten una PR Draft/CI de esta rama, pero la publicación final sigue bloqueada por decisiones legales, acceso público de Vercel y confirmación completa del costo. Actualizar este reporte con la evidencia de CI después de que exista, sin marcar estado antes de verlo.
+La autorización y excepción SDD cubrieron commit, push, PR Draft y CI de esta rama. La publicación final sigue bloqueada por decisiones legales, acceso público de Vercel y confirmación completa del costo. No se hizo merge ni despliegue productivo.
 
 ## Bloqueos y siguiente paso
 
@@ -115,6 +115,6 @@ No se realizó commit/push/PR en este corte. La autorización de coordinación y
 3. Responsable humano debe aprobar el inventario/prácticas y ratificar legalmente el aviso. No se infiere de la autorización de trabajo.
 4. Una persona autorizada debe firmar aceptación informada del riesgo residual de dependencias/entorno; `npm audit` limpio no es riesgo cero.
 5. Obtener revisión técnica actual de integración Android/Backend y de eliminación antes de describir esos servicios como operativos.
-6. Ejecutar CI remoto y revisar Gitleaks y todos los checks para el SHA final.
+6. CI remoto para `ddf6af1` está PASS; antes de cerrar la revisión, confirmar los checks del último SHA si se actualiza la rama.
 
 **Solicitud consolidada de decisión humana:** aprobar el responsable/domicilio institucional publicable y el aviso con tratamientos reales; confirmar un canal ARCO/eliminación que opere; resolver `Require Log In` para el dominio de producción; confirmar las condiciones económicas antes de build/deploy productivo; y firmar la aceptación del riesgo residual. Hasta entonces: **NO APROBADA PARA PRODUCCIÓN**.
