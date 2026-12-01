@@ -179,6 +179,7 @@
 - [x] Deployment de `4c33a7f…`: `CANCELED`, target null, eventos de build vacíos. No hay Preview activa para probar su protección. Producción actual: `READY` desde `main` `e869bd2…`; la rama candidata no está desplegada.
 - [x] CI del PR #19 para `4c33a7f…` PASS (run 46587348017). El PR permanece Draft.
 - [x] CI del commit correctivo `4b0585f…` PASS (run 46592774063); Gitleaks y todos los pasos posteriores finalizaron success. El deployment Vercel ligado a este SHA fue omitido por `Only build production` (`CANCELED`, sin eventos de build); no hay Preview.
+- [x] CI más reciente del SHA documental `5ef347b…` PASS (run 46593510017). Vercel omitió la compilación de rama por `Ignored Build Step` (deployment cancelado, cero eventos de build).
 - [x] Prueba de consentimiento con ID sintético: E2E Chromium 1/1 y Vitest focal 5/5; solicitudes a proveedores bloqueadas o sintéticas, sin ID real.
 - [x] Lectura administrativa en Edge/sesión oficial (2026-12-01): Hobby Active, sin método de pago y sin facturas; AI Gateway $0.00 / Auto-reload Off; uso de 30 días debajo de las cuotas Hobby observadas; Priority projects y Microfrontends sin proyectos, Custom Environments 0, add-ons toggles apagados. API de cargos sigue `costs_not_found`, así que no certificar ledger total vacío ni cero gasto acumulado.
 - [ ] Coordinación debe confirmar que el uso universitario cumple las condiciones personales/no comerciales de Hobby. La evidencia no garantiza que uso futuro, cambios de plan/add-ons o servicios externos no generen cargos.
