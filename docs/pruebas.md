@@ -472,3 +472,25 @@ Los anteriores estados de “acceso público no probado”, “no CI” y “eco
 | Economía | Edge en sesión oficial; consulta de cargos por conector | Hobby activo, sin método de pago/facturas observadas; Usage bajo cuotas mostradas; AI Gateway $0.00/Auto-reload Off. El API de cargos devuelve `costs_not_found`; total histórico y costo futuro no quedan certificados. Falta confirmar compatibilidad del uso universitario con la restricción personal/no comercial de Hobby. |
 
 No se guardaron capturas nuevas de las pantallas de administración. La evidencia anterior de pruebas unitarias/e2e y Lighthouse sigue identificada como local; esta revalidación remota no vuelve a contar esas suites. El PR permanece Draft. Ratificación legal/ARCO, constancia humana de riesgo y elegibilidad Hobby faltan; no ejecutar GA4, Ready, merge ni producción hasta cerrarlos.
+
+### Cierre LANDING-FINAL-001 — reconciliación de gates, 2026-12-01
+
+| Validación documental | Resultado |
+|---|---|
+| Head y CI previo | SHA remoto `dd74b37f9e5ea99d6fa42236ebf901fa0eb78834`; GitHub Actions run `46595161348` `success` para el mismo SHA. No se inventa un conteo de tests que el resumen del run no expone aquí. |
+| Gitleaks | Excepción exacta cotejada con la línea histórica y los commits de corrección; línea contiene estados booleanos de protección Vercel, no una credencial. El run `46595161348` terminó `success`; la regla no está deshabilitada. |
+| Backend `main` | Lectura GitHub en `9b32a119defcea1b559ee201a178c032142e3415`; PR #7/#12/#13 y documentos actuales revisados. No se ejecutaron endpoints, servicios, tests nuevos de Backend ni consultas de datos. |
+| Términos Hobby | Términos oficiales revisados en línea: uso Hobby personal/no comercial. La elegibilidad del equipo universitario sigue sin respuesta oficial; la consulta se preparó, no se envió. |
+| Validación local tras estos cambios | Solo documentación/SDD. `npm run sdd:verify`: exit 0; 30 documentos, 36 requisitos LP-001 y trazabilidad verificados. `git diff --check` y `git diff --cached --check`: exit 0 tras corregir espacios finales; no había cambios staged. No se repiten suites de aplicación porque no se modificó código funcional. |
+
+Las conclusiones de aplicación continúan respaldadas por el CI del SHA indicado. Esta adenda no significa que se hayan vuelto a ejecutar Vitest, Playwright, build, npm audit, pruebas contra Backend o una Preview.
+# LANDING-FINAL-001 — actualización documental MAPS-001 — 2026-12-01
+
+Alcance: solo documentación/trazabilidad, sin cambios de React, pruebas, configuración, lockfile o dependencias.
+
+- `npm run sdd:verify`: PASS. Resultado real: 30 documentos, 36 requisitos 001, 14 requisitos 002, 8 requisitos 003 y 9 requisitos 004 con trazabilidad.
+- `git diff --check`: PASS.
+- `git diff --cached --check`: PASS (staging vacío al ejecutar).
+- No se volvieron a ejecutar Vitest, Playwright, lint, typecheck, build, audit ni Lighthouse: esta actualización no modifica código ni dependencias. Evidencia funcional previa sigue siendo la del head `dd74b37f9e5ea99d6fa42236ebf901fa0eb78834`, respaldada por GitHub Actions run `46595161348` (`success`); Vitest 24/24 y Playwright 27 aprobadas, 7 omitidas, 0 fallidas son las cifras ya registradas para la base validada, no nuevas ejecuciones en este corte.
+- Los merges Backend PR #19/#20 y Actions #91/#92 se consultaron directamente en GitHub. No se consultaron recursos Azure/Atlas ni se ejecutaron pruebas contra infraestructura.
+- Tras el commit/push autorizado de esta actualización documental, GitHub Actions debe ejecutar sobre el nuevo SHA; el resultado se anotará en el paquete de entrega, sin otro commit creado solo para copiar métricas históricas.

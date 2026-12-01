@@ -188,6 +188,19 @@
 - [ ] Mantener PR #19 Draft; no merge, GA4/GTM ni despliegue hasta cerrar gates.
 - [ ] Eliminación remota sigue no operativa; Android continúa DEMO; reservas y viajes multiusuario no se ofrecen.
 
+## LANDING-FINAL-001 — cierre de bloqueos documentales (2026-12-01)
+
+- [x] Constancia de riesgo actualizada al SHA `dd74b37f9e5ea99d6fa42236ebf901fa0eb78834` y CI `46595161348` (`success`); firma/decisión humana sigue pendiente.
+- [x] Excepción `.gitleaksignore` cotejada con el contenido del commit histórico: únicamente texto de configuración booleana, sin credencial; excepción exacta y no global; Gitleaks aprobó en el CI del head actual.
+- [x] Inventario Backend actualizado a `main` `9b32a119defcea1b559ee201a178c032142e3415`: DELETE-001 code merged (#7), contrato recurrente no implementado (#12), Maps mock (#13). Se distingue código de despliegue/uso público/tratamiento real.
+- [x] Hoja legal reducida a ratificaciones pendientes; identidad candidata y contacto `rutitas.rutitas@gmail.com` se registran como información ya proporcionada, sin solicitarlos de nuevo. El aviso sigue BORRADOR NO RATIFICADO.
+- [x] Términos Hobby actuales revisados: §4 limita uso a personal/no comercial. La elegibilidad del equipo/proyecto académico no queda resuelta por la pantalla Hobby ni por el uso dentro de cuotas; consulta exacta a soporte documentada, no enviada.
+- [ ] Mark debe reconciliar la SDD DELETE-001 que aún señala “no iniciado/no ejecutado” con el código fusionado, confirmar SHA/worker en Azure y si hubo tratamiento real (sin datos personales).
+- [ ] Confirmación de elegibilidad Hobby o respuesta escrita de soporte; aceptar solo si no requiere gasto/cambio de plan.
+- [ ] Ratificación legal final basada en tratamientos y proveedores comprobados.
+- [ ] Aceptación o rechazo humano firmada de la constancia de riesgo residual vigente.
+- [ ] Mantener PR #19 Draft, GA4/GTM inactivos, protecciones Vercel actuales y sin merge/producción hasta cumplir los gates.
+
 ### Continuación productiva condicional — 2026-12-01
 
 - [x] CI del head `0b6bb4413216e6c969af653bbee42491fe50c1cb` terminó `success` en run `46594135497`, incluidos Gitleaks, SDD, lint, typecheck, build, Vitest, Playwright y audit.
@@ -198,3 +211,14 @@
 - [ ] Ratificación del texto y tratamiento legal por persona responsable; el aviso sigue BORRADOR NO RATIFICADO y el canal ARCO/remoto no está operativo.
 - [ ] Firma humana de aceptación/rechazo del riesgo residual para el SHA evaluado; resultados CI/audit no significan riesgo cero.
 - [ ] GA4 real, Ready, merge y producción solo después de cerrar los gates anteriores; GTM permanece apagado.
+
+### Adenda de coordinación final — MAPS-001 / separación de tracks (2026-12-01)
+
+- [x] Verificado en GitHub: Backend PR #19 MAPS-001 merged (`e1ea487…`), CI #91 success; Backend PR #20 conciliación DELETE-001 merged (`7244b16…`), CI #92 success.
+- [x] Registrado por separado el reporte de coordinación sobre Azure/Atlas y siete endpoints técnicos. No se declaró que los SHA de esos PR estén desplegados, que todas las operaciones sean públicas o que exista procesamiento personal efectivo.
+- [x] Actualizados los documentos de privacidad: DELETE-001 en código y SDD reconciliada, pero worker/runtime/end-to-end no acreditados; `/eliminar-cuenta` sigue indicando que no está operativo.
+- [x] Separados LANDING-FINAL-001 (técnico/informativo), LANDING-LEGAL-001 (ratificación y ARCO) y LANDING-ANALYTICS-001 (activación real, mantenida apagada).
+- [ ] Coordinación confirma elegibilidad del proyecto académico bajo Hobby sin aceptar un plan/add-on; respuesta de soporte si persiste duda.
+- [ ] Responsable ratifica aviso, responsable/capacidad, tratamientos/finalidades, proveedores/transferencias, conservación/excepciones y ARCO operativo.
+- [ ] Persona autorizada completa o rechaza la constancia de riesgo residual; no se presume firma.
+- [ ] Mantener Landing PR #19 como Draft hasta cerrar estos gates. Sin GA4/GTM, cambios Vercel ni uso de créditos.

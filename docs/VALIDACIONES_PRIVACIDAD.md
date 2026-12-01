@@ -118,6 +118,54 @@ Coordinación comunicó identidad para la candidata pública. Por instrucción v
 
 La revisión normativa consultó el texto vigente publicado por la Cámara de Diputados. La candidata no afirma cumplimiento ni constituye asesoría legal.
 
+## Cotejo inicial del Backend `main` — LANDING-FINAL-001 (2026-12-01; supersedido parcialmente)
+
+Consulta de solo lectura a GitHub. Rama `main` observada en `9b32a119defcea1b559ee201a178c032142e3415`. Esto es evidencia de historial/código fuente; no se consultaron Azure, MongoDB Atlas, logs, datos de usuarios ni endpoints de producción.
+
+| Cambio integrado | Evidencia en GitHub | Qué permite afirmar | Qué no demuestra |
+|---|---|---|---|
+| PR #7 `feat(backend): Durable account deletion DELETE-001`, merge `071b9484e50fcc227c2f91c346754c711d8c121e`, head `b1edfca0a27081f17edb01943d9dbeb9d7c00b9b` | Código y pruebas de eliminación programada en PR; descripción reporta CI Run #66 con 4/4 jobs y 184/184 resultados combinados, sin despliegue. | Hay una implementación de eliminación durable integrada a Backend `main`; el PR documenta suspensión, recuperación/cancelación y worker restringido por configuración/entorno. | No confirma que Azure ejecute este SHA, que el worker esté habilitado, que la API esté expuesta, que Mark/Ame hayan realizado prueba end-to-end en el entorno real, ni que se hayan eliminado datos reales. |
+| PR #12 `docs(recurring): contract reconciliation and DEC-09 evidence`, merge `e354111ed2d5500e54d2ca39c329d950d7b56d23`, head `41ce2b8965524085b19c4928f99bd761d90bb5b5` | Solo artefactos/documentos SDD y OpenAPI candidato v0.3. El cuerpo dice Gate SDD-1 no aprobado, escenarios oficiales `NOT_RUN`, sin implementación, migraciones, HTTP/MongoDB ni despliegue. | Hay un contrato/propuesta de 14 operaciones de salidas recurrentes y reservas. | No existe evidencia de endpoints de reservas/viajes funcionales o utilizables. No anunciar la propuesta como función del producto. |
+| PR #13 `feat(maps): implement isolated MAPS-001 mock API`, merge `9b32a119defcea1b559ee201a178c032142e3415`, head `85d5b5bee39454306793f4dd388cbbc96771526b` | Controlador de mapas y `MockMapsProvider`; el cuerpo especifica proveedor simulado, sin consumo Azure Maps, datos reales ni despliegue productivo; GitHub Actions figuraba pendiente de verificación en la descripción del PR. | Código de API de mapas mock integrado a `main`; sus resultados son simulados. | No demuestra un proveedor Google Maps/Azure Maps real, ubicaciones/trayectos de usuarios ni servicio público activo. |
+
+### Distinciones vigentes para el aviso
+
+- **Código en `main`:** el Backend incluye los cambios fusionados anteriores además del contrato histórico de identidad/rutas. Es disponibilidad de código fuente.
+- **Infraestructura:** Azure y MongoDB Atlas fueron reportados como entorno desplegado por coordinación/infraestructura. Esta revisión no verificó el deployment actual, SHA, worker, conectividad, disponibilidad, tráfico o logs.
+- **Funciones públicas:** no se verificó que el público pueda usar la API; Landing sigue informativa. Android se mantiene `DEMO_MODE=true` según el último cotejo de cliente registrado, sin llamadas reales acreditadas.
+- **Tratamiento efectivo:** NO VERIFICADO. Ni código, merge, configuración de proveedor ni reporte de despliegue prueban por sí mismos que se hayan recibido/procesado datos personales.
+- **Eliminación:** el código DELETE-001 integrado es un avance nuevo y debe reconocerse. Sin embargo, `specs/014-backend-delete-001/spec.md`, `tasks.md` y `docs/BACKEND_DELETE_001.md` que siguen en `main` continúan declarando `implementación no iniciada`/`verificación no ejecutada` y mantienen gates pendientes. Esta contradicción requiere reconciliación de Mark; además, falta confirmar despliegue y prueba funcional autorizada antes de cambiar la página pública.
+
+Las fuentes del corte inicial son [Backend main](https://github.com/rutitasrutitas-eng/Rutitas_BackEnd/commit/9b32a119defcea1b559ee201a178c032142e3415), [PR #7](https://github.com/rutitasrutitas-eng/Rutitas_BackEnd/pull/7), [PR #12](https://github.com/rutitasrutitas-eng/Rutitas_BackEnd/pull/12) y [PR #13](https://github.com/rutitasrutitas-eng/Rutitas_BackEnd/pull/13). La subsección siguiente actualiza lo que cambió después, sin borrar el corte histórico.
+
+## Actualización verificada de MAPS-001 y DELETE-001 — 2026-12-01
+
+Consulta de GitHub realizada en esta continuación. Los merges y checks se verificaron directamente; la aceptación de Ulises y el estado de infraestructura Azure/Atlas son información entregada por coordinación, no una inspección directa de esos servicios.
+
+| Evidencia vigente | Verificado | Límite de la evidencia |
+|---|---|---|
+| Backend PR #19, head `8ff109592274c6e5ac90de6a133a7927ff3c66a2`, merge `e1ea487d99df923a6ff01ccb372e1e9c9cc668cd` | `merged`; Actions run #91 (`46687584860`) `success`. El PR modifica el logging global para recuperar observabilidad y sanitiza eventos/campos definidos en su cambio. | No demuestra despliegue de ese SHA en Azure, operación de Maps real ni certificación integral de privacidad. La prueba local 303/303 es reportada en el cuerpo del PR/coordinación, no repetida aquí. |
+| Backend PR #20, head `48bd70dd4711808b96b7f506f3089732668aa4af`, merge `7244b1698dcc6c18c1b260599ef452b21ffd26c7` | `merged`; Actions run #92 (`46689921787`) `success`. Ocho documentos concilian DELETE-001 con el código integrado por PR #7 e inventarían datos modelados. | Los documentos dicen que el worker está deshabilitado por defecto/restringido a Testing, despliegue Azure/Atlas no comprobado y aceptación integral NO-GO; no equivale a eliminar cuentas en producción. |
+| Estado informado por coordinación/infraestructura | Azure Container App + MongoDB Atlas reportados como desplegados/verificados; siete endpoints técnicos reportados. | No consultamos Azure/Atlas ni verificamos SHA del contenedor, rutas expuestas, telemetría, datos, ni solicitudes de usuarios en esta continuación. |
+
+### Estados que deben mantenerse separados
+
+- **Código disponible:** Backend `main` integra autenticación/perfil/rutas, DELETE-001, MAPS mock y documentos conciliados; el contrato recurrente sigue siendo propuesta, sin operación confirmada.
+- **Infraestructura reportada:** Azure y Atlas, con siete endpoints, según coordinación/infraestructura. No atribuir el código fusionado actual al contenedor sin correlación de SHA/imagen.
+- **Funcionalidad utilizable por público:** no verificada. Los 401 sin credenciales son solo evidencia de conectividad y rechazo anónimo; no prueban flujos completos.
+- **Android:** `DEMO_MODE=true` reportado; no hay prueba Android→Backend real. Viajes/reservas multiusuario no están operativos.
+- **Datos personales reales:** desconocido/no verificado. El inventario de código muestra categorías potenciales; no acredita documentos existentes ni ausencia de tratamiento.
+- **Eliminación:** la implementación DELETE-001 está en código; el worker está apagado por defecto en la SDD actualizada, las pruebas Android–Backend siguen NOT_RUN y no existe validación end-to-end de entorno real. Mantener `/eliminar-cuenta` como no operativa.
+- **MAPS:** el cambio de logging conserva observabilidad con saneamiento específico. MAPS mock está aislado por configuración; no hay Azure Maps/Google Maps real acreditado.
+
+La página de privacidad candidata ya expresa que el equipo reporta el Backend desplegado con siete endpoints, a la vez que aclara que no se ha confirmado acceso público ni tratamiento personal efectivo. No cambiar ese texto a “sin Backend” ni a “servicio completamente operativo”. No divulgar identificadores internos de recursos en el sitio público.
+
+### Próximas confirmaciones técnicas específicas
+
+Mark/infraestructura debe comunicar (sin PII, tokens, valores de configuración ni capturas de datos): SHA/versión de imagen realmente activa, inventario de operaciones efectivamente desplegadas, estado del worker, evidencia de prueba funcional autorizada y si existen categorías de datos personales reales procesadas. Si no existe esa evidencia, mantener esos ítems NO VERIFICADOS; no pedir una redacción/deploy nuevo únicamente para completar esta Landing.
+
+Se intentó solicitar a Mark esta conciliación mediante comentario de solo contexto en el PR #7; GitHub rechazó la operación con `403 Resource not accessible by integration`. No se intentó eludir el permiso. La solicitud concreta, sin datos personales ni secretos, queda para que coordinación la transmita por el canal aprobado.
+
 ## Auditoría de dependencias — actualización del 2026-11-17
 
 > **Nota posterior (LANDING-017, 2026-11-19):** las cifras y el estado del advisory descritos en esta sección corresponden exclusivamente a la consulta del 2026-11-17. GitHub retiró `GHSA-fc5q-39xc-vjpf` el 2026-11-18 como no problema de seguridad; `npm audit --json` local del 2026-11-19 reportó 0 vulnerabilidades. Se conserva la evidencia histórica sin mantener este advisory como riesgo activo. El árbol de herramientas aún contiene `picomatch@4.0.7`; revisar el audit de CI por otros avisos.
@@ -166,4 +214,17 @@ Esta adenda registra observaciones posteriores, separadas de los informes histó
 | Google Tag Manager | Contenedor `GTM-NFJDHQXM`; no hay etiquetas en el workspace y la pestaña Versiones indica que no existe ninguna versión. | No se publicó ni modificó el contenedor. La observación no equivale a auditoría de cada permiso del producto Google. |
 | Vercel | Plan Hobby, proyecto/repo correctos, `Only build production`; `Require Log In` y Standard Protection activos para dominios predeterminados; lista de variables del proyecto vacía. | La URL `.vercel.app` no fue verificada como accesible sin sesión. La consulta actual completa de Billing no estuvo disponible; no se afirma saldo total/cargos de la cuenta iguales a cero. |
 
-El proyecto no activa Analytics/GTM ni transmite eventos reales desde la Landing en esta revisión. Las páginas legales se mantienen como **BORRADOR NO RATIFICADO**. Antes de hacer pública la URL predeterminada de Vercel, la coordinación debe decidir sobre el bloqueo de `Require Log In`: desactivarlo reduce materialmente la protección de acceso y requiere autorización específica al momento de aplicar el cambio; alternativamente, debe elegir y validar un dominio público autorizado, su titularidad y costo.
+El proyecto no activa Analytics/GTM ni transmite eventos reales desde la Landing en esta revisión. Las páginas legales se mantienen como **BORRADOR NO RATIFICADO**. La nota sobre `Require Log In` y falta de acceso público corresponde a la observación histórica del 30-11 y queda supersedida por la prueba anónima HTTP 200 del 01-12; no se modificó protección.
+
+## Corte final MAPS-001 / DELETE-001 — 2026-12-01
+
+Esta adenda es el estado más reciente de Backend revisado para LANDING-FINAL-001; las fechas anteriores se conservan como evidencia histórica.
+
+- GitHub confirma Backend PR #19 MAPS-001 merged: head `8ff109592274c6e5ac90de6a133a7927ff3c66a2`, merge `e1ea487d99df923a6ff01ccb372e1e9c9cc668cd`, CI run #91 (`46687584860`) `success`. El PR elimina la supresión global de logging y aplica sanitización de eventos/campos definidos. No equivale a certificación de privacidad integral ni despliegue Azure. La aceptación favorable de Ulises la reportó coordinación; no se encontró en el timeline como review de GitHub.
+- GitHub confirma Backend PR #20 de conciliación DELETE-001 merged: head `48bd70dd4711808b96b7f506f3089732668aa4af`, merge `7244b1698dcc6c18c1b260599ef452b21ffd26c7`, CI run #92 (`46689921787`) `success`. Backend main ahora apunta a `7244b1698dcc6c18c1b260599ef452b21ffd26c7`. La SDD reconcilia el código fusionado mediante PR #7; su estado integral sigue NO-GO, worker apagado por defecto/restringido a Testing, 28 escenarios Android–Backend `NOT_RUN` y estado Azure/Atlas no verificado en ese reporte.
+- Coordinación/infraestructura reporta Azure + MongoDB Atlas desplegados/verificados y siete endpoints técnicos. No se consultaron Azure/Atlas, ni se correlacionó el runtime con los merges, ni se revisaron tráfico/datos. Los siete endpoints son inventario reportado; el acceso real de usuarios no está confirmado. Una respuesta 401 anónima solo acredita una respuesta protegida, no el flujo completo.
+- **Tratamiento efectivo de datos personales:** no verificado, no “inexistente”. El código/documentación describe categorías posibles, pero no prueba que estén presentes ni que nunca se hayan procesado datos reales.
+- **Android:** `DEMO_MODE=true` según estado de coordinación; no hay integración Android–Backend real acreditada. Viajes y reservas multiusuario no operativos.
+- **Eliminación:** implementación DELETE-001 en código y documentación conciliada; worker/runtime y prueba de extremo a extremo no acreditados. La página pública `/eliminar-cuenta` permanece informativa y debe decir que el mecanismo remoto no está operativo.
+- **MAPS:** mock restringido a configuración de prueba; no hay proveedor real de mapas acreditado.
+- Tracks independientes: LANDING-FINAL-001 (cierre técnico/informativo); LANDING-LEGAL-001 (ratificación legal y operación ARCO); LANDING-ANALYTICS-001 (activación y validación real de GA4). GA4 ID real y GTM siguen inactivos. Mantener aviso **BORRADOR NO RATIFICADO**.

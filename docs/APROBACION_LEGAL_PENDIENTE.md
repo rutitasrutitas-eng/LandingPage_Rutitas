@@ -1,78 +1,43 @@
-# Aprobación legal y de eliminación pendiente
+# Decisiones legales pendientes — LANDING-FINAL-001
 
-**Estado:** PENDIENTE DE REVISIÓN DEL RESPONSABLE. Este archivo es una lista interna; no es aviso legal y no constituye aprobación.
+**Estado:** pendiente de revisión y ratificación humana. Este documento es una hoja interna; no constituye aprobación ni aviso legal definitivo.
+**Corte técnico inicial:** 2026-12-01. La subsección de actualización al final registra el estado posterior de Backend; no usar el SHA histórico como head vigente.
 
-Antes de publicar `/privacidad` como aviso definitivo, la persona responsable debe confirmar y aprobar cada rubro con base en las prácticas reales de Rutitas:
+## Información ya proporcionada — no volver a solicitar
 
-- [x] Coordinación proporcionó una identidad candidata. El carácter jurídico y el régimen aplicable requieren ratificación legal. La instrucción vigente prohíbe publicar el domicilio personal; se omite de la candidata y los artefactos.
-- [x] Coordinación confirmó `rutitas.rutitas@gmail.com` como contacto oficial y que el Equipo de Rutitas atenderá conjuntamente los mensajes. Falta aprobar el procedimiento operativo de derechos, designar formalmente quién los tramita y confirmar su adecuación legal.
-- [ ] Datos personales que realmente recopila la app y la landing; origen, categorías y obligatoriedad.
-- [ ] Revisar por separado los datos que procesa la Landing, los datos locales de Android DEMO y cualquier dato que realmente llegue a la API desplegada.
-- [ ] Verificar de forma independiente si la API recibió/procesó datos de personas usuarias y cuáles; el reporte de despliegue de infraestructura no prueba tratamiento efectivo.
-- [ ] Finalidades reales y base legal aplicable para cada tratamiento.
-- [ ] Si, cuándo y cómo se utiliza ubicación precisa o aproximada; permisos y controles disponibles.
-- [ ] Si se solicitan documentos de conductores; tipos de documentos, personal autorizado, finalidad y salvaguardas existentes.
-- [ ] Ratificar el informe de infraestructura: siete endpoints Backend reportados en Azure con MongoDB Atlas; confirmar los proveedores efectivos, funciones, ubicaciones, contratos, encargados/subencargados y transferencias asociadas a datos reales.
-- [ ] Confirmar por separado el estado de Vercel, Google Analytics/Tag Manager, Google Maps Platform y Google Play; no inferir activación por el código o por estar previstos.
-- [ ] Sistemas, ubicación de almacenamiento, accesos y medidas técnicas/organizativas que estén implantadas y verificadas.
-- [ ] Plazos reales de conservación por categoría, criterios de eliminación y excepciones justificadas.
-- [ ] Ratificar o ajustar la conservación prevista de hasta 2 meses por categoría y punto inicial; mantenerla separada de los 7 días de recuperación previstos para una eliminación solicitada.
-- [ ] Aprobar e implementar el procedimiento ARCO propuesto en `LANDING_021_PRIVACIDAD_ARCO.md`, designar formalmente persona/departamento responsable, identidad segura, registro/seguimiento, requisitos y respuesta. Correo no acredita identidad ni habilita eliminación de cuenta.
-- [ ] Fecha de entrada en vigor/actualización y ciclo de revisión del aviso.
+- Coordinación ya comunicó la identidad candidata del responsable y autorizó incorporar esa identidad en la candidata. Debe ratificarse su **carácter legal/capacidad**; no se vuelve a pedir el dato de identidad.
+- El contacto oficial ya confirmado es `rutitas.rutitas@gmail.com`; el **Equipo de Rutitas** atenderá conjuntamente los mensajes y se recomienda asignar una persona responsable por caso. No se vuelve a pedir el correo.
+- La conservación general de hasta **dos meses** y la eliminación programada con **siete días de recuperación**, contados solo después de que Backend confirme una solicitud validada, son decisiones de coordinación para el borrador. Su aplicación a categorías concretas, respaldos y excepciones aún requiere validación técnica/legal.
+- El presupuesto adicional autorizado continúa en **$0 MXN**. Esta decisión no modifica los términos de terceros.
 
-Antes de publicar `/eliminar-cuenta` como canal de cumplimiento, el equipo debe confirmar:
+El domicilio personal ya se comunicó con anterioridad, pero la instrucción vigente de `AGENTS.md` para esta rama ordena no publicarlo ni replicarlo sin autorización expresa vigente específica. Por ello se omite de este documento y de las páginas. No se solicita nuevamente el domicilio: solo queda por decidir si se autoriza su publicación en la versión pública o se utilizará un domicilio institucional apropiado, si la revisión legal determina que debe publicarse.
 
-- [ ] Existe un mecanismo real y seguro para iniciar la eliminación, disponible desde fuera de la app cuando la tienda lo requiera.
-- [ ] Método para verificar la titularidad de la cuenta sin pedir credenciales ni más datos de los necesarios.
-- [ ] Datos que se borrarán, plazo operativo, sistemas incluidos y confirmación que recibirá la persona titular.
-- [ ] Datos que podrían conservarse por obligación o motivo legítimo, justificación, acceso y plazo de retención.
-- [ ] Contacto/canal atendido, responsables, tiempos de respuesta y procedimiento de escalamiento.
-- [ ] Prueba end-to-end del proceso en un entorno controlado, evidencia de auditoría y manejo seguro de fallas.
-- [ ] Aprobación del texto por la persona responsable del tratamiento y el equipo académico/legal.
+## Ratificaciones concretas todavía requeridas
 
-## Analítica y tienda
+1. **Responsable del tratamiento.** Confirmar que la identidad candidata ya comunicada es quien asumirá legalmente la responsabilidad, su carácter/representación y el texto público definitivo. «Equipo de Rutitas» describe la coordinación operativa y no sustituye por sí mismo la identificación jurídica.
+2. **Tratamientos por superficie y finalidades.** Ratificar, usando evidencia del equipo, qué datos efectivamente procesa cada superficie y para qué: Landing, Android DEMO, Backend y Analytics. Confirmar si el Backend ha recibido datos reales de usuarios. La presencia de código en `main` o el reporte de infraestructura no responde esto.
+3. **Proveedores y transferencias efectivos.** Confirmar función, región/ubicación, contrato/encargo, subproveedores y transferencias de cada proveedor que trate datos reales. Vercel aloja la Landing; coordinación reporta Backend en Azure/Atlas, con siete endpoints técnicos, pero el SHA activo y el tratamiento personal efectivo no están verificados; GA4 está configurado pero sin medición de la Landing; GTM no tiene etiquetas/versiones publicadas observadas; MAPS mock no demuestra uso de mapas real. Search Console y Google Play deben describirse según su función real, sin presentarlos como procesadores de datos de la app si no corresponde.
+4. **Conservación y eliminación.** Aprobar el plazo general previsto de hasta dos meses por categoría, desde qué evento se cuenta, retención de copias/respaldos y excepciones justificadas. Mantenerlo separado del período de recuperación de siete días. El código DELETE-001 está integrado y su documentación SDD fue conciliada en Backend PR #20; ello no acredita worker activo, despliegue con SHA identificable ni validación funcional end-to-end. La eliminación remota no debe anunciarse como disponible hasta que exista esa evidencia.
+5. **Derechos y canal ARCO.** Formalizar el flujo atendido por el equipo: persona asignada por solicitud, acuse/seguimiento, método proporcional de verificación de identidad, plazo/respuesta, escalamiento y salvaguardas. El buzón está confirmado, pero el procedimiento todavía no se considera habilitado. Un correo no prueba identidad ni inicia la baja.
+6. **Revisión legal final.** La persona responsable o asesoría competente debe validar el texto, régimen aplicable, derechos, transferencias, plazos, excepciones, fecha de vigencia y publicación del domicilio. Hasta entonces, conservar «BORRADOR NO RATIFICADO».
 
-- [x] Coordinación confirmó la propiedad GA4 `565238699`, flujo `G-MKN6YXXZ8Y`, y la cuenta oficial como Administradora efectiva. El 2026-11-30 se reabrieron y verificaron retención de eventos/usuario de 2 meses, reinicio con actividad nueva desactivado, Signals y datos proporcionados por usuarios desactivados, personalización publicitaria en 0/307 regiones, recogida granular de ubicación/dispositivo desactivada, medición mejorada desactivada y ocultación de correo/17 claves URL activa. El flujo indica que la recogida no está activada y no muestra datos recibidos. Esta configuración no equivale a aprobación del tratamiento ni del aviso.
-- [ ] Ratificar propósito, base legal, información técnica que pueda recibir Google, retención y texto de consentimiento antes de configurar el ID real en producción. Actualmente no hay Measurement ID en la Landing ni datos recibidos.
-- [ ] Antes de cualquier activación, confirmar que estos controles técnicos cumplen la decisión legal y de producto: aunque los estados se verificaron en GA4 el 2026-11-26, la consola y código no determinan por sí mismos las finalidades, base jurídica, proveedores/transferencias ni conservación de otros sistemas. No habilitar el ID real hasta aprobación legal y autorización separada.
-- [ ] Cuando exista autorización legal y activación aprobada, comprobar opt-in, revocación, ausencia de PII y eventos esperados en Tag Assistant/GA4 Realtime; no se ejecutó esta validación real.
-- [x] Search Console URL-prefix `https://landing-page-rutitas.vercel.app/` consultado bajo la cuenta oficial el 2026-11-30. El panel mostró `sitemap.xml` como Correcto, una página descubierta y una página indexada; no se volvió a enviar sitemap ni se solicitó indexación. La lectura no revalidó el método técnico de titularidad.
-- [ ] Equipo entrega la URL pública de Google Play que corresponde a Rutitas; validar ficha, enlace y QR en Preview.
+## Estado técnico que limita las afirmaciones públicas
 
-## Ratificaciones humanas pendientes para el aviso
+- **Landing:** página informativa sin formulario de cuenta. La verificación pública observada corresponde al contenido de `main`, no al candidato del PR #19.
+- **Android:** la última configuración de producto registrada mantiene `DEMO_MODE=true`; sus ejemplos locales no prueban transmisión a Backend.
+- **Backend:** GitHub confirma PR #19 MAPS-001 fusionado (CI #91 success) y PR #20 con conciliación DELETE-001 fusionado (CI #92 success), además de PR #7 DELETE-001 y PR #13 MAPS mock. Coordinación reporta infraestructura desplegada/verificada en Azure/Atlas y siete endpoints. Esta actividad no inspeccionó Azure/Atlas: SHA runtime, operaciones completas disponibles al público, worker y tratamiento real permanecen NO VERIFICADOS.
+- **Reservas/viajes recurrentes:** PR #12 añadió una propuesta contractual marcada no implementada/no desplegada; no anunciarlos como funcionalidad.
+- **Eliminación remota:** PR #20 ya reconcilió la documentación con el código DELETE-001 integrado. La propia documentación vigente conserva aceptación integral NO-GO, worker deshabilitado por defecto/restringido a Testing y despliegue/validación real pendientes. `/eliminar-cuenta` debe seguir diciendo que el mecanismo remoto no está operativo.
+- **GA4/GTM:** controles de privacidad de la propiedad observados y reportados el 2026-11-26; el flujo indicaba que la recogida no estaba activada, el ID real está vacío en la Landing y no se observó versión/tag publicado en GTM. Mantener ambos inactivos hasta aprobación legal separada.
 
-- [ ] Confirmar la identidad legal completa, carácter y régimen aplicable del responsable; confirmar de forma expresa si el domicilio personal puede publicarse y cuál domicilio debe constar. El domicilio se omite de esta rama mientras no exista esa autorización. «Equipo de Rutitas» es responsable operativo, no entidad jurídica por sí misma.
-- [ ] Ratificar el inventario y las finalidades por superficie: Landing, Android `DEMO_MODE=true` y Backend. Confirmar de forma independiente si existen datos de usuarios en el Backend desplegado; la existencia de siete endpoints no lo demuestra.
-- [ ] Confirmar proveedores efectivos y sus funciones, condiciones, regiones y transferencias: Vercel; GA4 (propiedad configurada, sin colección desde la Landing); Azure/MongoDB Atlas (despliegue reportado, tratamiento de datos no verificado); Search Console (cuenta oficial accedió al panel; sitemap Correcto y 1 página indexada según la consola); Maps/Play (uso efectivo pendiente).
-- [ ] Ratificar la conservación prevista de hasta 2 meses por categorías, punto inicial y excepciones; mantenerla distinta de los 7 días de recuperación que solo iniciarían tras confirmación del Backend.
-- [ ] Aprobar procedimiento y plazos ARCO y designar formalmente quien los atienda. Confirmar método de verificación de identidad, seguimiento y cumplimiento de plazos. El correo oficial no inicia eliminación ni verifica identidad; la eliminación remota permanece no operativa.
-- [ ] Obtener revisión legal final y autorización humana explícita antes de retirar «BORRADOR NO RATIFICADO» o publicar aviso definitivo.
+## Constancia de decisión
 
-**Regla de cierre:** no quitar los marcadores ni marcar ningún checkbox como aprobado hasta que la persona responsable confirme la información. No pegar secretos, credenciales, identificadores privados o datos personales en este documento.
+La coordinación debe responder a los seis puntos anteriores, referenciando evidencia operacional en los puntos 2–5. No marcar aprobación por inferencia a partir de CI, código fusionado, contratos o reportes históricos. El aviso permanece **BORRADOR NO RATIFICADO** hasta la ratificación legal final.
 
-## Solicitud única de ratificación final — LANDING-FINAL-001 (2026-12-01)
+## Ratificaciones humanas consolidadas — actualización 2026-12-01
 
-La candidata pública debe permanecer como borrador hasta que la persona responsable complete las decisiones que siguen. Para evitar aprobación tácita, marque una respuesta por punto y corrija el texto candidato si hace falta.
+Datos ya comunicados y no solicitados de nuevo: identidad candidata del responsable, contacto oficial, operación conjunta del correo por Equipo de Rutitas, conservación general prevista de hasta dos meses, recuperación de siete días tras confirmación válida de Backend, Android DEMO y presupuesto adicional autorizado de $0 MXN.
 
-### Texto candidato exacto para la página
+Solo se requiere decidir/confirmar: (1) capacidad jurídica y texto de responsable; (2) si el domicilio debe constar y cuál domicilio institucional/legal publicable corresponde —el domicilio personal no se replica en esta rama sin autorización pública específica—; (3) tratamientos/finalidades y datos efectivamente procesados por Landing, Android y Backend, incluyendo si existen usuarios/datos reales; (4) proveedores, contratos/subencargados y transferencias efectivas; (5) base/consentimientos y retenciones/excepciones/backups por categoría; (6) aprobación legal del texto y fecha de vigencia; (7) asignación de responsable por solicitud y aprobación/operación del flujo ARCO. El canal no queda operativo por confirmar el correo: requiere instrucciones, verificación proporcional, folio, seguimiento, plazos y prueba del procedimiento.
 
-> **Responsable y contacto.** El responsable del tratamiento es **[NOMBRE LEGAL COMPLETO DE LA PERSONA O ENTIDAD]**, que actúa en calidad de **[CARÁCTER JURÍDICO / REPRESENTACIÓN]**, con domicilio en **[DOMICILIO INSTITUCIONAL AUTORIZADO PARA PUBLICACIÓN]**. El Equipo de Rutitas coordina la operación del proyecto. Para asuntos de privacidad: rutitas.rutitas@gmail.com.
->
-> **Qué ocurre en cada superficie.** La Landing Page presenta información del proyecto y no ofrece registro ni formularios de cuenta. El Measurement ID real de GA4 no está configurado en producción; por ello el sitio no inicia medición de GA4. Vercel sirve los archivos del sitio; los tipos y plazos de cualquier dato técnico generado por la infraestructura deben confirmarse con el responsable. Android está en modo DEMO y los datos de ejemplo examinados se almacenan localmente en el dispositivo; no se confirmó que se transmitan al Backend. Infraestructura reportó el Backend desplegado en Azure con MongoDB Atlas y siete endpoints técnicos; no existe evidencia suficiente en esta revisión para afirmar que el público los usa o que procesan datos personales reales. Reservas, viajes multiusuario y eliminación remota de cuentas no están operativos.
->
-> **Analítica opcional.** La propiedad y el flujo GA4 están configurados en Google, con controles de retención de dos meses y opciones publicitarias desactivadas, pero la consola no mostraba datos recibidos y la Landing no tiene configurado el Measurement ID real. Si Rutitas decidiera activar esa medición, deberá actualizar este aviso antes de hacerlo y solicitar consentimiento afirmativo, con opción de rechazo y revocación. No se declara aquí un tratamiento de GA4 activo.
->
-> **Solicitudes de privacidad.** El Equipo de Rutitas puede contactarse en rutitas.rutitas@gmail.com. El correo no acredita por sí solo identidad ni inicia la eliminación de una cuenta. El procedimiento operativo de solicitudes, su verificación proporcional y seguimiento se publicará cuando esté formalmente aprobado y habilitado. La eliminación remota sigue pendiente; Android DEMO solo permite borrar información local del dispositivo. El plazo futuro de recuperación de siete días comenzaría únicamente después de que el Backend confirmara una solicitud válida.
-
-Este texto no puede convertirse en aviso definitivo hasta completar el domicilio legal/publicable, precisar inventario y tratamiento, proveedores/transferencias, finalidades y bases aplicables, conservación por categoría y procedimiento ARCO. Debe aprobarlo la persona o entidad responsable y pasar revisión legal final.
-
-### Confirmaciones que debe proporcionar coordinación en una respuesta
-
-1. **Responsable legal y domicilio:** ¿el responsable es una persona física o una entidad? Indique denominación/nombre legal completo, carácter con que decide el tratamiento y representación aplicable. Indique el domicilio institucional que puede publicarse. Si no hay domicilio institucional, confirme que no se autoriza publicar el personal y determine con asesoría legal la dirección válida que exige el aviso.
-2. **Tratamiento real, por superficie:** para Landing, Android DEMO y Backend, confirme qué categorías de datos se recaban/generan, si se transmiten y almacenan, para qué propósito y bajo qué base/consentimiento. Adjunte evidencia operativa del Backend (rutas usadas, registros/telemetría revisados por Mark/Ame); el despliegue de endpoints no basta. Confirme también si Vercel procesa registros técnicos de visitantes y su política de retención aplicable.
-3. **Proveedores efectivos:** confirme qué servicios procesan datos en realidad (Vercel, Azure, MongoDB Atlas, GA4, Search Console, Google Maps Platform, Google Play u otros), su función, región, encargados/subencargados y transferencias internacionales. Distinga Search Console de la analítica de visitantes.
-4. **Finalidades y conservación:** ratifique las finalidades por categoría/superficie y el fundamento aplicable. Confirme si “hasta 2 meses” es plazo vigente o solo propuesta, desde qué evento corre por categoría, qué excepciones legales existen y cómo se purgan respaldos. Este plazo no sustituye los siete días de recuperación de una eliminación solicitada.
-5. **ARCO y eliminación:** confirme que el buzón oficial está efectivamente monitoreado, quién aprueba formalmente la atención, quién asigna folio y responsable por solicitud, cómo se verificará identidad de modo proporcional y seguro, cómo se dará seguimiento/escalamiento y quién responderá dentro de los plazos legales. Confirme que la eliminación remota continúa no operativa hasta las pruebas de Mark/Ame. El flujo propuesto debe alinearse con el artículo 31 de la LFPDPPP vigente y su revisión legal.
-6. **Ratificación final:** confirme el texto candidato anterior tal como está o devuelva correcciones concretas; indique la fecha de entrada en vigor únicamente después de la revisión legal. La ratificación técnica de SDD no equivale a esta decisión.
-
-Referencia primaria de plazo: artículos 15 y 31 de la [LFPDPPP publicada por la Cámara de Diputados](https://www.diputados.gob.mx/LeyesBiblio/pdf/LFPDPPP.pdf). El artículo 31 establece como regla que la determinación se comunique en un máximo de veinte días y, si procede, se haga efectiva dentro de los quince días siguientes; permite una ampliación por un periodo igual cuando las circunstancias lo justifiquen. La aplicación al caso concreto debe confirmarla asesoría legal.
+Los estados de entrega son independientes: **LANDING-FINAL-001** cierra lo técnico/informativo; **LANDING-LEGAL-001** mantiene el aviso y ARCO pendientes; **LANDING-ANALYTICS-001** mantiene GA4/GTM inactivos. La analítica no bloquea la primera publicación informativa si permanece apagada, sujeto a la ratificación legal necesaria para publicar cualquier aviso aplicable.
