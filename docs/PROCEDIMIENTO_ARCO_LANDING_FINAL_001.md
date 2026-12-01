@@ -1,8 +1,8 @@
 # Procedimiento ARCO propuesto — LANDING-FINAL-001
 
-**Estado: PROPUESTA INTERNA PARA RATIFICACIÓN — NO HABILITADA NI OPERATIVA.**
+**Estado: DISEÑO PRELIMINAR ACEPTADO POR COORDINACIÓN — NO HABILITADO NI OPERATIVO.** La aceptación escrita de coordinación consta en esta conversación (2026-12-01); no se requiere firma física. Esta decisión no sustituye revisión legal ni validación operativa.
 
-Responsabilidad operativa propuesta: Coordinación de Rutitas recibe y distribuye las solicitudes; el Equipo de Rutitas las atiende conjuntamente. Se recomienda asignar una persona responsable (dueña del caso) por solicitud. Mark, Ame y el equipo técnico apoyan en la localización, rectificación, restricción o eliminación técnica que haya sido autorizada. Esta propuesta no convierte el correo en un canal habilitado ni prueba identidad.
+Responsabilidad operativa: coordinación confirma que asume la operación; el Equipo de Rutitas atenderá conjuntamente los mensajes y asignará una persona responsable (dueña del caso) por solicitud. Mark, Ame y el equipo técnico apoyan en la localización, rectificación, restricción o eliminación técnica que haya sido autorizada. Esta decisión no convierte el correo en un canal habilitado ni prueba identidad.
 
 Canal de contacto comunicado: `rutitas.rutitas@gmail.com`. Las páginas públicas deben decir únicamente «Equipo de Rutitas» y mostrar el correo oficial. No pedir contraseñas, tokens, códigos de autenticación ni documentos de identidad innecesarios por correo ordinario. No usar datos reales en el ejercicio de escritorio.
 
@@ -95,4 +95,4 @@ Folio: `[FOLIO]`. Equipo de Rutitas.
 | Respuesta limitada a la evidencia y reconocimiento de datos no verificados | PASS |
 | Canal de correo autenticado, método seguro de identidad, repositorio de expedientes, plazos aplicables y capacidad de resolver contra sistemas reales | NOT TESTED; requieren aprobación y preparación operativa |
 
-Este resultado acredita únicamente que el guion documental incluye esos controles. No habilita el canal ni sustituye una prueba operativa autorizada y firmada por coordinación.
+Este resultado acredita únicamente que el guion documental incluye esos controles. Coordinación acepta el diseño preliminar por escrito. Para habilitarlo aún debe validar el buzón, asignación/seguimiento, método seguro de verificación, almacenamiento restringido, cómputo de plazos, escalamiento y respuesta operativa mediante una prueba ficticia conducida por coordinación. La prueba de escritorio de Codex no prueba el proceso real.

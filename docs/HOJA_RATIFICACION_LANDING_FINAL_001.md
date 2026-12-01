@@ -1,8 +1,8 @@
-# Hoja única de ratificación humana — LANDING-FINAL-001
+# Registro único de decisiones humanas — LANDING-FINAL-001
 
-**Estado:** pendiente de decisiones y firmas; completar por la persona con autoridad. La aceptación técnica del cierre LANDING-FINAL-001 ya está registrada y no se reabre aquí. Esta hoja no constituye asesoría ni aprobación legal por Codex.
+**Estado:** decisiones pendientes registradas; la aceptación técnica del cierre LANDING-FINAL-001 ya está registrada y no se reabre aquí. Esta hoja no constituye asesoría ni aprobación legal por Codex. No se requiere firma física: una aprobación escrita y verificable de coordinación basta para decisiones internas; registrar fecha, autor/rol, decisión y referencia.
 
-Instrucción: marcar una opción, indicar evidencia cuando se solicite y firmar solo quien tenga autoridad. No marcar por inferencia.
+Instrucción: registrar estado y referencia a la decisión escrita, con evidencia cuando aplique. No marcar por inferencia ni usar este registro para sustituir obligaciones externas.
 
 | Decisión | Propuesta para ratificar | Acepto | Rechazo / ajuste y evidencia |
 |---|---|---|---|
@@ -12,10 +12,10 @@ Instrucción: marcar una opción, indicar evidencia cuando se solicite y firmar 
 | Tratamientos y finalidades | Validar por separado Landing, Android DEMO y Backend. La infraestructura se reporta desplegada; el tratamiento efectivo de datos personales no está acreditado. Precisar categorías, finalidades, base aplicable y si se han recibido datos reales. | ☐ | |
 | Proveedores y transferencias | Ratificar cuáles proveedores tratan datos efectivamente, su función, ubicación, subencargados/contratos y transferencias. Azure/Atlas se describen abajo como reporte de infraestructura, no como prueba de procesamiento; Vercel aloja la Landing según evidencia previa. GA4/GTM permanecen apagados. | ☐ | |
 | Conservación y excepciones | Confirmar el previsto “hasta dos meses” por categoría/evento; separar el periodo de recuperación de siete días (solo tras solicitud válida confirmada por Backend); definir excepciones legales, bloqueos y tratamiento de respaldos. | ☐ | |
-| Procedimiento ARCO | Ratificar coordinación como responsable operativo propuesto, asignar una persona por solicitud, aprobar método proporcional y canal seguro de verificación, folio/seguimiento y respuesta. El procedimiento y sus plantillas son propuesta; el correo no acredita identidad. | ☐ | |
+| Procedimiento ARCO | Coordinación acepta por escrito la responsabilidad operativa y el diseño preliminar. Próximos pasos: validar buzón, asignación, seguimiento, verificación proporcional segura y prueba ficticia. Sigue no habilitado; el correo no acredita identidad. | Aceptado preliminarmente por coordinación, conversación 2026-12-01 | Validación operativa pendiente |
 | Eliminación remota | Mantener sin afirmar operación. Habilitar comunicación pública únicamente después de evidencia de Android+Backend: solicitud válida confirmada, bloqueo, cancelación, eliminación, excepciones/backups y prueba integral. | ☐ | |
 | Aviso de privacidad | Tras decisiones anteriores, aprobar texto y fecha de vigencia mediante revisión legal competente. Hasta entonces: BORRADOR NO RATIFICADO. | ☐ | |
-| Riesgo técnico residual | Aceptar o rechazar la constancia por separado. Se refiere al código evaluado en `dd74b37f9e5ea99d6fa42236ebf901fa0eb78834`; CI #50 corrió en el commit documental posterior `24d6b1b0c1456fdbf8c96ad5b340b34b592c4790`, sin cambios funcionales. CI verde y `npm audit` sin hallazgos no significan riesgo cero. | ☐ | |
+| Riesgo técnico residual | Coordinación aceptó por escrito, en LANDING-RELEASE-001 (2026-12-01), el riesgo técnico descrito para el código evaluado en `dd74b37f9e5ea99d6fa42236ebf901fa0eb78834`, con CI #51 en el commit documental `003ab9119c12c81910330b1fc483ef5268125299`. CI verde y `npm audit` sin hallazgos no significan riesgo cero. No equivale a aprobación legal ni autorización de publicación. | Aceptado por escrito, 2026-12-01 | Referencia: esta conversación |
 
 ## Hechos técnicos adjuntos para ratificación factual
 
@@ -24,14 +24,14 @@ Instrucción: marcar una opción, indicar evidencia cuando se solicite y firmar 
 - Backend `main` observado en `7244b1698dcc6c18c1b260599ef452b21ffd26c7`; PR #19 MAPS y #20 conciliación DELETE fusionados/CI exitoso. El worker de eliminación sigue apagado por defecto y restringido a Testing en el código revisado; no existe evidencia de eliminación remota operativa.
 - La coordinación debe ratificar si el reporte de infraestructura puede usarse en el aviso, junto con las categorías y finalidades reales. Android sigue DEMO; reservas/viajes multiusuario no operativos confirmados. GA4/GTM apagados.
 
-## Decisión y firmas
+## Decisiones escritas por registrar
 
-Decisión de elegibilidad Hobby: ☐ Confirmada ☐ Rechazada ☐ Pendiente. Evidencia/respuesta: `________________________`.
+Decisión de elegibilidad Hobby: ☐ Confirmada ☐ Rechazada ☐ Pendiente. Referencia a consulta/respuesta: `________________________`.
 
-Aviso: ☐ Ratificado ☐ Requiere cambios ☐ Pendiente de asesoría legal. Fecha de vigencia autorizada: `____________`.
+Aviso: ☐ Ratificado ☐ Requiere cambios ☐ Pendiente de asesoría legal. No ratificar hasta resolver aplicabilidad, responsable, domicilio publicable y tratamientos. Fecha de vigencia autorizada: `____________`.
 
-Riesgo residual: ☐ Aceptado ☐ Rechazado ☐ Pendiente. SHA técnico: `dd74b37f9e5ea99d6fa42236ebf901fa0eb78834`. SHA del CI #50: `24d6b1b0c1456fdbf8c96ad5b340b34b592c4790`.
+Riesgo residual: **Aceptado por escrito** por coordinación el 2026-12-01, para código `dd74b37f9e5ea99d6fa42236ebf901fa0eb78834` y CI #51 SHA `003ab9119c12c81910330b1fc483ef5268125299`. Aceptación técnica solamente; aviso, Hobby y release conservan sus gates.
 
-Nombre/cargo de quien decide: `________________________________`  Firma: `________________`  Fecha: `____________`.
+Autor/rol verificable: `________________________`  Fecha/hora y zona: `________________`  Canal/referencia: `________________`.
 
-La publicación productiva y la activación de GA4/GTM requieren sus autorizaciones separadas; esta hoja no las concede automáticamente.
+La publicación productiva y la activación de GA4/GTM requieren sus autorizaciones separadas; esta hoja no las concede automáticamente. La aprobación escrita reduce formalidad interna, no la evidencia necesaria para obligaciones legales o de Google Play.

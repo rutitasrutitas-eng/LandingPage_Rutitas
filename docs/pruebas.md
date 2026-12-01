@@ -494,3 +494,13 @@ Alcance: solo documentación/trazabilidad, sin cambios de React, pruebas, config
 - No se volvieron a ejecutar Vitest, Playwright, lint, typecheck, build, audit ni Lighthouse: esta actualización no modifica código ni dependencias. Evidencia funcional previa sigue siendo la del head `dd74b37f9e5ea99d6fa42236ebf901fa0eb78834`, respaldada por GitHub Actions run `46595161348` (`success`); Vitest 24/24 y Playwright 27 aprobadas, 7 omitidas, 0 fallidas son las cifras ya registradas para la base validada, no nuevas ejecuciones en este corte.
 - Los merges Backend PR #19/#20 y Actions #91/#92 se consultaron directamente en GitHub. No se consultaron recursos Azure/Atlas ni se ejecutaron pruebas contra infraestructura.
 - Tras el commit/push autorizado de esta actualización documental, GitHub Actions debe ejecutar sobre el nuevo SHA; el resultado se anotará en el paquete de entrega, sin otro commit creado solo para copiar métricas históricas.
+
+## LANDING-RELEASE-001 — observación de Vercel y Search Console (2026-12-01)
+
+Esta es evidencia de inspección visual de solo lectura, no una prueba automatizada de la aplicación:
+
+- Vercel: equipo `rutitasrutitas-8977`, proyecto `landing-page-rutitas`, plan Hobby. Billing mostró ausencia de método de pago y facturas. AI Gateway mostró `$0.00` y Auto-reload Off. Usage (30 días): storage 64.62 MB/10 GB; CDN 1.5K/1M; transferencia 55.92 MB/100 GB. Los valores están dentro de cuotas mostradas, no constituyen límite monetario duro ni garantía de costo futuro; la API de cargos había respondido `costs_not_found`.
+- Configuración de proyecto: repo `rutitasrutitas-eng/LandingPage_Rutitas`, Production Branch `main`, Ignored Build Step `Only build production`, Standard Protection y Require Log In. No se cambió configuración ni se inició deployment.
+- Search Console, propiedad URL-prefix oficial: `/sitemap.xml` en estado Correcto, enviado 2026-11-26, leído 2026-11-28, una URL descubierta; vista general muestra una URL indexada. No se solicitó indexación en esta revisión.
+- Evidencia visual: observación y transcripción de la UI autenticada; no se guardó captura sanitizada como archivo.
+- Pruebas de aplicación: no se repitieron lint, typecheck, Vitest, Playwright, build, npm audit o Lighthouse porque el delta es exclusivamente documental. La aceptación ARCO continúa siendo un ejercicio de escritorio; no se envió correo ni se completó prueba operativa del buzón.

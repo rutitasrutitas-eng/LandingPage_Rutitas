@@ -14,7 +14,7 @@
 - [x] Scripts de calidad y pruebas ejecutados; resultados en `docs/pruebas.md`.
 - [x] Workflow de Pull Request definido con permisos mínimos y artefactos; falta su ejecución en GitHub y exigir el check en protección de rama.
 - [x] Auditoría npm ejecutada; el escaneo Gitleaks local no se pudo ejecutar y está configurado en CI.
-- [x] Constitución permanece `PENDIENTE_RATIFICACION`.
+- [x] Estado al checklist inicial (2026-11-05): Constitución `PENDIENTE_RATIFICACION`; coordinación la ratificó técnicamente el 2026-11-25, conservando sus principios.
 - [x] No se hicieron commits, push, cambios remotos de Vercel ni despliegue productivo.
 
 ## LANDING-005 — presentación (verificado localmente)
@@ -198,7 +198,7 @@
 - [ ] Mark debe reconciliar la SDD DELETE-001 que aún señala “no iniciado/no ejecutado” con el código fusionado, confirmar SHA/worker en Azure y si hubo tratamiento real (sin datos personales).
 - [ ] Confirmación de elegibilidad Hobby o respuesta escrita de soporte; aceptar solo si no requiere gasto/cambio de plan.
 - [ ] Ratificación legal final basada en tratamientos y proveedores comprobados.
-- [ ] Aceptación o rechazo humano firmada de la constancia de riesgo residual vigente.
+- [ ] Aceptación o rechazo escrito y verificable de coordinación para la constancia de riesgo residual vigente.
 - [ ] Mantener PR #19 Draft, GA4/GTM inactivos, protecciones Vercel actuales y sin merge/producción hasta cumplir los gates.
 
 ### Continuación productiva condicional — 2026-12-01
@@ -220,7 +220,7 @@
 - [x] Separados LANDING-FINAL-001 (técnico/informativo), LANDING-LEGAL-001 (ratificación y ARCO) y LANDING-ANALYTICS-001 (activación real, mantenida apagada).
 - [ ] Coordinación confirma elegibilidad del proyecto académico bajo Hobby sin aceptar un plan/add-on; respuesta de soporte si persiste duda.
 - [ ] Responsable ratifica aviso, responsable/capacidad, tratamientos/finalidades, proveedores/transferencias, conservación/excepciones y ARCO operativo.
-- [ ] Persona autorizada completa o rechaza la constancia de riesgo residual; no se presume firma.
+- [x] Coordinación aceptó por escrito el riesgo técnico residual en LANDING-RELEASE-001 (2026-12-01); aceptación no equivale a riesgo cero, aprobación legal ni autorización de release.
 - [ ] Mantener Landing PR #19 como Draft hasta cerrar estos gates. Sin GA4/GTM, cambios Vercel ni uso de créditos.
 
 ### Continuación administrativa — LANDING-FINAL-001 (2026-12-01)
@@ -228,8 +228,19 @@
 - [x] Preparar la consulta Hobby y registrar el bloqueo: sesión de ayuda mostraba otra cuenta; términos limitan tickets Hobby a facturación/login; sin caso ni respuesta. Canal recomendado: foro comunitario con cuenta oficial.
 - [x] Documentar flujo ARCO, cuatro plantillas y recorrido de escritorio enteramente ficticio; pruebas operativas de canal/identidad/producción NO EJECUTADAS; estado NO HABILITADO.
 - [x] Incorporar reporte Ulises (Azure West US 2, Atlas AWS `us-east-1`, backups inactivos según última evidencia, imagen `v1` del 2026-11-19) y sus límites; SHA runtime y hechos operacionales de Mark aún pendientes.
-- [x] Actualizar constancia de riesgo: código `dd74b37…`, CI #50 `46696294771` en commit documental `24d6b1b…`; no hay firma humana.
+- [x] Actualizar constancia de riesgo: código `dd74b37…`, CI #51 `46704372665` en commit documental `003ab91…`; coordinación aceptó por escrito el riesgo técnico acotado en LANDING-RELEASE-001 (2026-12-01), sin equivalencia a riesgo cero ni aprobación legal.
 - [x] Consolidar decisiones en hoja única; no repetir identidad/contacto ni divulgar domicilio particular.
 - [ ] Coordinación envía la consulta por foro oficial y registra respuesta; elegibilidad Hobby sigue no verificada.
 - [ ] Mark confirma únicamente SHA/runtime, categorías/finalidades y estados efectivos pendientes; sin investigación general nueva.
-- [ ] Ratificación legal/ARCO y aceptación/rechazo firmado del riesgo. PR #19 queda Draft; GA4/GTM apagados y producción sin autorizar.
+- [ ] Ratificación legal y validación operativa ARCO. La aceptación escrita del riesgo técnico acotado está registrada y no significa riesgo cero. PR #19 queda Draft; GA4/GTM apagados y producción sin autorizar.
+
+### Ajuste de alcance académico — LANDING-FINAL-001 (2026-12-01)
+
+- [x] Registrar decisión escrita de coordinación: proyecto universitario sin finalidad comercial prevista y sin mantenimiento postentrega.
+- [x] Reemplazar firma física/formalización empresarial interna por evidencia escrita y verificable de coordinación; no bajar las exigencias técnicas, funcionales, de pruebas, seguridad o SDD.
+- [x] Registrar coordinación como responsable operativo ARCO y aceptación del diseño preliminar; canal, asignación/seguimiento, verificación segura y prueba de coordinación aún pendientes antes de habilitarlo.
+- [x] Separar obligaciones legales/políticas externas condicionales de aprobaciones internas; no presumir exención académica, no publicar domicilio particular.
+- [x] Preparar estrategia de cierre y eliminación futura de datos en la matriz existente; no se borraron datos ni se alteró infraestructura.
+- [ ] Consulta Hobby por Vercel Community; respuesta pendiente. Aviso/legal final pendiente; la constancia de riesgo residual fue aceptada por escrito con alcance técnico acotado.
+- [x] Observación de solo lectura 2026-12-01: Hobby, configuración del proyecto y uso dentro de las cuotas visibles; Search Console indica sitemap Correcto y una URL indexada. No garantiza costo futuro ni confirma elegibilidad contractual.
+- [ ] Solicitar confirmación de elegibilidad Hobby solo después de aprobación humana; completar bajo coordinación la prueba operativa ARCO. El ejercicio de escritorio no habilita el canal.
