@@ -228,3 +228,28 @@ Esta adenda es el estado más reciente de Backend revisado para LANDING-FINAL-00
 - **Eliminación:** implementación DELETE-001 en código y documentación conciliada; worker/runtime y prueba de extremo a extremo no acreditados. La página pública `/eliminar-cuenta` permanece informativa y debe decir que el mecanismo remoto no está operativo.
 - **MAPS:** mock restringido a configuración de prueba; no hay proveedor real de mapas acreditado.
 - Tracks independientes: LANDING-FINAL-001 (cierre técnico/informativo); LANDING-LEGAL-001 (ratificación legal y operación ARCO); LANDING-ANALYTICS-001 (activación y validación real de GA4). GA4 ID real y GTM siguen inactivos. Mantener aviso **BORRADOR NO RATIFICADO**.
+
+## Reporte de infraestructura comunicado por Ulises — actualización 2026-12-01
+
+Esta sección registra información posterior comunicada por infraestructura y la separa de las verificaciones de GitHub/producción realizadas por Landing. No implica una inspección directa de Azure o Atlas en esta actividad.
+
+| Elemento | Dato reportado | Límite y evidencia pendiente |
+|---|---|---|
+| Azure | Azure Container Apps, región West US 2; servicio reportado como desplegado y verificado. | No se inspeccionó el portal ni se cotejó configuración, logs o tráfico. No se obtuvo SHA Git del contenedor en ejecución. |
+| Imagen | `rutitas-backend:v1`, creada 2026-11-19; digest SHA-256 `4e14e03e9281b20e684f7602e3924fe6ecffbb419d2aa13cec9dcae2d02c741a`. | Dato del informe de infraestructura; no demuestra que la revisión actual de Backend main sea la imagen activa. |
+| MongoDB Atlas | M0 Free; proveedor cloud AWS, región Northern Virginia `us-east-1`; MongoDB 8.0.39; replica set de tres nodos. | Según la última evidencia reportada, backups estaban inactivos. Se requiere confirmación actual de configuración y decisión sobre respaldo/recuperación; no se consultó Atlas ni se leyeron datos. |
+| Endpoints | Infraestructura reportó siete endpoints técnicos. Prueba limitada informada: tres GET sin autenticación devolvieron 401; Swagger/OpenAPI devolvieron 404. | 401 demuestra rechazo de esa solicitud anónima; 404 no prueba inexistencia de contrato. No se acreditan escenarios autenticados completos, disponibilidad pública funcional ni tratamiento real. |
+| Datos personales | Tratamiento efectivo, categorías, finalidades y existencia de usuarios reales: **NO VERIFICADOS**. | Requiere respuesta factual de Mark y evidencia proporcional; no inferir “no hay tratamiento”. No se hizo investigación general nueva. |
+| Eliminación | Backend main incluye implementación y conciliación documental DELETE-001; GitHub confirma PR #20 merged y CI #92 success. Worker apagado por defecto y restringido a Testing en el código revisado. | Sin correlación del runtime, habilitación, prueba end-to-end ni evidencia de datos/respaldos purgados. Eliminación remota no operativa a efectos de comunicación pública. |
+
+### Consolidación de Mark pendiente, acotada
+
+Se espera de Mark únicamente el dato definitivo que no se desprende del código/GitHub y es necesario para la ratificación: SHA Git ligado a la imagen desplegada (si existe); inventario de los siete endpoints en el runtime; categorías y finalidades de datos efectivamente tratados; si hay datos reales; estado operativo de DELETE-001; reglas de retención, cancelación y excepciones; y evidencia autorizada de la política de respaldos. Los PR abiertos Draft no se tratan como funcionalidades integradas o desplegadas. No se ha contactado a Mark en esta actividad.
+
+La lectura de GitHub al corte 2026-12-01 también mostró PR #21 de Mark como Draft (head real `5662085f1f691cbb88d07d52b5eb7f715f86deef`, base Backend `main` `7244b1698dcc6c18c1b260599ef452b21ffd26c7`) y PRs #15–18 en revisión Draft. Estos cambios pendientes no son parte del `main` confirmado ni prueban despliegue; no se extrapola el texto de sus descripciones como evidencia de operación.
+
+## Canal Hobby de Vercel y materiales ARCO — 2026-12-01
+
+- La consulta sobre elegibilidad Hobby no se envió. La sesión de ayuda observada solo exponía otra cuenta Hobby y no el equipo Rutitas. Además, los [Support Terms de Vercel](https://vercel.com/legal/support-terms) reservan los tickets Hobby a problemas de facturación o acceso; el [Community Forum](https://community.vercel.com/) es el canal disponible para una duda de elegibilidad. Texto exacto preparado en `docs/CONSULTA_HOBBY_VERCEL_LANDING_FINAL_001.md`. No existe número de caso/respuesta.
+- El procedimiento, plantillas y prueba de escritorio ARCO están en `docs/PROCEDIMIENTO_ARCO_LANDING_FINAL_001.md`, como borrador no habilitado. Coordinación es responsable operativo propuesto y se recomienda una persona dueña por caso; equipo técnico apoya. El buzón no se considera canal operativo solo por existir.
+- La hoja única de ratificación y aceptación/rechazo está en `docs/HOJA_RATIFICACION_LANDING_FINAL_001.md`. La constancia de riesgo diferencia SHA funcional `dd74b37…` y CI #50 ejecutado en `24d6b1b…`; sigue sin firma humana.

@@ -1,16 +1,17 @@
 # Constancia de aceptación del riesgo residual — LANDING-FINAL-001
 
 **Estado:** PENDIENTE DE ACEPTACIÓN HUMANA — sin firma
-**SHA evaluado:** `dd74b37f9e5ea99d6fa42236ebf901fa0eb78834`
+**SHA técnico evaluado:** `dd74b37f9e5ea99d6fa42236ebf901fa0eb78834` (código y configuración funcional)
+**SHA del CI más reciente:** `24d6b1b0c1456fdbf8c96ad5b340b34b592c4790` (commit exclusivamente documental; no cambió el código funcional evaluado)
 **PR:** [#19 Draft](https://github.com/rutitasrutitas-eng/LandingPage_Rutitas/pull/19)
-**GitHub Actions:** [run 46595161348](https://github.com/rutitasrutitas-eng/LandingPage_Rutitas/actions/runs/46595161348), conclusión `success`, head SHA coincidente
+**GitHub Actions:** [run #50 / 46696294771](https://github.com/rutitasrutitas-eng/LandingPage_Rutitas/actions/runs/46696294771), conclusión `success`, ejecutado en `24d6b1b0c1456fdbf8c96ad5b340b34b592c4790`
 **Fecha de corte:** 2026-12-01
 
 Esta decisión, si se firma, acepta solamente los riesgos técnicos residuales descritos para el SHA y CI indicados y permite continuar con el gate humano de release. **No** ratifica el aviso de privacidad, no aprueba tratamientos de datos, no acepta la elegibilidad de Hobby, no activa GA4/GTM ni autoriza por sí sola Ready, merge o despliegue.
 
 ## Evidencia y alcance revisados
 
-- El CI del SHA indicado terminó `success`; se verificó el run real por GitHub Actions. Incluye Gitleaks, SDD, lint, typecheck, build, Vitest, Playwright y `npm audit`. Este resultado no demuestra riesgo cero ni sustituye pruebas de uso real.
+- El código funcional se evaluó en `dd74b37…`; el CI más reciente comprobado es el run #50, `success`, en `24d6b1b…`, commit documental que no modificó el código funcional. Incluye Gitleaks, SDD, lint, typecheck, build, Vitest, Playwright y `npm audit`. No describir el run #50 como ejecutado en `dd74b37…`.
 - La revisión aceptada de coordinación confirma los resultados técnicos del PR #19. La rama candidata sigue sin despliegue productivo; el dominio público corresponde a `main`.
 - El `npm audit` de CI pasó y reportó cero vulnerabilidades en ese momento. El resultado es una observación puntual del lockfile y de la base de avisos consultada; no cubre vulnerabilidades desconocidas, futuras, de plataforma ni riesgos ajenos a paquetes.
 - Las pruebas de Analytics fueron sintéticas y no usaron el Measurement ID real. GA4/GTM permanecen inactivos en la Landing.
@@ -23,9 +24,9 @@ Esta decisión, si se firma, acepta solamente los riesgos técnicos residuales d
 dce55497d24b9aa5839353a70f44d4748472bb6e:Memoria.md:generic-api-key:286
 ```
 
-La detección original del run `46591828246` señaló `Memoria.md:286` en el commit `dce55497…`. Esa línea describía opciones booleanas de protección de Vercel (`ssoProtection.enabled`, alcance de la protección y estado de contraseña), un deployment cancelado y ausencia de variables visibles. La inspección del contenido confirma que no contiene valor de API key, token, contraseña ni otro secreto. Se comprobó además con Gitleaks 8.30.0 obtenido de la fuente oficial y checksum verificado: el match era un falso positivo de la regla `generic-api-key`. La redacción se corrigió en un commit posterior y se exceptuó únicamente la huella histórica exacta; la regla y los escaneos del resto del repositorio siguen activos. El run `46592774063` pasó Gitleaks y los demás controles. El run más reciente `46595161348` también terminó `success` en `dd74b37…`.
+La detección original del run `46591828246` señaló `Memoria.md:286` en el commit `dce55497…`. Esa línea describía opciones booleanas de protección de Vercel (`ssoProtection.enabled`, alcance de la protección y estado de contraseña), un deployment cancelado y ausencia de variables visibles. La inspección del contenido confirma que no contiene valor de API key, token, contraseña ni otro secreto. Se comprobó además con Gitleaks 8.30.0 obtenido de la fuente oficial y checksum verificado: el match era un falso positivo de la regla `generic-api-key`. La redacción se corrigió en un commit posterior y se exceptuó únicamente la huella histórica exacta; la regla y los escaneos del resto del repositorio siguen activos. El run `46592774063` pasó Gitleaks y los demás controles. El run `46595161348` fue `success` en `dd74b37…` en el corte anterior; el CI más reciente es el run #50 indicado arriba, en el SHA documental `24d6b1b…`.
 
-La excepción no debe ampliarse a otras líneas, commits o reglas. Si el contenido histórico cambia, se debe reexaminar y retirar la supresión cuando deje de ser necesaria.
+La excepción no debe ampliarse a otras líneas, commits o reglas. Si el contenido histórico cambia, se debe reexaminar y retirar la supresión cuando deje de ser necesaria. La conclusión `success` de CI #50 conserva Gitleaks activo, pero no sustituye la revisión humana del riesgo residual.
 
 ## Riesgos que quedarían aceptados
 
@@ -39,7 +40,7 @@ La excepción no debe ampliarse a otras líneas, commits o reglas. Si el conteni
 
 Elija una opción; escriba personalmente su nombre y función. No se precompleta firma, identidad ni fecha.
 
-- [ ] **Acepto** exclusivamente los riesgos técnicos residuales descritos para `dd74b37f9e5ea99d6fa42236ebf901fa0eb78834` y el CI `46595161348`, entendiendo que CI/audit satisfactorios no significan riesgo cero. Esta aceptación no constituye aprobación legal ni autorización de publicación.
+- [ ] **Acepto** exclusivamente los riesgos técnicos residuales descritos para el código `dd74b37f9e5ea99d6fa42236ebf901fa0eb78834`, sujeto a CI #50 `46696294771` en el SHA documental `24d6b1b0c1456fdbf8c96ad5b340b34b592c4790`, entendiendo que CI/audit satisfactorios no significan riesgo cero. Esta aceptación no constituye aprobación legal ni autorización de publicación.
 - [ ] **No acepto** esos riesgos. La integración/release debe permanecer bloqueada.
 
 **Nombre y función:** __________________________________________
@@ -50,4 +51,4 @@ Elija una opción; escriba personalmente su nombre y función. No se precompleta
 
 ### Alcance de esta constancia
 
-La evaluación de código y CI se refiere a Landing SHA `dd74b37f9e5ea99d6fa42236ebf901fa0eb78834` y run `46595161348`. Los cambios posteriores preparados en LANDING-FINAL-001 son exclusivamente documentales; antes de cualquier merge, GitHub debe completar CI en el head actualizado. Si aparece cualquier cambio de código, dependencia o configuración, esta aceptación debe revisarse para el SHA resultante. No se ha completado ni firmado por el asistente.
+La evaluación de código y CI se refiere al Landing SHA funcional `dd74b37f9e5ea99d6fa42236ebf901fa0eb78834`; CI #50 terminó `success` en `24d6b1b0c1456fdbf8c96ad5b340b34b592c4790`, un commit documental posterior sin cambio de código funcional. Si aparece cualquier cambio de código, dependencia o configuración, esta aceptación debe revisarse para el SHA resultante. La persona autorizada debe completar la hoja de decisión y firmar; no se ha completado ni firmado por el asistente.

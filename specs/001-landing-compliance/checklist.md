@@ -222,3 +222,14 @@
 - [ ] Responsable ratifica aviso, responsable/capacidad, tratamientos/finalidades, proveedores/transferencias, conservación/excepciones y ARCO operativo.
 - [ ] Persona autorizada completa o rechaza la constancia de riesgo residual; no se presume firma.
 - [ ] Mantener Landing PR #19 como Draft hasta cerrar estos gates. Sin GA4/GTM, cambios Vercel ni uso de créditos.
+
+### Continuación administrativa — LANDING-FINAL-001 (2026-12-01)
+
+- [x] Preparar la consulta Hobby y registrar el bloqueo: sesión de ayuda mostraba otra cuenta; términos limitan tickets Hobby a facturación/login; sin caso ni respuesta. Canal recomendado: foro comunitario con cuenta oficial.
+- [x] Documentar flujo ARCO, cuatro plantillas y recorrido de escritorio enteramente ficticio; pruebas operativas de canal/identidad/producción NO EJECUTADAS; estado NO HABILITADO.
+- [x] Incorporar reporte Ulises (Azure West US 2, Atlas AWS `us-east-1`, backups inactivos según última evidencia, imagen `v1` del 2026-11-19) y sus límites; SHA runtime y hechos operacionales de Mark aún pendientes.
+- [x] Actualizar constancia de riesgo: código `dd74b37…`, CI #50 `46696294771` en commit documental `24d6b1b…`; no hay firma humana.
+- [x] Consolidar decisiones en hoja única; no repetir identidad/contacto ni divulgar domicilio particular.
+- [ ] Coordinación envía la consulta por foro oficial y registra respuesta; elegibilidad Hobby sigue no verificada.
+- [ ] Mark confirma únicamente SHA/runtime, categorías/finalidades y estados efectivos pendientes; sin investigación general nueva.
+- [ ] Ratificación legal/ARCO y aceptación/rechazo firmado del riesgo. PR #19 queda Draft; GA4/GTM apagados y producción sin autorizar.

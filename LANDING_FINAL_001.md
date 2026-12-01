@@ -170,4 +170,23 @@ La autorización y excepción SDD cubrieron commit, push, PR Draft y CI de esta 
 - **LANDING-ANALYTICS-001:** GA4/GTM inactivos. Su activación no es requisito técnico de la publicación informativa si siguen desactivados y el aviso describe fielmente el estado.
 - Los tres tracks son independientes salvo dependencia legal/funcional demostrada. No se atribuye un despliegue de Landing al estado de Backend ni se usan identificadores internos de infraestructura en la copia pública.
 
+### Resolución puntual de pendientes — 2026-12-01
+
+- **Soporte Hobby:** no se envió la consulta, no existe caso ni respuesta. La sesión de ayuda mostró solo una cuenta Hobby distinta de Rutitas; no se envió nada desde esa cuenta. Los [Support Terms](https://vercel.com/legal/support-terms) limitan tickets Hobby a facturación o acceso; la duda de elegibilidad debe dirigirse al [Community Forum](https://community.vercel.com/) desde el equipo oficial. Pregunta lista en `docs/CONSULTA_HOBBY_VERCEL_LANDING_FINAL_001.md`. Elegibilidad específica continúa NO VERIFICADA.
+- **ARCO:** `docs/PROCEDIMIENTO_ARCO_LANDING_FINAL_001.md` contiene flujo, cuatro plantillas y simulación de escritorio con datos ficticios. Es propuesta, no canal habilitado ni prueba de ejecución real. Coordinación es responsable operativo propuesto; Equipo de Rutitas atiende conjuntamente y se recomienda asignar persona dueña por solicitud.
+- **Ulises / infraestructura Backend reportada:** Azure Container Apps West US 2; MongoDB Atlas M0 Free sobre AWS Northern Virginia `us-east-1`, MongoDB 8.0.39, replica set de tres nodos; backups inactivos según última evidencia; imagen `rutitas-backend:v1`, creada el 2026-11-19, digest `4e14e03e9281b20e684f7602e3924fe6ecffbb419d2aa13cec9dcae2d02c741a`. Sin SHA Git correlacionado. Siete endpoints son inventario reportado; pruebas limitadas informaron 401 en tres GET sin autenticación y 404 en Swagger/OpenAPI, lo cual no demuestra los flujos completos ni el tratamiento de datos. Backend `main` `7244b1698dcc6c18c1b260599ef452b21ffd26c7`, PR #19/#20 fusionados y CI #91/#92; no se inspeccionó directamente Azure/Atlas. Android permanece DEMO, reservas/viajes multiusuario no operativos confirmados y eliminación remota sin evidencia operativa. Solicitar a Mark solo hechos concretos pendientes, sin repetir investigaciones generales.
+- **Riesgo:** código funcional evaluado `dd74b37f9e5ea99d6fa42236ebf901fa0eb78834`; GitHub Actions #50 (`46696294771`) success en `24d6b1b0c1456fdbf8c96ad5b340b34b592c4790`, commit documental. La constancia sigue sin firma; audit/CI no equivalen a riesgo cero.
+- **Estado y descripción PR:** PR #19 Draft; head remoto `24d6b1b…`. El conector de edición devolvió 403 `Resource not accessible by integration`; no se modificó el PR. Texto actualizado para edición manual se incluye abajo. Sin commit/push/merge, cambio Vercel o despliegue en esta tarea.
+
+#### Texto manual para actualizar la descripción del PR #19
+
+```markdown
+## Estado vigente de cierre
+- Coordinación aceptó favorablemente el cierre técnico e informativo de LANDING-FINAL-001. LANDING-LEGAL-001 sigue pendiente y LANDING-ANALYTICS-001 es independiente. El aviso permanece **BORRADOR NO RATIFICADO**; GA4/GTM siguen apagados; la eliminación remota no está operativa.
+- Head del PR: `24d6b1b0c1456fdbf8c96ad5b340b34b592c4790`. GitHub Actions run #50 (`46696294771`) terminó `success` en ese commit documental. Código funcional evaluado para la constancia: `dd74b37f9e5ea99d6fa42236ebf901fa0eb78834`; no atribuirle el run #50. Riesgo pendiente de firma; CI/audit no implican riesgo cero.
+- Ulises reporta Azure West US 2 y MongoDB Atlas M0 Free en AWS `us-east-1`; última evidencia de backups inactivos; imagen `v1` del 2026-11-19 sin SHA Git correlacionado. Los siete endpoints son inventario técnico reportado, no prueba de flujos completos o tratamiento efectivo. Android sigue DEMO; reservas multiusuario y eliminación remota no operativas.
+- La elegibilidad Hobby sigue NO VERIFICADA. La consulta no se envió porque la sesión de ayuda mostraba otra cuenta y los tickets Hobby se limitan a facturación/acceso según los términos de soporte; pregunta preparada para Community Forum.
+- Procedimiento ARCO y plantillas preparados como propuesta no habilitada; requiere ratificación y asignación/operación verificable. No domicilio particular. PR permanece Draft; sin merge, Analytics/GTM, cambio Vercel ni despliegue.
+```
+
 No se logró publicar la solicitud de aclaración a Mark: el conector GitHub devolvió `403 Resource not accessible by integration`; no se intentó eludirlo. Coordinación puede transmitirle la solicitud resumida en `docs/VALIDACIONES_PRIVACIDAD.md` por el canal aprobado.

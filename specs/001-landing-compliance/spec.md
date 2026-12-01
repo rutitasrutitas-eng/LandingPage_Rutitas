@@ -91,3 +91,7 @@ Desarrollo de app/backend, funcionalidad de viajes, autenticación, captura de i
 ### Cierre informativo y separación de estados LANDING-FINAL-001
 
 La evidencia de Landing, Backend, Android y proveedores se clasifica por separado como código integrado, infraestructura reportada/verificada, disponibilidad pública y tratamiento efectivo. Un merge o reporte de infraestructura no prueba procesamiento de datos personales. La publicación informativa puede evaluarse con Analytics/GTM apagados; el aviso legal, canal ARCO y elegibilidad económica conservan sus gates humanos aplicables.
+
+### LP-REQ-038 — Ratificación administrativa y ARCO propuesto
+
+Conservar una hoja única de decisión humana y procedimiento ARCO completo pero no habilitado, con plantillas y ejercicio solo ficticio. Registrar reporte de infraestructura con su procedencia y límites: Azure West US 2, Atlas AWS `us-east-1`, backups inactivos según última evidencia, imagen `v1` del 2026-11-19, sin correlación SHA/runtime; respuestas 401/404 no demuestran flujos completos ni ausencia de tratamiento. Solicitar a Mark solo hechos operacionales faltantes. La consulta Hobby requiere canal oficial adecuado; no inferir elegibilidad. Riesgo pendiente de firma; aviso no ratificado; GA4/GTM apagados; PR permanece Draft.
