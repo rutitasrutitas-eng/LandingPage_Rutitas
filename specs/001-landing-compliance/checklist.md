@@ -170,5 +170,18 @@
 - [x] `cross-spawn` transitivo de ESLint actualizado solo en `package-lock.json` de 7.0.6 a 7.1.2; `npm audit --audit-level=high` reporta 0. No se usa excepción de audit.
 - [ ] La consulta actual de facturación completa no está disponible; no afirmar que el gasto real total de la cuenta sea cero. Antes de un deployment, confirmar el gate económico en Vercel.
 - [ ] Publicación requiere identificar al responsable jurídico y completar/revisar tratamientos, finalidades, proveedores/transferencias, retención y procedimiento ARCO; revisión legal final y firma humana de riesgo residual.
-- [ ] Para que la URL de producción sea pública, coordinación debe autorizar en el momento el cambio de protección `Require Log In` (debilita el control de acceso) o definir un dominio público alternativo y su autorización/costo. No modificar protección ni desplegar en esta actividad.
+- [x] Estado al corte 2026-11-30: acceso público no comprobado y posible cambio de protección sin ejecutar. **Supersedido por la prueba anónima del 2026-12-01:** el dominio productivo responde 200 sin iniciar sesión; no se cambió configuración. Ver checklist de continuación abajo.
+
+## LANDING-FINAL-001 — continuación de cierre (2026-12-01)
+
+- [x] `https://landing-page-rutitas.vercel.app/` comprobado sin sesión: HTTP 200 y título esperado. `/privacidad` y `/eliminar-cuenta` también devuelven HTTP 200; el shell SPA requiere JavaScript para el contenido, confirmado previamente en ventana privada.
+- [x] Proyecto leído sin cambios: SSO protection enabled, password protection disabled, no variables visibles. El dominio productivo es público; no se cambió `Require Log In`.
+- [x] Deployment de `4c33a7f…`: `CANCELED`, target null, eventos de build vacíos. No hay Preview activa para probar su protección. Producción actual: `READY` desde `main` `e869bd2…`; la rama candidata no está desplegada.
+- [x] CI del PR #19 para `4c33a7f…` PASS (run 46587348017). El PR permanece Draft.
+- [x] Prueba de consentimiento con ID sintético: E2E Chromium 1/1 y Vitest focal 5/5; solicitudes a proveedores bloqueadas o sintéticas, sin ID real.
+- [x] Lectura administrativa en Edge/sesión oficial (2026-12-01): Hobby Active, sin método de pago y sin facturas; AI Gateway $0.00 / Auto-reload Off; uso de 30 días debajo de las cuotas Hobby observadas; Priority projects y Microfrontends sin proyectos, Custom Environments 0, add-ons toggles apagados. API de cargos sigue `costs_not_found`, así que no certificar ledger total vacío ni cero gasto acumulado.
+- [ ] Coordinación debe confirmar que el uso universitario cumple las condiciones personales/no comerciales de Hobby. La evidencia no garantiza que uso futuro, cambios de plan/add-ons o servicios externos no generen cargos.
+- [ ] Completar la hoja de aprobación legal, ratificar aviso y aprobar/operar ARCO. La eliminación remota permanece no operativa.
+- [ ] Firmar o rechazar la constancia de aceptación del riesgo residual. CI y audit sin vulnerabilidades no equivalen a riesgo cero.
+- [ ] Mantener PR #19 Draft; no merge, GA4/GTM ni despliegue hasta cerrar gates.
 - [ ] Eliminación remota sigue no operativa; Android continúa DEMO; reservas y viajes multiusuario no se ofrecen.

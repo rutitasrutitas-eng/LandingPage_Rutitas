@@ -443,3 +443,17 @@ La fila “CI / publicación” anterior es evidencia histórica del momento de 
 | Costos | Evidencia disponible para el proyecto | Plan Hobby observado previamente; no se observó build para este SHA ni hubo consumo de créditos de IA. La lectura completa de facturación no estuvo disponible, por lo que no se declara que el gasto total de la cuenta sea cero. |
 
 El PR sigue Draft. El éxito de CI no equivale a aprobación legal, aceptación del riesgo residual ni autorización para fusionar/publicar.
+
+### Continuación de LANDING-FINAL-001 — 2026-12-01
+
+| Control | Ejecución | Resultado observado |
+|---|---|---|
+| Consentimiento GA sintético | `$env:LANDING_E2E_GA_SYNTHETIC='1'; npx playwright test e2e/analytics-consent.spec.ts --project=chromium` | Exit 0; 1/1 aprobada. El test usa `G-SYNTHETIC123`; intercepta/aborta solicitudes a Google. No usa el Measurement ID real ni mide propiedad real. |
+| Vitest focal | `npx vitest run src/AnalyticsConsent.test.tsx src/analytics.test.ts` | Exit 0; 2 archivos, 5/5 aprobadas. |
+| Producción HTTP | GET anónimo a `/`, `/privacidad`, `/eliminar-cuenta` | Cada URL devolvió HTTP 200 con shell SPA y título “Rutitas — Tu comunidad, tu ruta”. La confirmación del contenido renderizado proviene de la prueba previa en ventana privada. No es el código del candidato: production está en `main` SHA `e869bd2283dca9d11b633de5b78ed30df31d72c0`. |
+| Deployment Vercel | API oficial de proyecto/deployments y eventos del SHA `4c33a7f…` | Registro `CANCELED`, target null; `list_deployment_events(builds=1)` devolvió 0 eventos. No hay Preview activa para probar su autenticación. Producción actual `READY` desde main. |
+| Protección | API de configuración del proyecto | SSO protection enabled (`all_except_custom_domains`), password protection disabled, variables visibles 0. La URL de producción es pública en prueba HTTP; no se alteró la configuración. |
+| Costos / AI Gateway | Edge, sesión oficial del equipo, Billing/Invoices/Usage y ventanas de add-ons (lectura 2026-12-01); métricas AI Gateway del proyecto 2026-11-01–2026-12-02 UTC | Hobby activo; no hay métodos de pago ni facturas. AI Gateway saldo $0.00, Auto-reload Off, y API sin filas de costo/solicitudes. Uso de 30 días: deployment storage 64.62 MB/10 GB; CDN requests 1.5K/1M; fast data transfer 55.92 MB/100 GB; CDN CPU 1s/1h. Priority projects y Microfrontends sin proyectos; Custom Environments 0. Add-ons con interruptores estaban desactivados. Bulk Redirects remite a configuración por proyecto, no se cambió. La API de cargos devolvió `costs_not_found`; esto no es el ledger de facturación y no garantiza costo $0 futuro. |
+| GitHub | PR #19 / run 46587348017 | PR abierto Draft, no fusionado, head `4c33a7f…`; CI `completed/success`. |
+
+Los anteriores estados de “acceso público no probado”, “no CI” y “economía administrativa pendiente” en filas históricas quedan supersedidos por esta continuación. No hubo llamada real a GA4, cambio de configuración Vercel, Preview activa, merge ni despliegue del candidato. La revisión del equipo fue de solo lectura y no consumió créditos de IA.
