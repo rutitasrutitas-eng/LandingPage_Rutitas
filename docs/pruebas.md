@@ -460,3 +460,15 @@ El PR sigue Draft. El éxito de CI no equivale a aprobación legal, aceptación 
 | CI de actualización documental | PR #19 / run 46591828246 (`failure`) y run 46592774063 (`success`) | El run 46591828246 falló solo en Gitleaks: `generic-api-key` marcó una anotación de configuración Vercel en `Memoria.md:286`; la revisión con Gitleaks 8.30.0 del release oficial y checksum verificado confirmó que era texto de configuración, no una credencial. Se conservó el historial y se añadió únicamente el fingerprint histórico exacto a `.gitleaksignore`, cambiando la redacción para futuros commits. El run 46592774063 en SHA `4b0585fd3277ea45d8fb90a4c6cb8ae1df7e9e10` pasó Gitleaks, instalación, SDD, lint, typecheck, build, Vitest, Playwright, audit y publicación de evidencias. No se omitió el control. |
 
 Los anteriores estados de “acceso público no probado”, “no CI” y “economía administrativa pendiente” en filas históricas quedan supersedidos por esta continuación. No hubo llamada real a GA4, cambio de configuración Vercel, Preview activa, merge ni despliegue del candidato. La revisión del equipo fue de solo lectura y no consumió créditos de IA.
+
+## LANDING-FINAL-001 — actualización remota de CI y acceso (2026-12-01)
+
+| Control | Ejecución/evidencia | Resultado |
+|---|---|---|
+| CI del head | GitHub Actions [run 46594135497](https://github.com/rutitasrutitas-eng/LandingPage_Rutitas/actions/runs/46594135497), SHA `0b6bb4413216e6c969af653bbee42491fe50c1cb` | `success`; job completo. Gitleaks, SDD, lint, typecheck, build, Vitest, Playwright y npm audit finalizaron satisfactoriamente. No se atribuyen cantidades de CI no expuestas por la ejecución. |
+| Vercel rama candidata | `get_deployment` del SHA indicado | `CANCELED`, destino nulo y enlace de estado `Ignored Build Step`; no se generó Preview compilada. No se cambió configuración. |
+| Producción anónima | GET sin sesión a `https://landing-page-rutitas.vercel.app/` | HTTP 200 y título esperado. Corresponde a la producción actual, no a la rama candidata. |
+| PR | GitHub PR #19 | Abierto Draft, `feature/landing-final-001` → `main`. La descripción se corrigió en la UI autenticada después del 403 del conector y se comprobó que conserva Draft. |
+| Economía | Edge en sesión oficial; consulta de cargos por conector | Hobby activo, sin método de pago/facturas observadas; Usage bajo cuotas mostradas; AI Gateway $0.00/Auto-reload Off. El API de cargos devuelve `costs_not_found`; total histórico y costo futuro no quedan certificados. Falta confirmar compatibilidad del uso universitario con la restricción personal/no comercial de Hobby. |
+
+No se guardaron capturas nuevas de las pantallas de administración. La evidencia anterior de pruebas unitarias/e2e y Lighthouse sigue identificada como local; esta revalidación remota no vuelve a contar esas suites. El PR permanece Draft. Ratificación legal/ARCO, constancia humana de riesgo y elegibilidad Hobby faltan; no ejecutar GA4, Ready, merge ni producción hasta cerrarlos.

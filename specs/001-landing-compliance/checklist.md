@@ -187,3 +187,14 @@
 - [ ] Firmar o rechazar la constancia de aceptación del riesgo residual. CI y audit sin vulnerabilidades no equivalen a riesgo cero.
 - [ ] Mantener PR #19 Draft; no merge, GA4/GTM ni despliegue hasta cerrar gates.
 - [ ] Eliminación remota sigue no operativa; Android continúa DEMO; reservas y viajes multiusuario no se ofrecen.
+
+### Continuación productiva condicional — 2026-12-01
+
+- [x] CI del head `0b6bb4413216e6c969af653bbee42491fe50c1cb` terminó `success` en run `46594135497`, incluidos Gitleaks, SDD, lint, typecheck, build, Vitest, Playwright y audit.
+- [x] El deployment Vercel del head quedó `CANCELED`, target nulo, por `Only build production`; no hubo Preview compilada. No se cambió configuración.
+- [x] La URL productiva respondió HTTP 200 sin sesión; el contenido de esta rama no está desplegado.
+- [x] Se actualizó la descripción del PR #19 usando la sesión de GitHub en Edge/Brave después del 403 del conector; el PR permanece Draft.
+- [ ] Coordinación confirma que el uso universitario es no comercial y compatible con Hobby; la API de cargos no permite revisar el ledger (`costs_not_found`).
+- [ ] Ratificación del texto y tratamiento legal por persona responsable; el aviso sigue BORRADOR NO RATIFICADO y el canal ARCO/remoto no está operativo.
+- [ ] Firma humana de aceptación/rechazo del riesgo residual para el SHA evaluado; resultados CI/audit no significan riesgo cero.
+- [ ] GA4 real, Ready, merge y producción solo después de cerrar los gates anteriores; GTM permanece apagado.
