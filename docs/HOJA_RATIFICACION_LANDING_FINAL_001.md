@@ -35,3 +35,12 @@ Riesgo residual: **Aceptado por escrito** por coordinación el 2026-12-01, para 
 Autor/rol verificable: `________________________`  Fecha/hora y zona: `________________`  Canal/referencia: `________________`.
 
 La publicación productiva y la activación de GA4/GTM requieren sus autorizaciones separadas; esta hoja no las concede automáticamente. La aprobación escrita reduce formalidad interna, no la evidencia necesaria para obligaciones legales o de Google Play.
+
+## Ratificaciones de cierre académico — 2026-12-02
+
+- **Riesgo técnico:** coordinación aceptó por escrito el riesgo residual del SHA 09019e046b46bbb4c1673f6196e300c7a64cf78b y CI #54 (46833530957, success), incluida la corrección de minimatch a 11.0.10. Esta ratificación técnica no significa riesgo cero, no aprueba el aviso ni autoriza merge o producción.
+- **Alcance académico:** proyecto de una asignatura/cuatrimestre, no comercial ni servicio público; sin compromiso de continuidad/mantenimiento. No reduce calidad técnica ni implica exención legal.
+- **Data Preferences Vercel:** Improve models with my data OFF, guardado y confirmado después de recargar la configuración del equipo.
+- **Conector chat Vercel:** permanece conectado mientras no se conozcan proveedor, propósito, dependencias y condiciones económicas. No se invocó ni se leyó la clave cifrada; el código/configuración estática de Landing no contiene referencias identificadas. No se justifica desconectarlo por inferencia.
+- **Estados no ratificados:** aviso BORRADOR NO RATIFICADO; ARCO NO HABILITADO; eliminación remota NO OPERATIVA; GA4/GTM apagados. La elegibilidad contractual Hobby y la revisión legal siguen pendientes.
+- **Evidencia Vercel:** el build step mostrado construye con VERCEL_ENV=production, Settings/Git enlaza el repo correcto y muestra cero Deploy Hooks. El último deployment observado de la rama está CANCELED sin target. El endpoint de Billing respondió costs_not_found, por lo que el historial de cargos no queda acreditado como cero; Team Settings Billing confirma Hobby Active; Usage está dentro de las cuotas visibles. Billing API costs_not_found impide acreditar el ledger total como cero.

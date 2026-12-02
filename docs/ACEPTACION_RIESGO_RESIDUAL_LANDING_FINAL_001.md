@@ -48,3 +48,9 @@ No se requiere firma física ni formalización empresarial. Coordinación puede 
 ### Alcance de esta constancia
 
 La evaluación de código y CI se refiere al Landing SHA funcional `dd74b37f9e5ea99d6fa42236ebf901fa0eb78834`; CI #51 terminó `success` en `003ab9119c12c81910330b1fc483ef5268125299`, commit documental posterior sin cambio de código funcional. La aceptación escrita cubre cambios posteriores exclusivamente documentales; cualquier cambio de código, dependencia o configuración requiere nuevas validaciones y revisión del alcance aceptado.
+
+### Adenda — corrección de dependencias y ratificación vigente, 2026-12-02
+
+Coordinación ratificó por escrito la aceptación técnica residual para el código/configuración de LANDING-FINAL-001 actualizado al SHA `09019e046b46bbb4c1673f6196e300c7a64cf78b`, con GitHub Actions run #54 (`46833530957`) en `success`. El workflow ejecutó Gitleaks, SDD, lint, typecheck, build, Vitest, Playwright y Dependency audit. La corrección de lockfile incluida en ese SHA resuelve el hallazgo de `minimatch` (`11.0.4` → `11.0.10`) y `@isaacs/nonrecursive-glob-match` (`1.0.3` → `1.1.0`); CI reportó `npm audit` sin vulnerabilidades en esa ejecución. Esta aceptación escrita de DaRa — coordinación Rutitas, 2026-12-02, cubre el riesgo técnico residual del estado validado en dicho SHA y la corrección indicada. No equivale a riesgo cero.
+
+El CI/audit verde es una observación acotada al árbol y avisos consultados en esa ejecución; no demuestra ausencia de riesgos desconocidos, futuros, de plataforma, revisión legal o proveedores. Esta adenda no aprueba el aviso, el uso Hobby, ARCO, el conector de Vercel, Ready, merge ni despliegue. El commit documental de cierre que añade esta constancia requiere su propio CI remoto; la aceptación técnica aquí registrada no debe presentarse como aprobación legal o autorización de publicación.
