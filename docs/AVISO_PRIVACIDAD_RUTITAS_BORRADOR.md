@@ -1,90 +1,63 @@
-# Aviso de privacidad de Rutitas
+# Aviso de privacidad de Rutitas — candidata para visitante
 
-**ESTADO: BORRADOR PARA REVISIÓN INTERNA. NO APROBADO PARA PUBLICACIÓN COMO AVISO DEFINITIVO.**
+> **BORRADOR NO RATIFICADO. No usar como aviso definitivo ni como aprobación de tratamientos.**
+>
+> Versión candidata: 2 de diciembre de 2026. Fecha de entrada en vigor: pendiente de aprobación.
 
-**Versión de trabajo:** 25 de noviembre de 2026 (LANDING-021).
-**Entrada en vigor:** Pendiente de aprobación.
+Esta candidata está redactada para que las personas visitantes entiendan el uso actual de la Landing y distingan las funciones futuras. Los detalles técnicos, inventarios y límites de evidencia se conservan en [`VALIDACIONES_PRIVACIDAD.md`](VALIDACIONES_PRIVACIDAD.md) y en las referencias SDD; no se presentan como prácticas confirmadas de tratamiento.
 
-Este documento de trabajo acompaña el diseño de `/privacidad`. Conserva como evidencia histórica el cotejo de ramas/SHA de Android y Backend del 17 de noviembre en `docs/VALIDACIONES_PRIVACIDAD.md` y agrega por separado el informe posterior de infraestructura. No constituye asesoría legal ni aviso definitivo.
+## 1. Quién es responsable y cómo contactar
 
-## 1. Responsable del tratamiento
+Rutitas es un proyecto universitario de movilidad compartida. La identidad, capacidad y domicilio legal de quien resulte responsable están pendientes de confirmación. El **Equipo de Rutitas** es el contacto operativo del proyecto, no una determinación de quién es jurídicamente responsable. La institución universitaria piloto no se considera responsable por el solo hecho de participar. No se publica domicilio particular.
 
-Rutitas es un proyecto en desarrollo que busca facilitar la movilidad compartida dentro de comunidades universitarias, con un piloto previsto inicialmente en la Universidad Tecnológica de Tula-Tepeji (UTTT). La institución piloto no se identifica automáticamente como responsable del tratamiento de datos personales.
+Contacto del proyecto: [rutitas.rutitas@gmail.com](mailto:rutitas.rutitas@gmail.com). El equipo atenderá los mensajes recibidos; se propone asignar una persona responsable por solicitud. El buzón puede recibir los datos que cada persona incluya para poder responder. No envíes contraseñas, tokens, códigos ni documentos personales innecesarios.
 
-Para esta versión candidata, coordinación identifica a **David Rafael Aguilar Solis** como persona responsable. El domicilio no se incluye en esta copia hasta recibir autorización expresa para su publicación. La coordinación indica al Equipo de Rutitas como responsable operativo; sus integrantes atenderán conjuntamente el contacto bajo coordinación, con recomendación de asignar a una persona responsable por solicitud. El carácter jurídico del responsable, su régimen aplicable y la publicación definitiva de los datos siguen pendientes de ratificación legal. El contacto indicado es **rutitas.rutitas@gmail.com**.
+## 2. Información y finalidades actuales
 
-**Pendiente indispensable:** ratificar legalmente el carácter e identidad del responsable, confirmar si puede publicarse un domicilio y cuál debe indicarse, confirmar el régimen aplicable y aprobar/poner en operación el proceso de atención de derechos. El domicilio no se publica en esta candidata mientras no exista autorización expresa vigente. La autorización para incluir la identidad en esta candidata no es aprobación legal del aviso.
+La Landing es informativa: no ofrece cuentas, formularios, carga de archivos ni funciones de ubicación. Su finalidad es presentar Rutitas y facilitar que el Equipo responda consultas que las personas envíen voluntariamente al correo oficial. En esos mensajes pueden incluirse datos de contacto y cualquier otra información que la persona decida compartir; el equipo propone usarlos para atender y dar seguimiento al mensaje.
 
-## 2. Ámbito y datos personales
+El proveedor de alojamiento Vercel declara que sus servicios pueden procesar IP, información derivada de IP, navegador/dispositivo, solicitudes, registros técnicos y telemetría. Google aloja el buzón oficial y proporciona Search Console para administrar la presencia del sitio en búsquedas. No se han verificado para Rutitas los campos técnicos efectivamente registrados, la configuración de correo, los plazos aplicados por proveedor ni una transferencia concreta de información.
 
-Este aviso está pensado para el sitio web de presentación de Rutitas y la aplicación Android. La Landing Page actual no permite crear cuentas ni dispone de un formulario de registro.
+La Landing no tiene formularios. Para limitar lo que se comunica, puedes no enviar una consulta o incluir solo los datos necesarios. El procedimiento formal de solicitudes ARCO todavía no está habilitado. El código del sitio consulta en el navegador una preferencia local de analítica guardada previamente; esa lectura no transmite la preferencia al equipo ni a Google. Si una versión futura muestra el control de preferencias, podrás rechazar o cambiar esa opción allí; con la configuración actual, puedes borrar los datos locales del sitio desde la configuración de tu navegador.
 
-El modelo de datos Backend revisado contempla correo, nombre visible, teléfono opcional, identificador, rol, estado y fechas de actividad, además de hash de contraseña. El informe posterior proporcionado por infraestructura reporta la API de siete endpoints desplegada y verificada en Microsoft Azure con MongoDB Atlas. El despliegue no confirma por sí solo qué datos personales se recibieron, consultaron o almacenaron; el tratamiento efectivo requiere comprobación independiente.
+Google Analytics 4 (GA4) y Google Tag Manager (GTM) están apagados en la Landing. No se envían eventos de Analytics. Search Console no es una etiqueta de seguimiento instalada en la página. No se afirma ausencia de tratamiento técnico del proveedor de alojamiento.
 
-La rama Android revisada usa `DEMO_MODE=true`, mantiene perfil y datos de demostración localmente con Room, y declara permisos de cámara y ubicación aproximada y precisa. Contiene funciones para guardar fotografías/documentos localmente. No demuestra que estos datos se envíen a un servidor ni que se usen con cuentas reales.
+## 3. Android DEMO y funciones futuras
 
-**Pendiente:** confirmar el inventario final de datos, incluyendo datos técnicos, posibles identificadores de dispositivo, registros de actividad y documentos, así como determinar si existen datos sensibles y cuáles son obligatorios u opcionales.
+Android permanece en modo DEMO para pruebas. En el uso de demostración revisado, perfiles y archivos de ejemplo se guardan localmente en el dispositivo; esto no acredita transmisión a un servidor.
 
-## 3. Finalidades de uso
+Infraestructura reportó un Backend desplegado en Azure y siete endpoints técnicos. La existencia de ese despliegue, sus modelos o endpoints no demuestra que esta Landing o la DEMO lo utilicen ni que se hayan procesado datos personales reales. Reservas y viajes multiusuario no están disponibles. Las finalidades y datos de futuras funciones deberán informarse antes de ofrecerlas.
 
-Los siete endpoints técnicos reportados corresponden a registro, inicio/cierre de sesión, lectura/edición del perfil propio y consulta de catálogo/detalle de rutas. Su despliegue no demuestra que estén ofrecidos al público ni que Android los consuma. La versión Android revisada conserva `DEMO_MODE=true` y los tests de cliente revisados usan respuestas simuladas; no hay evidencia suficiente de solicitudes reales ni de tratamiento de datos de usuarios.
+## 4. Proveedores, ubicación y transferencias
 
-El proyecto contempla funciones futuras para coordinar viajes compartidos, gestionar conductores, solicitudes y reservas, pero esas funcionalidades aún no deben anunciarse como servicios operativos. Las finalidades adicionales o secundarias que se implementen se informarán y, cuando corresponda, se solicitará consentimiento.
+Actualmente se usan Vercel para alojamiento y Google para el buzón y la administración de Search Console. Sus avisos y términos describen el tratamiento general de sus servicios y posibles ubicaciones fuera de México. La ubicación, los datos concretos, la función de cada proveedor y las salvaguardas aplicables al uso de Rutitas están pendientes de confirmación. No se afirma una transferencia concreta de datos por Rutitas.
 
-## 4. Cámara, ubicación y archivos
+Azure, MongoDB Atlas, Google Maps Platform y Google Play corresponden a infraestructura reportada o a funciones previstas; su uso para tratar datos de visitantes o usuarios no está confirmado para esta Landing informativa.
 
-El manifiesto Android revisado declara cámara y ubicación aproximada/precisa. El código del modo DEMO contempla uso local de fotos/documentos. La existencia de estos permisos no prueba monitoreo continuo ni transmisión al servidor.
+## 5. Conservación y seguridad
 
-**Pendiente:** confirmar momento de acceso, finalidad específica, necesidad, almacenamiento, acceso autorizado, conservación y opciones cuando un permiso se rechaza.
+Rutitas propone una conservación general de hasta **dos meses**, pendiente de validación técnica y legal y de definir su aplicación por categoría. No se ha confirmado el plazo efectivo de los mensajes de correo, registros del proveedor, copias de seguridad o datos de futuros servicios.
 
-## 5. Compartición con otras personas y servicios
+La página se ofrece mediante HTTPS. No se ha verificado la configuración específica de registros, accesos y conservación de Rutitas en los proveedores. No compartas información sensible por formularios —la Landing no tiene— ni por correo ordinario.
 
-La coordinación de viajes podría requerir mostrar datos limitados del trayecto o del perfil a integrantes de la comunidad. El equipo debe aprobar qué se muestra, a quién y durante cuánto tiempo antes de activar estas funciones.
+La eliminación remota de cuentas no está operativa. La función futura contempla siete días de recuperación solo después de que un Backend operativo confirme una solicitud válida; enviar un correo o pulsar un botón no inicia ese plazo. Android DEMO solo elimina datos locales.
 
-**Proveedores de infraestructura reportados:** Vercel aloja la Landing. El informe de infraestructura recibido reporta que Microsoft Azure aloja la API del Backend y que MongoDB Atlas forma parte de esa infraestructura. Este informe no permite concluir qué datos personales han sido transmitidos o almacenados, ni confirma contratos, regiones, transferencias o subencargados.
+## 6. Derechos y atención
 
-**Integración opcional sin medición real confirmada:** la Landing incluye código opcional de Google Analytics, pero no se verificó un ID real ni recolección activa. Google Tag Manager no está activado.
+La legislación aplicable puede reconocer derechos de acceso, rectificación, cancelación y oposición (ARCO), además de revocación del consentimiento cuando corresponda. Para una consulta de privacidad puedes escribir a [rutitas.rutitas@gmail.com](mailto:rutitas.rutitas@gmail.com) e indicar qué necesitas; no adjuntes contraseñas, tokens ni documentos innecesarios.
 
-**Previstos o pendientes de confirmación:** Google Maps Platform y Google Play como posible canal futuro de distribución Android. Su inclusión no confirma activación ni tratamiento. La configuración de Analytics y los proveedores efectivos de cada tratamiento deben verificarse antes de describirlos como activos.
+El correo es un contacto del equipo, pero el procedimiento formal para verificar identidad, asignar folio, evaluar y resolver solicitudes todavía no está habilitado. Un mensaje no acredita identidad ni confirma que una solicitud esté completa. Este correo no es un canal operativo para eliminar cuentas.
 
-La política del proyecto autoriza **$0 MXN de costo adicional**. No significa que los proveedores sean gratuitos ni que exista una garantía del proveedor; no se habilitarán servicios que puedan superar el límite aprobado.
+## 7. Cambios y vigencia
 
-**Pendiente:** identificar proveedores efectivos, funciones, ubicaciones, destinatarios, posibles transferencias y medidas contractuales de protección.
+La versión aprobada y su fecha de vigencia se indicarán aquí. El Equipo de Rutitas propone comunicar cambios en esta página y, cuando corresponda, por los medios que defina el responsable conforme a la ley.
 
-## 6. Seguridad
+## Decisiones para ratificar antes de publicación definitiva
 
-El código Backend revisado contiene hash de contraseñas y autenticación JWT; Android usa almacenamiento local para archivos DEMO. Estas características no son auditoría ni prueban servicio publicado.
+- Confirmar la identidad, capacidad legal y domicilio publicable del responsable; no se incluye domicilio particular en esta candidata.
+- Validar los datos y finalidades actuales, incluidos mensajes de contacto y el tratamiento concreto del alojamiento y correo.
+- Confirmar proveedores, funciones, posibles transferencias y retención efectiva por categoría.
+- Aprobar el mecanismo ARCO, la verificación proporcional y los plazos legales aplicables.
+- Realizar revisión legal final y fijar versión/fecha de vigencia.
 
-**Pendiente:** verificar transporte seguro, infraestructura, accesos, cifrado aplicable, gestión de incidentes, copias de seguridad y controles operativos.
-
-## 7. Conservación y eliminación
-
-La coordinación indicó una conservación prevista de datos personales de **hasta 2 meses**, sujeta a revisión técnica y legal. Es una previsión, no una política implementada o verificada. Deben confirmarse el inicio del plazo, las categorías cubiertas, respaldos y excepciones antes de adoptarla.
-
-Android DEMO posee una función que borra datos locales vinculados al perfil y archivos/fotos del dispositivo. No elimina datos del servidor. La coordinación prevé desarrollar un botón en Android y un mecanismo seguro en Backend. Mark y Ame deben implementarlos y validarlos antes de ofrecer eliminación remota. **Actualmente no se acredita un mecanismo remoto operativo ni el borrado de cuentas o respaldos.** La página `/eliminar-cuenta` informa esta limitación; verificación de titularidad, impacto en viajes y excepciones siguen pendientes.
-
-## 8. Derechos de las personas titulares
-
-De acuerdo con la legislación aplicable y con la identidad del responsable legal que se determine, las personas podrán ejercer los derechos de acceso, rectificación, cancelación y oposición (ARCO), además de otros mecanismos que correspondan conforme al marco jurídico. El ejercicio de estos derechos no debe supeditarse a una cuenta en la Landing.
-
-El contacto oficial `rutitas.rutitas@gmail.com` es atendido conjuntamente por el Equipo de Rutitas bajo coordinación; se recomienda designar una persona responsable para cada solicitud. La Landing solo enlaza al correo: no recibe ni almacena solicitudes, y el canal de eliminación no está habilitado. La propuesta ARCO es escribir con asunto «Solicitud de privacidad — Rutitas», señalar el derecho solicitado y describir únicamente la información necesaria para localizarlo. El equipo acusaría recibo, asignaría responsable, acordaría una verificación proporcional de identidad por un medio seguro y registraría seguimiento y respuesta. El correo por sí solo no acredita identidad; no solicitar contraseñas, tokens ni documentos innecesarios por email.
-
-Como referencia para ratificación legal, los artículos 28–31 de la LFPDPPP vigente describen el contenido de solicitudes, designación de quien las atienda y plazos: determinación en un máximo de 20 días desde la recepción y, si procede, efectividad dentro de los 15 días siguientes; los plazos pueden ampliarse una sola vez por un periodo igual si se justifica. El régimen aplicable, medio de identidad seguro, responsable formal, constancia/folio, calendario y operación del procedimiento siguen sujetos a revisión legal y aprobación. La propuesta no es un canal operativo ni asesoría legal.
-
-## 9. Analítica y tecnologías del navegador
-
-Google Analytics 4 tiene una propiedad y un flujo configurados para la Landing (`G-MKN6YXXZ8Y`); la cuenta oficial aparece como Administradora. En la consola revisada el 26-11-2026, la retención de eventos y de datos de usuario está en dos meses y el reinicio con actividad nueva está desactivado. Google Signals, datos proporcionados por usuarios, medición mejorada, personalización publicitaria en las 307 regiones y recogida granular de ubicación/dispositivo están desactivados. Se mantiene activa la ocultación de correo y de 17 claves de parámetros URL. La consola indicó que la recogida del flujo web no está activada y no mostró datos recibidos. La configuración local de la Landing no incluye el Measurement ID real; el entorno de producción de Vercel no se inspeccionó en esta revisión y no se afirma su estado actual a partir de ella. GTM no tiene etiquetas en el espacio de trabajo ni versiones publicadas observadas. Esta configuración técnica no equivale a activar Analytics, validar un tratamiento real ni ratificar el aviso.
-
-Si una versión futura habilita GA4 después de aprobación, la carga será condicional a un identificador válido y al consentimiento afirmativo. La preferencia se guarda localmente en el navegador y el código permite rechazo, revocación y nueva aceptación sin recarga; en estado denegado bloquea eventos propios y las pruebas sintéticas no permiten solicitudes externas. Los eventos preparados se limitan a vistas de página con ruta sin query y acciones generales existentes, sin texto libre ni identificadores personales. El código deniega señales y personalización publicitaria. Ocultar parámetros es una medida de reducción de riesgo y no garantiza que toda información sensible quede excluida. Los controles de propiedad verificados se documentan en `LANDING_021_CIERRE_PRIVACIDAD.md`; su configuración no es aprobación legal ni autorización para activar la medición.
-
-La propiedad URL-prefix de Google Search Console para `https://landing-page-rutitas.vercel.app/` fue creada bajo la cuenta oficial. Aún no está verificada: producción no sirve el archivo de verificación nuevo. No se ha enviado sitemap ni solicitado indexación. Google informa que la recopilación de datos de una propiedad puede empezar al añadirla, incluso antes de verificarla; no se confirmó que ya haya datos disponibles para Rutitas. Esto no significa que la Landing mida analítica de navegación y no permite afirmar un tratamiento concreto de datos personales de visitantes. Fuente: [Ayuda de verificación de propiedad de Search Console](https://support.google.com/webmasters/answer/9008080?hl=es).
-
-Los datos técnicos que Google Analytics o Search Console puedan procesar, su retención, región, destinatarios y condiciones deben confirmarse con las consolas/proveedores y ser ratificados por el responsable. Vercel aloja la Landing; Microsoft Azure y MongoDB Atlas son infraestructura de Backend reportada como desplegada, pero no se ha verificado tratamiento efectivo de datos personales. Google Maps Platform y Google Play son previstos o pendientes de confirmar como proveedores efectivos.
-
-## 10. Actualizaciones
-
-La versión aprobada del aviso, su fecha de entrada en vigor y los cambios relevantes se comunicarán mediante la misma dirección `/privacidad` y por otros medios que el responsable establezca cuando sea necesario.
-
-**Pendiente de cierre:** ratificación legal del carácter del responsable y su identidad; confirmación de si un domicilio puede publicarse; inventario del tratamiento efectivo; finalidades y datos técnicos por proveedor; proveedores, regiones/transferencias y condiciones; ratificación del plazo previsto de hasta 2 meses por categoría; revisión de los controles de GA4; designación formal y operación del procedimiento ARCO; implementación/validación de eliminación por Mark y Ame; y revisión legal final. El plazo de recuperación de 7 días tras confirmación del Backend es distinto de la conservación general prevista. El aviso se mantiene como borrador no ratificado.
-
-**Fuente normativa consultada para esta candidata:** [LFPDPPP, texto vigente, Cámara de Diputados](https://www.diputados.gob.mx/LeyesBiblio/pdf/LFPDPPP.pdf) (arts. 28–31). La referencia no constituye dictamen de aplicabilidad ni revisión legal.
+La evidencia histórica de Android/Backend, el reporte de infraestructura, la configuración leída de GA4/Search Console y sus límites permanecen en [`VALIDACIONES_PRIVACIDAD.md`](VALIDACIONES_PRIVACIDAD.md). Esta referencia interna no sustituye la validación del contenido público.

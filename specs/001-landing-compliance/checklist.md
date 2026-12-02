@@ -14,7 +14,7 @@
 - [x] Scripts de calidad y pruebas ejecutados; resultados en `docs/pruebas.md`.
 - [x] Workflow de Pull Request definido con permisos mínimos y artefactos; falta su ejecución en GitHub y exigir el check en protección de rama.
 - [x] Auditoría npm ejecutada; el escaneo Gitleaks local no se pudo ejecutar y está configurado en CI.
-- [x] Constitución permanece `PENDIENTE_RATIFICACION`.
+- [x] Estado al checklist inicial (2026-11-05): Constitución `PENDIENTE_RATIFICACION`; coordinación la ratificó técnicamente el 2026-11-25, conservando sus principios.
 - [x] No se hicieron commits, push, cambios remotos de Vercel ni despliegue productivo.
 
 ## LANDING-005 — presentación (verificado localmente)
@@ -159,3 +159,122 @@
 - [ ] Ratificación humana/legal de carácter del responsable, tratamientos, finalidades/bases, proveedores/transferencias, retención, ARCO y aviso final.
 - [ ] Mark y Ame implementan/prueban eliminación remota; no se ofrece canal por email como operativo.
 - [ ] No merge, producción, GA4/GTM, cambios Vercel ni gastos adicionales en esta tarea.
+
+## LANDING-FINAL-001 — validación de entrega (2026-11-30)
+
+- [x] Se creó `feature/landing-final-001` desde `origin/main` actualizado; `LANDING_013.diff` y `evidence/` permanecen fuera del staging.
+- [x] El aviso candidato conserva «BORRADOR NO RATIFICADO», no publica domicilio y diferencia Backend reportado/desplegado de tratamiento efectivo, Android DEMO y funciones no operativas.
+- [x] GA4 reabierto en modo lectura bajo la cuenta oficial: retención evento/usuario 2 meses; reset, Signals, datos de usuario, personalización 0/307 regiones, ubicación/dispositivo granular y medición mejorada apagados; redacción de correo y 17 claves activa. Flujo sin recogida/datos; ID real no configurado localmente ni en variables Vercel.
+- [x] Search Console, cuenta oficial: panel muestra sitemap correcto y 1 página indexada; no se volvió a enviar sitemap ni se solicitó indexación.
+- [x] Vercel: equipo Hobby, repositorio correcto, `Only build production`, `Require Log In`/Standard Protection activos para dominios no personalizados, sin variables de entorno del proyecto. La URL `.vercel.app` no se ha verificado accesible públicamente sin sesión.
+- [x] `cross-spawn` transitivo de ESLint actualizado solo en `package-lock.json` de 7.0.6 a 7.1.2; `npm audit --audit-level=high` reporta 0. No se usa excepción de audit.
+- [ ] La consulta actual de facturación completa no está disponible; no afirmar que el gasto real total de la cuenta sea cero. Antes de un deployment, confirmar el gate económico en Vercel.
+- [ ] Publicación requiere identificar al responsable jurídico y completar/revisar tratamientos, finalidades, proveedores/transferencias, retención y procedimiento ARCO; revisión legal final y firma humana de riesgo residual.
+- [x] Estado al corte 2026-11-30: acceso público no comprobado y posible cambio de protección sin ejecutar. **Supersedido por la prueba anónima del 2026-12-01:** el dominio productivo responde 200 sin iniciar sesión; no se cambió configuración. Ver checklist de continuación abajo.
+
+## LANDING-FINAL-001 — continuación de cierre (2026-12-01)
+
+- [x] `https://landing-page-rutitas.vercel.app/` comprobado sin sesión: HTTP 200 y título esperado. `/privacidad` y `/eliminar-cuenta` también devuelven HTTP 200; el shell SPA requiere JavaScript para el contenido, confirmado previamente en ventana privada.
+- [x] Proyecto leído sin cambios: SSO protection enabled, password protection disabled, no variables visibles. El dominio productivo es público; no se cambió `Require Log In`.
+- [x] Deployment de `4c33a7f…`: `CANCELED`, target null, eventos de build vacíos. No hay Preview activa para probar su protección. Producción actual: `READY` desde `main` `e869bd2…`; la rama candidata no está desplegada.
+- [x] CI del PR #19 para `4c33a7f…` PASS (run 46587348017). El PR permanece Draft.
+- [x] CI del commit correctivo `4b0585f…` PASS (run 46592774063); Gitleaks y todos los pasos posteriores finalizaron success. El deployment Vercel ligado a este SHA fue omitido por `Only build production` (`CANCELED`, sin eventos de build); no hay Preview.
+- [x] CI más reciente del SHA documental `5ef347b…` PASS (run 46593510017). Vercel omitió la compilación de rama por `Ignored Build Step` (deployment cancelado, cero eventos de build).
+- [x] Prueba de consentimiento con ID sintético: E2E Chromium 1/1 y Vitest focal 5/5; solicitudes a proveedores bloqueadas o sintéticas, sin ID real.
+- [x] Lectura administrativa en Edge/sesión oficial (2026-12-01): Hobby Active, sin método de pago y sin facturas; AI Gateway $0.00 / Auto-reload Off; uso de 30 días debajo de las cuotas Hobby observadas; Priority projects y Microfrontends sin proyectos, Custom Environments 0, add-ons toggles apagados. API de cargos sigue `costs_not_found`, así que no certificar ledger total vacío ni cero gasto acumulado.
+- [ ] Coordinación debe confirmar que el uso universitario cumple las condiciones personales/no comerciales de Hobby. La evidencia no garantiza que uso futuro, cambios de plan/add-ons o servicios externos no generen cargos.
+- [ ] Completar la hoja de aprobación legal, ratificar aviso y aprobar/operar ARCO. La eliminación remota permanece no operativa.
+- [ ] Firmar o rechazar la constancia de aceptación del riesgo residual. CI y audit sin vulnerabilidades no equivalen a riesgo cero.
+- [ ] Mantener PR #19 Draft; no merge, GA4/GTM ni despliegue hasta cerrar gates.
+- [ ] Eliminación remota sigue no operativa; Android continúa DEMO; reservas y viajes multiusuario no se ofrecen.
+
+## LANDING-FINAL-001 — cierre de bloqueos documentales (2026-12-01)
+
+- [x] Constancia de riesgo actualizada al SHA `dd74b37f9e5ea99d6fa42236ebf901fa0eb78834` y CI `46595161348` (`success`); firma/decisión humana sigue pendiente.
+- [x] Excepción `.gitleaksignore` cotejada con el contenido del commit histórico: únicamente texto de configuración booleana, sin credencial; excepción exacta y no global; Gitleaks aprobó en el CI del head actual.
+- [x] Inventario Backend actualizado a `main` `9b32a119defcea1b559ee201a178c032142e3415`: DELETE-001 code merged (#7), contrato recurrente no implementado (#12), Maps mock (#13). Se distingue código de despliegue/uso público/tratamiento real.
+- [x] Hoja legal reducida a ratificaciones pendientes; identidad candidata y contacto `rutitas.rutitas@gmail.com` se registran como información ya proporcionada, sin solicitarlos de nuevo. El aviso sigue BORRADOR NO RATIFICADO.
+- [x] Términos Hobby actuales revisados: §4 limita uso a personal/no comercial. La elegibilidad del equipo/proyecto académico no queda resuelta por la pantalla Hobby ni por el uso dentro de cuotas; consulta exacta a soporte documentada, no enviada.
+- [ ] Mark debe reconciliar la SDD DELETE-001 que aún señala “no iniciado/no ejecutado” con el código fusionado, confirmar SHA/worker en Azure y si hubo tratamiento real (sin datos personales).
+- [ ] Confirmación de elegibilidad Hobby o respuesta escrita de soporte; aceptar solo si no requiere gasto/cambio de plan.
+- [ ] Ratificación legal final basada en tratamientos y proveedores comprobados.
+- [ ] Aceptación o rechazo escrito y verificable de coordinación para la constancia de riesgo residual vigente.
+- [ ] Mantener PR #19 Draft, GA4/GTM inactivos, protecciones Vercel actuales y sin merge/producción hasta cumplir los gates.
+
+### Continuación productiva condicional — 2026-12-01
+
+- [x] CI del head `0b6bb4413216e6c969af653bbee42491fe50c1cb` terminó `success` en run `46594135497`, incluidos Gitleaks, SDD, lint, typecheck, build, Vitest, Playwright y audit.
+- [x] El deployment Vercel del head quedó `CANCELED`, target nulo, por `Only build production`; no hubo Preview compilada. No se cambió configuración.
+- [x] La URL productiva respondió HTTP 200 sin sesión; el contenido de esta rama no está desplegado.
+- [x] Se actualizó la descripción del PR #19 usando la sesión de GitHub en Edge/Brave después del 403 del conector; el PR permanece Draft.
+- [ ] Coordinación confirma que el uso universitario es no comercial y compatible con Hobby; la API de cargos no permite revisar el ledger (`costs_not_found`).
+- [ ] Ratificación del texto y tratamiento legal por persona responsable; el aviso sigue BORRADOR NO RATIFICADO y el canal ARCO/remoto no está operativo.
+- [ ] Firma humana de aceptación/rechazo del riesgo residual para el SHA evaluado; resultados CI/audit no significan riesgo cero.
+- [ ] GA4 real, Ready, merge y producción solo después de cerrar los gates anteriores; GTM permanece apagado.
+
+### Adenda de coordinación final — MAPS-001 / separación de tracks (2026-12-01)
+
+- [x] Verificado en GitHub: Backend PR #19 MAPS-001 merged (`e1ea487…`), CI #91 success; Backend PR #20 conciliación DELETE-001 merged (`7244b16…`), CI #92 success.
+- [x] Registrado por separado el reporte de coordinación sobre Azure/Atlas y siete endpoints técnicos. No se declaró que los SHA de esos PR estén desplegados, que todas las operaciones sean públicas o que exista procesamiento personal efectivo.
+- [x] Actualizados los documentos de privacidad: DELETE-001 en código y SDD reconciliada, pero worker/runtime/end-to-end no acreditados; `/eliminar-cuenta` sigue indicando que no está operativo.
+- [x] Separados LANDING-FINAL-001 (técnico/informativo), LANDING-LEGAL-001 (ratificación y ARCO) y LANDING-ANALYTICS-001 (activación real, mantenida apagada).
+- [ ] Coordinación confirma elegibilidad del proyecto académico bajo Hobby sin aceptar un plan/add-on; respuesta de soporte si persiste duda.
+- [ ] Responsable ratifica aviso, responsable/capacidad, tratamientos/finalidades, proveedores/transferencias, conservación/excepciones y ARCO operativo.
+- [x] Coordinación aceptó por escrito el riesgo técnico residual en LANDING-RELEASE-001 (2026-12-01); aceptación no equivale a riesgo cero, aprobación legal ni autorización de release.
+- [ ] Mantener Landing PR #19 como Draft hasta cerrar estos gates. Sin GA4/GTM, cambios Vercel ni uso de créditos.
+
+### Continuación administrativa — LANDING-FINAL-001 (2026-12-01)
+
+- [x] Preparar la consulta Hobby y registrar el bloqueo: sesión de ayuda mostraba otra cuenta; términos limitan tickets Hobby a facturación/login; sin caso ni respuesta. Canal recomendado: foro comunitario con cuenta oficial.
+- [x] Documentar flujo ARCO, cuatro plantillas y recorrido de escritorio enteramente ficticio; pruebas operativas de canal/identidad/producción NO EJECUTADAS; estado NO HABILITADO.
+- [x] Incorporar reporte Ulises (Azure West US 2, Atlas AWS `us-east-1`, backups inactivos según última evidencia, imagen `v1` del 2026-11-19) y sus límites; SHA runtime y hechos operacionales de Mark aún pendientes.
+- [x] Actualizar constancia de riesgo: código `dd74b37…`, CI #51 `46704372665` en commit documental `003ab91…`; coordinación aceptó por escrito el riesgo técnico acotado en LANDING-RELEASE-001 (2026-12-01), sin equivalencia a riesgo cero ni aprobación legal.
+- [x] Consolidar decisiones en hoja única; no repetir identidad/contacto ni divulgar domicilio particular.
+- [ ] Coordinación envía la consulta por foro oficial y registra respuesta; elegibilidad Hobby sigue no verificada.
+- [ ] Mark confirma únicamente SHA/runtime, categorías/finalidades y estados efectivos pendientes; sin investigación general nueva.
+- [ ] Ratificación legal y validación operativa ARCO. La aceptación escrita del riesgo técnico acotado está registrada y no significa riesgo cero. PR #19 queda Draft; GA4/GTM apagados y producción sin autorizar.
+
+### LANDING-CIERRE-003 — adenda de evidencia y simplificación de privacidad (2026-12-01)
+
+- [x] Corregir titularidad GitHub con API oficial: `rutitasrutitas-eng` es `owner.type=User`, repo público; no inferir organización por el namespace.
+- [x] Confirmar en metadatos del conector oficial Vercel que proyecto/equipo tienen conectado `rutitasrutitas-eng/LandingPage_Rutitas`; el SHA `e831067…` figura en un deployment `CANCELED` por Ignored Build Step, sin target/build verificado.
+- [x] Recalcular Hobby: no aplica la restricción documentada para Git organizations; uso académico no comercial es favorable en términos, pero no equivale a aprobación individual. La correspondencia del autor `DxRxXgSo` con owner Hobby/Login Connections sigue pendiente de confirmar por el owner.
+- [x] Registrar las prácticas generales Vercel para IP, telemetría y retención de logs separadas de lo verificado en Rutitas; Team Data Preferences devolvió 403 y no se cambió. Se recomienda revisión del owner y opt-out de entrenamiento de modelos si coordinación lo decide.
+- [x] Simplificar la candidata visitante `/privacidad`; mantenerla BORRADOR NO RATIFICADO, domicilio particular omitido, tratamientos/plazos/proveedores con estados diferenciados, GA4/GTM apagados y eliminación remota NO OPERATIVA.
+- [x] Registrar la recepción/respuesta/cierre del correo de prueba ficticia, confirmada por coordinación; no repetir búsqueda/envío. El ensayo no confirma asignación individual, identidad, plazos ni proceso completo.
+- [x] Preparar registro ARCO mínimo, ACL restringida, dueña por caso, clasificación, seguimiento, verificación proporcional, escalamiento, resolución y cierre en el procedimiento existente; aún NO HABILITADO.
+- [x] Validación local afectada (2026-12-01): `npm run lint`, `npm run typecheck`, Vitest focal 18/18, Playwright focal 2/2 escritorio+móvil, `npm run build`, `npm run sdd:verify` (30 documentos/71 requisitos) y `git diff --check` pasan. `git diff --cached --check` se registra al cierre; npm audit/Lighthouse y suites completas no repetidos por ausencia de cambios asociados.
+- [ ] Owner confirma identidad Git conectada/autoría antes de depender de builds Hobby; elegibilidad específica académica no ratificada por Vercel.
+- [ ] Coordinación/asesoría valida identidad/capacidad y domicilio legal, tratamientos efectivos, finalidad, proveedores/transferencias, retención por categoría, mecanismo ARCO, plazos y revisión final del aviso.
+- [ ] PR #19 permanece Draft. Los cambios locales aún no tienen commit/CI; no push, Ready, merge, despliegue, GA4/GTM, cambio Vercel ni gasto/créditos en esta actividad.
+
+### LANDING-CIERRE-004 — armonización legal, ARCO y conservación (2026-12-02)
+
+- [x] Separar en `/privacidad` la identidad jurídica pendiente del contacto operativo Equipo de Rutitas; no publicar nombre candidato ni domicilio particular.
+- [x] Documentar opciones verificables para limitar lo que se envía y borrar preferencias locales; avisar que el proceso formal ARCO sigue no habilitado.
+- [x] Revisar el almacenamiento de la aplicación: solo lectura de clave local de consentimiento en el código examinado; sin cookies/sessionStorage/IndexedDB/Cache Storage encontrados en el alcance de búsqueda.
+- [x] Preparar matriz de conservación por categoría; mantener los dos meses como propuesta, sin atribuirlos a logs/respaldos de terceros.
+- [x] Contrastar LFPDPPP vigente (reforma 14-11-2025), arts. 2, 15, 28, 29 y 31; separar los plazos legales de los internos.
+- [x] Documentar simulación ARCO ficticia con dueña de caso, seguimiento y cierre, sin interacción ni datos reales.
+- [ ] Owner coteja manualmente Vercel Login Connections con la autoría Git de `e831067…`; no cambiar conexión/autoría ni configuración.
+- [ ] Ratificar identidad/capacidad y domicilio legal publicable, contenido y tratamientos aplicables; ARCO continúa NO HABILITADO.
+- [ ] PR #19 sigue Draft. No push, Ready, merge, despliegue, activación de GA4/GTM ni cambios Vercel en LANDING-CIERRE-004.
+
+### Ajuste de alcance académico — LANDING-FINAL-001 (2026-12-01)
+
+- [x] Registrar decisión escrita de coordinación: proyecto universitario sin finalidad comercial prevista y sin mantenimiento postentrega.
+- [x] Reemplazar firma física/formalización empresarial interna por evidencia escrita y verificable de coordinación; no bajar las exigencias técnicas, funcionales, de pruebas, seguridad o SDD.
+- [x] Registrar coordinación como responsable operativo ARCO y aceptación del diseño preliminar; canal, asignación/seguimiento, verificación segura y prueba de coordinación aún pendientes antes de habilitarlo.
+- [x] Separar obligaciones legales/políticas externas condicionales de aprobaciones internas; no presumir exención académica, no publicar domicilio particular.
+- [x] Preparar estrategia de cierre y eliminación futura de datos en la matriz existente; no se borraron datos ni se alteró infraestructura.
+- [ ] Consulta Hobby por Vercel Community; respuesta pendiente. Aviso/legal final pendiente; la constancia de riesgo residual fue aceptada por escrito con alcance técnico acotado.
+- [x] Observación de solo lectura 2026-12-01: Hobby, configuración del proyecto y uso dentro de las cuotas visibles; Search Console indica sitemap Correcto y una URL indexada. No garantiza costo futuro ni confirma elegibilidad contractual.
+- [ ] Solicitar confirmación de elegibilidad Hobby solo después de aprobación humana; completar bajo coordinación la prueba operativa ARCO. El ejercicio de escritorio no habilita el canal.
+
+### LANDING-CIERRE-005 — preflight y ratificación interna ARCO (2026-12-02)
+
+- [x] Registrar la ratificación escrita de coordinación sobre controles internos ARCO y dejar explícito que el canal continúa NO HABILITADO.
+- [x] Conciliar los dos documentos legales pendientes sin publicar domicilio ni convertir el borrador en aviso ratificado.
+- [x] Consultar repo/PR/workflow GitHub y controles Vercel accesibles por API de solo lectura; registrar fuentes y límites.
+- [ ] Verificar en Edge Login Connections/autoría, Ignored Build Step, facturación, métodos de pago, add-ons/Priority, auto-reload, cuotas y Data Preferences. Ventana detectada minimizada; no se alteró nada.
+- [ ] Push condicionado: no ejecutar hasta cotejar todos los gates remotos requeridos y la identidad autora. PR #19 continúa Draft.

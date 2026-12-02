@@ -412,3 +412,175 @@ La primera corrida dirigida encontró tres aserciones desactualizadas/accesibili
 | Transmisión y despliegue | Observación de consola | No se activó GA4/GTM, no se enviaron eventos reales, no se accedió a Vercel ni Search Console y no se inició despliegue. |
 
 Esta actualización supersede los estados **NO VERIFICADOS** de la consola GA4 registrados para el intento del 25-11-2026; esos registros son históricos. La comprobación no representa una prueba de recepción de datos, no prueba ausencia de tratamientos anteriores y no sustituye la aprobación legal. La retención de GA4 no ratifica la conservación general propuesta para otras superficies de Rutitas.
+
+## LANDING-FINAL-001 — cierre de revisión local (2026-11-30)
+
+| Control | Ejecución | Resultado real |
+|---|---|---|
+| Estado Git | `git fetch origin main`; inspección de rama/HEAD/status | Rama `feature/landing-final-001`, base `origin/main` y HEAD inicial `e869bd2283dca9d11b633de5b78ed30df31d72c0`. `evidence/` y `LANDING_013.diff` estaban sin seguimiento antes de la revisión y se excluyen. No hay cambios remotos publicados para esta actividad. |
+| Dependencia | `npm ci`; `npm ls cross-spawn --all`; `npm audit --json`; `npm audit --audit-level=high` | `cross-spawn` transitivo de ESLint pasó de 7.0.6 a 7.1.2 por corrección patch en el lockfile; `package.json` no cambió. Instalación limpia: 233 paquetes; audit reportó 0 vulnerabilidades. No se usó `--force`, downgrade ni excepción. El script de instalación de esbuild no se aprobó; no impidió build o pruebas. |
+| Unitarias | `npm run test` | 4 archivos; **24/24 aprobadas**, 0 fallidas. |
+| E2E | `npm run test:e2e` | **27 aprobadas, 7 omitidas, 0 fallidas** (34 casos). Las omisiones son las condiciones previstas por la suite, incluida la ruta sintética de GA4 fuera de esta ejecución general. No se cuentan como aprobadas. |
+| Calidad y build | `npm run lint`; `npm run typecheck`; `npm run build` | Los tres comandos terminaron con exit 0. Build Vite 6.4.5; 37 módulos. El ID GA real permanece vacío. |
+| SDD y headers | `npm run sdd:verify`; `npm run test:vercel-headers` | Ambos exit 0. SDD valida 30 documentos y la trazabilidad vigente. La prueba local valida cuatro rutas legales, valores `X-Robots-Tag` declarados, Home y rewrite SPA; no es una respuesta HTTP de Vercel. |
+| Formato y audit | `npm audit --audit-level=high`; `git diff --check`; `git diff --cached --check` | Audit 0 vulnerabilidades; ambos diff-check exit 0. Audit limpio no equivale a riesgo cero ni a aceptación humana. |
+| Lighthouse local | Lighthouse CLI 13.6.0 con Chromium instalado, contra `vite preview` local | Escritorio: Performance 100, Accessibility 100, Best Practices 100, SEO 100; LCP 0.6 s, CLS 0, TBT 0 ms. Móvil: 98/100/100/100; LCP 2.4 s, CLS 0, TBT 0 ms. JSON de laboratorio en `%TEMP%\rutitas-landing-final-001-desktop.json` y `...-mobile.json`; no son datos de usuarios ni Production. |
+| Escaneo de secretos | Gitleaks local | No ejecutado: CLI no está instalada. No se instaló herramienta. El workflow de GitHub incluye Gitleaks, pero no se ejecutó en el SHA de esta rama. |
+| Consolas | Edge / GA4, GSC, GTM, Vercel, solo lectura | Resultados actuales resumidos en `LANDING_FINAL_001.md`. No se emitieron eventos GA4, no se activó GTM, no hubo Preview/deployment ni cambio de configuración. |
+| CI / publicación | GitHub | No hay CI para esta rama hasta crear el PR. `gh` CLI no está instalada. Ningún commit o push de LANDING-FINAL-001 se había realizado al momento de esta evidencia. |
+
+Las capturas automatizadas refrescadas por Playwright permanecen en `evidence/landing-014/` sin seguimiento y no se añaden al commit por la excepción documentada. No se afirma validación manual de Firefox/WebKit ni conformidad WCAG completa.
+
+### Actualización remota posterior al push — 2026-12-01
+
+La fila “CI / publicación” anterior es evidencia histórica del momento de la validación local y queda supersedida por esta actualización:
+
+| Control | Ejecución | Resultado observado |
+|---|---|---|
+| PR | GitHub PR [#19](https://github.com/rutitasrutitas-eng/LandingPage_Rutitas/pull/19) | Draft, rama `feature/landing-final-001` hacia `main`; commit `ddf6af17a48ace69fbc8b62085493f30218e3453`. |
+| GitHub Actions | Workflow [run 46586890383](https://github.com/rutitasrutitas-eng/LandingPage_Rutitas/actions/runs/46586890383), job `Verify landing page` | Estado `completed`, conclusión `success` en el SHA señalado. El workflow ejecuta los controles de Gitleaks, dependencias, SDD, lint, typecheck, build, Vitest, Playwright y npm audit definidos en `quality.yml`. No se atribuyen conteos de pruebas de CI que el resumen de ejecución no expuso. |
+| Check de Vercel en PR | Checks del PR #19 | `Vercel Preview Comments` pasó. El status de deployment fue `Canceled by Ignored Build Step`; el registro de Vercel quedó `CANCELED`, destino `null`, sin eventos de build observados. GitHub mostró `1 Skipped Deployment`. No hubo Preview compilada ni deployment de producción observado. |
+| Costos | Evidencia disponible para el proyecto | Plan Hobby observado previamente; no se observó build para este SHA ni hubo consumo de créditos de IA. La lectura completa de facturación no estuvo disponible, por lo que no se declara que el gasto total de la cuenta sea cero. |
+
+El PR sigue Draft. El éxito de CI no equivale a aprobación legal, aceptación del riesgo residual ni autorización para fusionar/publicar.
+
+### Continuación de LANDING-FINAL-001 — 2026-12-01
+
+| Control | Ejecución | Resultado observado |
+|---|---|---|
+| Consentimiento GA sintético | `$env:LANDING_E2E_GA_SYNTHETIC='1'; npx playwright test e2e/analytics-consent.spec.ts --project=chromium` | Exit 0; 1/1 aprobada. El test usa `G-SYNTHETIC123`; intercepta/aborta solicitudes a Google. No usa el Measurement ID real ni mide propiedad real. |
+| Vitest focal | `npx vitest run src/AnalyticsConsent.test.tsx src/analytics.test.ts` | Exit 0; 2 archivos, 5/5 aprobadas. |
+| Producción HTTP | GET anónimo a `/`, `/privacidad`, `/eliminar-cuenta` | Cada URL devolvió HTTP 200 con shell SPA y título “Rutitas — Tu comunidad, tu ruta”. La confirmación del contenido renderizado proviene de la prueba previa en ventana privada. No es el código del candidato: production está en `main` SHA `e869bd2283dca9d11b633de5b78ed30df31d72c0`. |
+| Deployment Vercel | API oficial de proyecto/deployments y eventos del SHA `4c33a7f…` | Registro `CANCELED`, target null; `list_deployment_events(builds=1)` devolvió 0 eventos. No hay Preview activa para probar su autenticación. Producción actual `READY` desde main. |
+| Protección | API de configuración del proyecto | SSO protection enabled (`all_except_custom_domains`), password protection disabled, variables visibles 0. La URL de producción es pública en prueba HTTP; no se alteró la configuración. |
+| Costos / AI Gateway | Edge, sesión oficial del equipo, Billing/Invoices/Usage y ventanas de add-ons (lectura 2026-12-01); métricas AI Gateway del proyecto 2026-11-01–2026-12-02 UTC | Hobby activo; no hay métodos de pago ni facturas. AI Gateway saldo $0.00, Auto-reload Off, y API sin filas de costo/solicitudes. Uso de 30 días: deployment storage 64.62 MB/10 GB; CDN requests 1.5K/1M; fast data transfer 55.92 MB/100 GB; CDN CPU 1s/1h. Priority projects y Microfrontends sin proyectos; Custom Environments 0. Add-ons con interruptores estaban desactivados. Bulk Redirects remite a configuración por proyecto, no se cambió. La API de cargos devolvió `costs_not_found`; esto no es el ledger de facturación y no garantiza costo $0 futuro. |
+| GitHub | PR #19 / run 46587348017 | PR abierto Draft, no fusionado, head `4c33a7f…`; CI `completed/success`. |
+| CI adicional y estado Vercel | PR #19 / run 46592774063, SHA `4b0585fd3277ea45d8fb90a4c6cb8ae1df7e9e10` | Todos los pasos del workflow pasaron: Gitleaks, instalación, SDD, lint, typecheck, build, Vitest, Playwright, audit y artefactos. Vercel check: `Canceled by Ignored Build Step`; deployment `dpl_BuG4NKVzLGLdo8GLFoMQaaCeE3AY` `CANCELED`, target null y eventos de build vacíos. Sin Preview generada. |
+| CI de cierre documental | PR #19 / run 46593510017, SHA `5ef347b8bf2df69aa26fbd02a1d0a29c6857c043` | Todos los pasos pasaron. Vercel lo omitió por `Ignored Build Step`: deployment `dpl_5oDCXuRUt12eXi9tDYkPf5A88RBE` `CANCELED`, target null y eventos de build vacíos. No hubo Preview ni build. No se guardó captura de la vista Billing; los valores se transcribieron de la sesión oficial de solo lectura. |
+| CI de actualización documental | PR #19 / run 46591828246 (`failure`) y run 46592774063 (`success`) | El run 46591828246 falló solo en Gitleaks: `generic-api-key` marcó una anotación de configuración Vercel en `Memoria.md:286`; la revisión con Gitleaks 8.30.0 del release oficial y checksum verificado confirmó que era texto de configuración, no una credencial. Se conservó el historial y se añadió únicamente el fingerprint histórico exacto a `.gitleaksignore`, cambiando la redacción para futuros commits. El run 46592774063 en SHA `4b0585fd3277ea45d8fb90a4c6cb8ae1df7e9e10` pasó Gitleaks, instalación, SDD, lint, typecheck, build, Vitest, Playwright, audit y publicación de evidencias. No se omitió el control. |
+
+Los anteriores estados de “acceso público no probado”, “no CI” y “economía administrativa pendiente” en filas históricas quedan supersedidos por esta continuación. No hubo llamada real a GA4, cambio de configuración Vercel, Preview activa, merge ni despliegue del candidato. La revisión del equipo fue de solo lectura y no consumió créditos de IA.
+
+## LANDING-FINAL-001 — actualización remota de CI y acceso (2026-12-01)
+
+| Control | Ejecución/evidencia | Resultado |
+|---|---|---|
+| CI del head | GitHub Actions [run 46594135497](https://github.com/rutitasrutitas-eng/LandingPage_Rutitas/actions/runs/46594135497), SHA `0b6bb4413216e6c969af653bbee42491fe50c1cb` | `success`; job completo. Gitleaks, SDD, lint, typecheck, build, Vitest, Playwright y npm audit finalizaron satisfactoriamente. No se atribuyen cantidades de CI no expuestas por la ejecución. |
+| Vercel rama candidata | `get_deployment` del SHA indicado | `CANCELED`, destino nulo y enlace de estado `Ignored Build Step`; no se generó Preview compilada. No se cambió configuración. |
+| Producción anónima | GET sin sesión a `https://landing-page-rutitas.vercel.app/` | HTTP 200 y título esperado. Corresponde a la producción actual, no a la rama candidata. |
+| PR | GitHub PR #19 | Abierto Draft, `feature/landing-final-001` → `main`. La descripción se corrigió en la UI autenticada después del 403 del conector y se comprobó que conserva Draft. |
+| Economía | Edge en sesión oficial; consulta de cargos por conector | Hobby activo, sin método de pago/facturas observadas; Usage bajo cuotas mostradas; AI Gateway $0.00/Auto-reload Off. El API de cargos devuelve `costs_not_found`; total histórico y costo futuro no quedan certificados. Falta confirmar compatibilidad del uso universitario con la restricción personal/no comercial de Hobby. |
+
+No se guardaron capturas nuevas de las pantallas de administración. La evidencia anterior de pruebas unitarias/e2e y Lighthouse sigue identificada como local; esta revalidación remota no vuelve a contar esas suites. El PR permanece Draft. Ratificación legal/ARCO, constancia humana de riesgo y elegibilidad Hobby faltan; no ejecutar GA4, Ready, merge ni producción hasta cerrarlos.
+
+### Cierre LANDING-FINAL-001 — reconciliación de gates, 2026-12-01
+
+| Validación documental | Resultado |
+|---|---|
+| Head y CI previo | SHA remoto `dd74b37f9e5ea99d6fa42236ebf901fa0eb78834`; GitHub Actions run `46595161348` `success` para el mismo SHA. No se inventa un conteo de tests que el resumen del run no expone aquí. |
+| Gitleaks | Excepción exacta cotejada con la línea histórica y los commits de corrección; línea contiene estados booleanos de protección Vercel, no una credencial. El run `46595161348` terminó `success`; la regla no está deshabilitada. |
+| Backend `main` | Lectura GitHub en `9b32a119defcea1b559ee201a178c032142e3415`; PR #7/#12/#13 y documentos actuales revisados. No se ejecutaron endpoints, servicios, tests nuevos de Backend ni consultas de datos. |
+| Términos Hobby | Términos oficiales revisados en línea: uso Hobby personal/no comercial. La elegibilidad del equipo universitario sigue sin respuesta oficial; la consulta se preparó, no se envió. |
+| Validación local tras estos cambios | Solo documentación/SDD. `npm run sdd:verify`: exit 0; 30 documentos, 36 requisitos LP-001 y trazabilidad verificados. `git diff --check` y `git diff --cached --check`: exit 0 tras corregir espacios finales; no había cambios staged. No se repiten suites de aplicación porque no se modificó código funcional. |
+
+Las conclusiones de aplicación continúan respaldadas por el CI del SHA indicado. Esta adenda no significa que se hayan vuelto a ejecutar Vitest, Playwright, build, npm audit, pruebas contra Backend o una Preview.
+# LANDING-FINAL-001 — actualización documental MAPS-001 — 2026-12-01
+
+Alcance: solo documentación/trazabilidad, sin cambios de React, pruebas, configuración, lockfile o dependencias.
+
+- `npm run sdd:verify`: PASS. Resultado real: 30 documentos, 36 requisitos 001, 14 requisitos 002, 8 requisitos 003 y 9 requisitos 004 con trazabilidad.
+- `git diff --check`: PASS.
+- `git diff --cached --check`: PASS (staging vacío al ejecutar).
+- No se volvieron a ejecutar Vitest, Playwright, lint, typecheck, build, audit ni Lighthouse: esta actualización no modifica código ni dependencias. Evidencia funcional previa sigue siendo la del head `dd74b37f9e5ea99d6fa42236ebf901fa0eb78834`, respaldada por GitHub Actions run `46595161348` (`success`); Vitest 24/24 y Playwright 27 aprobadas, 7 omitidas, 0 fallidas son las cifras ya registradas para la base validada, no nuevas ejecuciones en este corte.
+- Los merges Backend PR #19/#20 y Actions #91/#92 se consultaron directamente en GitHub. No se consultaron recursos Azure/Atlas ni se ejecutaron pruebas contra infraestructura.
+- Tras el commit/push autorizado de esta actualización documental, GitHub Actions debe ejecutar sobre el nuevo SHA; el resultado se anotará en el paquete de entrega, sin otro commit creado solo para copiar métricas históricas.
+
+## LANDING-CIERRE-001 — validación local dirigida — 2026-12-01
+
+El árbol local se encuentra en la rama `feature/landing-final-001`, cuyo HEAD base es `e831067fc787a19bd6d1bdc5a8ed64bda3dbd3d1`. Los cambios de trabajo de esta actividad no tienen commit y no están incluidos en el CI remoto #52.
+
+| Control | Resultado real | Observación |
+|---|---|---|
+| `npm run lint` | PASS, exit 0 | ESLint sin warnings. |
+| `npm run typecheck` | PASS, exit 0 | `tsc --noEmit`. |
+| `npm run test` | PASS, 24/24; 4 archivos | Se actualizaron aserciones que aún exigían la descripción previa del Backend, para comprobar separación entre despliegue reportado, modelos y tratamiento real, además del aviso de IP/telemetría de Vercel. |
+| `npm run test:e2e` | PASS, 27 aprobadas, 7 omitidas, 0 fallidas; 34 totales | Las omisiones corresponden a pruebas sintéticas de Analytics que requieren `LANDING_E2E_GA_SYNTHETIC=1` (4 casos entre Chromium/escritorio y móvil), aislamiento modal que requiere `VITE_GA_MEASUREMENT_ID` sintético (2 casos), y una regresión de captura/reload del hero diseñada solo para Chromium de escritorio (1 caso móvil). No se configuró el ID real ni se enviaron solicitudes a Google. Las pruebas sintéticas omitidas no se cuentan como aprobadas; su evidencia separada previa se conserva en el historial. |
+| `npm run build` | PASS, exit 0 | Vite 6.4.5 generó `dist`; ningún paquete o lockfile fue modificado. |
+| `npm run sdd:verify` | PASS, exit 0 | 30 documentos; 39, 14, 8 y 9 requisitos en las cuatro especificaciones con trazabilidad. |
+| `git diff --check` | PASS, exit 0 | Solo advertencias de conversión LF/CRLF de PowerShell en cuatro Markdown, sin errores de whitespace. |
+| `git diff --cached --check` | PASS, exit 0 | No hay cambios staged. |
+
+En el primer intento Vitest falló 1 aserción y Playwright falló 2 casos por buscar literalmente el copy antiguo. Se corrigieron las expectativas para verificar el contenido vigente, sin quitar casos ni relajar sus criterios; la ejecución final completa pasó. No se repitieron `npm audit`, Lighthouse ni el test sintético aislado: no hubo cambios de dependencias ni necesidad técnica para volverlos a ejecutar. No se inició Preview, deployment ni Analytics real.
+
+GitHub confirma PR #19 Draft, remoto `e831067…` hacia `main` `e869bd2…`; Actions run #52 (`46715205297`) es `success` en el SHA remoto. Este run no valida las ediciones locales sin commit de LANDING-CIERRE-001.
+
+## LANDING-CIERRE-002 — Analytics sintético — 2026-12-01
+
+Se ejecutaron los seis escenarios E2E de Analytics que estaban omitidos en la corrida completa anterior, con `G-SYNTHETIC123`; el Measurement ID real permaneció vacío. El primer filtro ejecutó cuatro escenarios y dejó dos pruebas de aislamiento modal omitidas porque su guard requiere también la variable sintética en el proceso de Playwright. Se repitieron esos dos escenarios con el valor sintético y ambos pasaron.
+
+| Escenario | Resultado | Aislamiento |
+|---|---|---|
+| Consentimiento sintético: rechazo, aceptación, revocación, reaceptación, persistencia, evento único y solicitudes tras revocar | 2/2 PASS (Chromium y móvil) | `google-analytics.com` y `googletagmanager.com` fueron interceptados/abortados. No se transmitieron eventos a Google. |
+| Integración GA4 sintética: opt-in, una vista de página, revocación y ausencia de GTM | 2/2 PASS (Chromium y móvil) | La única carga de `gtag.js` fue servida por la ruta local interceptada de Playwright; no hubo solicitud externa efectiva. |
+| Aislamiento de los controles Analytics mientras un diálogo está abierto | 2/2 PASS (Chromium y móvil) | No se observó solicitud externa; los controles quedaron inertes detrás del diálogo. |
+
+En consecuencia, los seis casos omitidos relativos a Analytics en el E2E completo cuentan ahora con ejecución local sintética satisfactoria. Permanece omitido el caso del hero diseñado para Chromium de escritorio al ejecutarse en móvil; esa omisión no corresponde a Analytics. No se activaron GA4/GTM ni se llamó a endpoints reales.
+
+## LANDING-RELEASE-001 — observación de Vercel y Search Console (2026-12-01)
+
+Esta es evidencia de inspección visual de solo lectura, no una prueba automatizada de la aplicación:
+
+- Vercel: equipo `rutitasrutitas-8977`, proyecto `landing-page-rutitas`, plan Hobby. Billing mostró ausencia de método de pago y facturas. AI Gateway mostró `$0.00` y Auto-reload Off. Usage (30 días): storage 64.62 MB/10 GB; CDN 1.5K/1M; transferencia 55.92 MB/100 GB. Los valores están dentro de cuotas mostradas, no constituyen límite monetario duro ni garantía de costo futuro; la API de cargos había respondido `costs_not_found`.
+- Configuración de proyecto: repo `rutitasrutitas-eng/LandingPage_Rutitas`, Production Branch `main`, Ignored Build Step `Only build production`, Standard Protection y Require Log In. No se cambió configuración ni se inició deployment.
+- Search Console, propiedad URL-prefix oficial: `/sitemap.xml` en estado Correcto, enviado 2026-11-26, leído 2026-11-28, una URL descubierta; vista general muestra una URL indexada. No se solicitó indexación en esta revisión.
+- Evidencia visual: observación y transcripción de la UI autenticada; no se guardó captura sanitizada como archivo.
+- Pruebas de aplicación: no se repitieron lint, typecheck, Vitest, Playwright, build, npm audit o Lighthouse porque el delta es exclusivamente documental. La aceptación ARCO continúa siendo un ejercicio de escritorio; no se envió correo ni se completó prueba operativa del buzón.
+
+## LANDING-CIERRE-003 — aviso público y trazabilidad — 2026-12-01
+
+Cambios de texto en `/privacidad`, aserciones unitarias/E2E y documentación interna sobre Hobby, Vercel/privacidad y ARCO. No se modificó configuración ni dependencias.
+
+| Comprobación | Resultado | Detalle |
+|---|---|---|
+| `npm run lint` | PASS | ESLint, exit 0. |
+| `npm run typecheck` | PASS | TypeScript, exit 0. |
+| `npx vitest run src/App.test.tsx` | PASS | 18/18 tests, una suite. |
+| `npm run test:e2e -- --grep "privacy and account deletion distinguish local DEMO code from remote service"` | PASS | 2/2 (Chromium y mobile-Chromium), ruta de privacidad/eliminación. |
+| `npm run build` | PASS | Vite 6.4.5, exit 0; `dist` generado. |
+| `npm run sdd:verify` | PASS | 30 documentos; requisitos trazados: 40+14+8+9 = 71. |
+| `git diff --check` | PASS | Exit 0; advertencias de normalización LF/CRLF de PowerShell, sin whitespace errors. |
+| `git diff --cached --check` | PASS | Sin errores; no hay archivos staged. |
+
+La primera ejecución tras el cambio encontró expectativas unitarias y E2E que buscaban copy antiguo; se ajustaron para verificar el contenido actual sin retirar escenarios ni debilitar criterios. Las ejecuciones finales anteriores arriba son satisfactorias. No se repitieron la suite Vitest completa, E2E completa, `npm audit`, Lighthouse o pruebas Analytics sintéticas porque no hubo cambios en dependencias, medición ni lógica Analytics. El ID real sigue desactivado, GTM apagado, sin solicitudes Google, deploy, costo ni créditos. CI #52 continúa siendo la única evidencia remota y cubre SHA `e831067…`, no estos cambios locales.
+
+## LANDING-CIERRE-004 — corrección factual de privacidad y trazabilidad — 2026-12-02
+
+Alcance probado: nueva redacción de identidad/contacto, opciones de limitación y almacenamiento local en la candidata pública; aserciones para evitar que la identidad candidata se publique; y descripción de `localStorage`. La inspección estática y el ensayo ARCO documental no acceden a datos reales.
+
+| Validación | Resultado | Evidencia |
+|---|---|---|
+| `npm run lint` | PASS | Exit 0. |
+| `npm run typecheck` | PASS | Exit 0. |
+| `npm run test -- --reporter=dot` | PASS | Vitest: 24/24, 4 archivos. Primera ejecución detectó 1 expectativa con texto anterior; se corrigió la expectativa y la suite final pasó. |
+| `npm run test:e2e -- --grep "privacy and account deletion distinguish local DEMO code from remote service"` | PASS | Playwright: 2/2, Chromium y mobile-Chromium. Primera ejecución detectó 2 aserciones con texto anterior; tras actualizar el test, ambos proyectos pasan. |
+| `npm run build` | PASS | Vite 6.4.5, exit 0. |
+| `npm run sdd:verify` | PASS | Exit 0; 30 documentos, 41 requisitos 001, 14 requisitos 002, 8 requisitos 003 y 9 requisitos 004 (72 requisitos trazados). |
+| `git diff --check` / `git diff --cached --check` | PASS | Exit 0, sin whitespace errors; repetir antes de commit. |
+
+No se ejecutó `npm audit`, Lighthouse, CI remoto ni pruebas contra servicios externos: las dependencias, medición, build runtime remoto y diseño no cambiaron. El PR #19 remoto continúa con el SHA previo y CI anterior; esta validación es local y no lo actualiza. Analytics/GTM permanecen apagados, no se transmitieron datos, no hubo cambio de Vercel, push, merge o despliegue.
+
+## LANDING-CIERRE-005 — preflight y ratificación interna ARCO — 2026-12-02
+
+Cambios solo documentales. No se repitieron lint, typecheck, Vitest, Playwright, build, audit ni Lighthouse porque no cambió código, dependencias ni superficie ejecutable.
+
+| Comprobación | Resultado | Evidencia |
+|---|---|---|
+| `npm run sdd:verify` | PASS | 30 documentos; 42 requisitos 001, 14 requisitos 002, 8 requisitos 003 y 9 requisitos 004 (73 trazados). |
+| `git diff --check` / `git diff --cached --check` | PASS | Exit 0, sin errores de whitespace; no hay cambios staged. |
+| GitHub remoto | PASS parcial | Repo público, default `main`, PR #19 Draft; head remoto `e831067fc787a19bd6d1bdc5a8ed64bda3dbd3d1`. El PR aún describe `dd74b37…`; no se actualizó su cuerpo. |
+| GitHub Actions | PASS en head remoto anterior | Workflow #52 (`46715205297`) terminó `success` para `e831067…`, no para el árbol local/HEAD `29f2d99…`. Workflow usa `ubuntu-latest`; runner estándar gratuito para repo público según docs oficiales. La cuota de artifacts/cache y facturación global no se inspeccionaron. |
+| Vercel | INCOMPLETO | API read-only confirma Hobby, repo conectado y deployment production READY. Para el head remoto `e831067…` figura deployment `CANCELED` con target nulo, sin evidencia de build terminado. Edge no accesible porque la ventana está minimizada. Sin acciones remotas. |
+
+Coordinación ratificó por escrito los controles organizativos ARCO el 2026-12-02. No se comprobaron ACL, método seguro de identidad, plazos ni retención legal; ARCO continúa NO HABILITADO. La conservación prevista de hasta dos meses sigue como propuesta y no se atribuye a hosting, proveedores o respaldos.
+
+Fuentes oficiales consultadas para costo de runners: [GitHub Actions billing and usage](https://docs.github.com/en/actions/concepts/billing-and-usage) y [Choosing the runner for a job](https://docs.github.com/en/actions/how-tos/write-workflows/choose-where-workflows-run/choose-the-runner-for-a-job). La gratuidad de runner estándar en repos públicos no prueba que toda la cuenta, el almacenamiento de artefactos o integraciones externas estén libres de cargos.

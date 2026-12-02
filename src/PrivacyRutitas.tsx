@@ -40,9 +40,9 @@ export default function PrivacyRutitas() {
             <p className="pr-lead">Queremos que sepas qué información utiliza Rutitas, para qué la necesita y cómo puedes ejercer tus derechos.</p>
             <div className="pr-notice" role="status">
               <span className="pr-notice-dot" aria-hidden="true" />
-              <p><strong>Borrador no ratificado.</strong> Coordinación proporcionó la identidad y el domicilio indicados abajo para esta versión candidata. Aún deben confirmarse legalmente el carácter del responsable, los tratamientos efectivos, los proveedores y la aplicación de los plazos antes de usar este texto como aviso vigente.</p>
+              <p><strong>Borrador no ratificado.</strong> La identidad y capacidad legal de la persona responsable, así como el domicilio legal que corresponda, están pendientes de validación. No se publica domicilio particular. También deben confirmarse los tratamientos efectivos, los proveedores y los plazos antes de usar este texto como aviso vigente.</p>
             </div>
-            <p className="pr-version">Versión de trabajo: 25 de noviembre de 2026 · Entrada en vigor: pendiente de aprobación</p>
+            <p className="pr-version">Versión de trabajo: 2 de diciembre de 2026 · Entrada en vigor: pendiente de aprobación</p>
           </div>
         </div>
 
@@ -63,81 +63,81 @@ export default function PrivacyRutitas() {
               <span className="pr-section-num">01 / RESPONSABLE</span>
               <h2 id="h-responsable">Quién protege tus datos</h2>
               <p>Rutitas es un proyecto universitario de movilidad compartida. El <strong>Equipo de Rutitas</strong> coordina su operación.</p>
-              <p>Para esta versión candidata, coordinación indica como persona responsable a <strong>David Rafael Aguilar Solis</strong>. Su carácter y los datos de identificación aplicables requieren ratificación legal; el domicilio se mantiene pendiente de autorización expresa para publicación. La comunidad universitaria piloto no se considera responsable por el solo hecho de participar.</p>
+              <p>La identidad, capacidad y domicilio legal de quien resulte responsable están pendientes de confirmación. El <strong>Equipo de Rutitas</strong> es el contacto operativo del proyecto, no una determinación de quién es jurídicamente responsable. La comunidad universitaria piloto no se considera responsable por el solo hecho de participar.</p>
             </section>
 
             <section id="datos" aria-labelledby="h-datos" className="pr-section">
               <span className="pr-section-num">02 / DATOS PERSONALES</span>
               <h2 id="h-datos">Qué información tratamos</h2>
-              <p>La Landing es informativa y no ofrece registro ni formularios. La versión Android disponible para pruebas usa un modo DEMO: la información de ejemplo, perfiles, imágenes y documentos se guardan en el dispositivo. Esto no demuestra que se envíen a un servidor.</p>
-              <p>El equipo reportó que el Backend está desplegado en Azure con MongoDB Atlas y cuenta con siete endpoints técnicos para autenticación, perfil y consulta de rutas. No hay evidencia suficiente para confirmar que el público pueda usarlos ni que se estén recibiendo o almacenando datos personales de usuarios.</p>
-              <p>Las reservas y los viajes multiusuario todavía no están operativos. Las categorías y el uso efectivo de datos de cualquier versión futura deberán confirmarse antes de ofrecer esas funciones.</p>
+              <p>Esta página informa sobre la Landing actual. No ofrece registro, formularios ni carga de archivos. Si escribes voluntariamente al correo de contacto, el Equipo de Rutitas recibe los datos incluidos en tu mensaje para responder y dar seguimiento; procura no enviar contraseñas, códigos ni documentos personales innecesarios.</p>
+              <p>Vercel, proveedor que aloja la Landing, indica en su aviso general que puede procesar datos técnicos como dirección IP, información derivada de ella, datos del navegador y telemetría. No se ha verificado qué registros específicos se generan para Rutitas ni su conservación efectiva. Google aloja el buzón oficial; sus datos y plazos concretos también deben confirmarse.</p>
+              <p>Android se encuentra en modo DEMO: los perfiles y archivos de ejemplo observados se guardan localmente en el dispositivo. El informe técnico describe un Backend desplegado según infraestructura y siete endpoints; eso no demuestra por sí solo que esta Landing o la DEMO los usen, ni que se hayan recibido o almacenado datos personales de usuarios. Reservas y viajes multiusuario no están operativos.</p>
             </section>
 
             <section id="finalidades" aria-labelledby="h-finalidades" className="pr-section">
               <span className="pr-section-num">03 / FINALIDADES</span>
               <h2 id="h-finalidades">Para qué usamos tu información</h2>
-              <p>Hoy la Landing presenta el proyecto. Android se mantiene en modo DEMO y sus datos de ejemplo son locales. Aunque la infraestructura reportó un Backend desplegado, el uso real por personas usuarias y el tratamiento de datos no están confirmados.</p>
-              <p>La finalidad futura de Rutitas es facilitar que una comunidad universitaria conozca rutas compartidas y, después, pueda coordinar viajes. Reservas y viajes multiusuario aún no están disponibles; este aviso deberá actualizarse antes de ofrecerlos.</p>
-              <p>No se han confirmado finalidades secundarias. Cualquier uso distinto de presentar el proyecto o probar localmente la DEMO debe validarse y comunicarse antes de activarse.</p>
+              <p>En la Landing, el propósito es presentar el proyecto y responder los mensajes que las personas envíen voluntariamente al correo oficial. Search Console se utiliza para revisar cómo aparece el sitio en búsquedas; no es una etiqueta de seguimiento instalada en esta página.</p>
+              <p>GA4 y Google Tag Manager están apagados en la Landing: no se envían eventos de Analytics. Android DEMO se usa para pruebas locales. El uso del Backend con cuentas reales y cualquier finalidad adicional no están confirmados.</p>
+              <p>La coordinación futura de rutas y viajes es un objetivo del proyecto, no un servicio disponible actualmente. Antes de habilitar nuevas funciones o tratamientos, se deberá confirmar y comunicar su finalidad y datos involucrados.</p>
             </section>
 
             <section id="permisos" aria-labelledby="h-permisos" className="pr-section">
               <span className="pr-section-num">04 / PERMISOS</span>
               <h2 id="h-permisos">Ubicación, cámara y documentos</h2>
-              <p>Android puede solicitar ubicación y acceso a la cámara para funciones que están en desarrollo. En el modo DEMO revisado, las fotos y documentos de ejemplo se guardan localmente. No se confirmó transmisión de esa información al Backend.</p>
-              <p>La finalidad, el momento de solicitud y la forma de uso de cada permiso deberán explicarse en la aplicación antes de habilitar la función correspondiente. No se afirma que exista seguimiento continuo.</p>
+              <p>La Landing no solicita ubicación ni acceso a la cámara. En Android DEMO, la aplicación puede mostrar permisos relacionados con funciones de prueba; las fotos y documentos de ejemplo observados se conservan en el dispositivo. No se ha confirmado que se transmitan al Backend.</p>
+              <p>Estas funciones no se anuncian como disponibles al público. Su finalidad, permisos y tratamiento deberán explicarse antes de habilitarlas.</p>
             </section>
 
             <section id="compartir" aria-labelledby="h-compartir" className="pr-section">
               <span className="pr-section-num">05 / TERCEROS</span>
               <h2 id="h-compartir">Con quién podría compartirse</h2>
-              <p>Vercel aloja esta Landing. El equipo reportó que Azure y MongoDB Atlas alojan la infraestructura del Backend, pero no se comprobó que ese servicio esté procesando datos personales de usuarios.</p>
-              <p>La cuenta de Google Analytics 4 está preparada para la Landing, pero el sitio no tiene configurado el ID de medición y no muestra datos recibidos. Google Tag Manager no tiene etiquetas publicadas. La propiedad de Google Search Console se creó para el sitio, pero no se ha verificado ni se confirmaron informes disponibles. Google indica que la recopilación para una propiedad puede empezar al añadirla, antes de verificarla.</p>
-              <p>Google Maps Platform y Google Play se consideran servicios futuros o pendientes de confirmar. La disponibilidad de estos servicios no se debe inferir de su mención en este aviso.</p>
+              <p>Actualmente se utilizan Vercel para alojar el sitio y Google para el buzón oficial y la administración de Search Console. Vercel publica que sus servicios pueden procesar IP, datos de solicitud/dispositivo, telemetría y otra información técnica. La consola de Rutitas no permitió confirmar los registros concretos, la finalidad configurada ni su retención.</p>
+              <p>Los servicios del sitio pueden implicar procesamiento fuera de México según las condiciones de cada proveedor. No se ha confirmado qué categorías de datos de Rutitas se procesan en cada ubicación ni una transferencia concreta. La capacidad del responsable, los proveedores efectivos, los términos aplicables y las salvaguardas deben validarse antes de ratificar el aviso.</p>
+              <p>La propiedad de GA4 existe, pero el flujo web revisado no estaba recogiendo datos y el ID real no está configurado en la Landing. Google Maps Platform, Azure/MongoDB Atlas para uso con personas usuarias y Google Play no se consideran tratamientos actuales comprobados para esta página.</p>
             </section>
 
             <section id="seguridad" aria-labelledby="h-seguridad" className="pr-section">
               <span className="pr-section-num">06 / PROTECCIÓN</span>
               <h2 id="h-seguridad">Almacenamiento y seguridad</h2>
-              <p>La infraestructura del Backend fue reportada como desplegada en Azure con MongoDB Atlas. Android DEMO guarda datos de ejemplo en el dispositivo. No se ha completado una revisión independiente de todas las medidas aplicadas al tratamiento efectivo de datos personales.</p>
-              <p>Las medidas técnicas y organizativas, los accesos, las copias de seguridad y la respuesta ante incidentes deben ser confirmados por el responsable antes de aprobar este aviso.</p>
+              <p>La Landing se sirve mediante HTTPS. El proveedor informa de medidas y controles propios, pero no se ha verificado la configuración de registros, accesos o retención específica de Rutitas. No envíes información sensible por el sitio o por correo ordinario.</p>
+              <p>La infraestructura reportó una API en Azure y una base en MongoDB Atlas. El estado de backups, la imagen desplegada y sus controles son evidencia técnica separada; no confirman qué datos se procesan efectivamente ni qué copias existen. Android DEMO guarda datos de ejemplo en el dispositivo.</p>
             </section>
 
             <section id="retencion" aria-labelledby="h-retencion" className="pr-section">
               <span className="pr-section-num">07 / CONTROL</span>
               <h2 id="h-retencion">Conservación y eliminación</h2>
-              <p>La conservación general de datos personales se estima en <strong>hasta 2 meses</strong>, sujeta a revisión técnica y legal. Este plazo general es distinto de la recuperación prevista cuando se solicite eliminar una cuenta.</p>
-              <p>El procedimiento futuro contempla <strong>7 días de recuperación</strong> después de que el Backend confirme la solicitud. Durante ese plazo se bloquearía el acceso normal y podría cancelarse la solicitud. Tras el plazo, se eliminarían la cuenta y los datos asociados, salvo excepciones legales justificadas. <strong>La eliminación remota no está operativa.</strong> Enviar un correo o pulsar un botón no inicia el plazo ni confirma una eliminación. Android DEMO solo borra datos locales.</p>
+              <p>El proyecto propone una conservación general de hasta <strong>2 meses</strong>, pero su aplicación por tipo de dato y el plazo real de correos, registros o respaldos aún no están confirmados. No se debe tratar esa propuesta como un plazo ya aplicado.</p>
+              <p>La eliminación remota de cuentas no está operativa. Un plazo de recuperación de <strong>7 días</strong> es una función futura que solo empezaría tras confirmación del Backend de una solicitud válida. Enviar un correo o pulsar un botón no inicia el plazo ni confirma la eliminación. Android DEMO solo permite borrar datos locales.</p>
               <a className="pr-inline-link" href="/eliminar-cuenta">Consultar el estado de eliminación de cuenta <span aria-hidden="true">↗</span></a>
             </section>
 
             <section id="derechos" aria-labelledby="h-derechos" className="pr-section">
               <span className="pr-section-num">08 / DERECHOS</span>
               <h2 id="h-derechos">Tus derechos sobre tus datos</h2>
-              <p>Las personas pueden solicitar acceso, rectificación, cancelación u oposición (ARCO), y revocar consentimientos cuando corresponda. La propuesta es escribir a <a href="mailto:rutitas.rutitas@gmail.com?subject=Solicitud%20de%20privacidad%20%E2%80%94%20Rutitas">rutitas.rutitas@gmail.com</a> con el asunto «Solicitud de privacidad — Rutitas», indicar el derecho solicitado y describir los datos necesarios para localizar el caso. El equipo acusaría recibo, asignaría una persona responsable y daría seguimiento.</p>
-              <p>Para proteger la cuenta, el equipo propondría una verificación proporcional de identidad por un medio seguro acordado con la persona solicitante; el correo por sí solo no acredita identidad. No se deben enviar contraseñas, tokens ni documentos innecesarios por correo. Como referencia sujeta a revisión legal, la legislación aplicable prevé comunicar la determinación dentro de 20 días y, si procede, hacerla efectiva dentro de los 15 días siguientes; puede existir una ampliación justificada conforme a la ley.</p>
-              <div className="pr-pending"><strong>Procedimiento propuesto, aún sujeto a aprobación y puesta en operación:</strong> aunque el buzón de contacto está atendido por el Equipo de Rutitas, todavía se deben aprobar la verificación segura, el registro/folio, la asignación y seguimiento, la persona o área responsable formal y el proceso de respuesta. Esta propuesta no habilita solicitudes de eliminación de cuentas por correo.</div>
+              <p>La ley aplicable puede reconocer derechos de acceso, rectificación, cancelación y oposición (ARCO), además de revocación cuando corresponda. Puedes contactar al Equipo de Rutitas en <a href="mailto:rutitas.rutitas@gmail.com?subject=Solicitud%20de%20privacidad%20%E2%80%94%20Rutitas">rutitas.rutitas@gmail.com</a> para consultas; indicar el derecho que deseas ejercer puede ayudar a entender tu mensaje.</p>
+              <p>El correo es hoy un contacto, pero el procedimiento formal para recibir, verificar y resolver solicitudes aún no está habilitado. Un mensaje no acredita identidad ni confirma que una solicitud esté completa. No envíes contraseñas, tokens ni documentos personales innecesarios.</p>
+              <p><strong>Opciones para limitar el uso o divulgación:</strong> como la Landing no tiene formularios, puedes evitar enviar un correo o incluir solo la información necesaria para tu consulta. La analítica está apagada. El código consulta en este navegador una preferencia local de analítica guardada previamente; no la envía al servidor. Si una versión futura muestra el control de preferencias de analítica, podrás rechazar o cambiar esa opción allí; con la configuración actual, puedes borrar los datos locales del sitio desde tu navegador. El procedimiento formal para solicitudes ARCO aún no está habilitado.</p>
+              <div className="pr-pending"><strong>Pendiente:</strong> confirmar la capacidad legal del responsable, aprobar el mecanismo de verificación y seguimiento y ratificar el procedimiento conforme a la legislación aplicable. La eliminación remota no se solicita ni se ejecuta mediante este correo.</div>
             </section>
 
             <section id="contacto" aria-labelledby="h-contacto" className="pr-section">
               <span className="pr-section-num">09 / CONTACTO</span>
               <h2 id="h-contacto">Contacto de privacidad</h2>
-              <p>Contacto oficial de privacidad: <a href="mailto:rutitas.rutitas@gmail.com">rutitas.rutitas@gmail.com</a>. El Equipo de Rutitas atenderá conjuntamente los mensajes y se recomienda asignar una persona responsable por solicitud. Esta Landing no recibe ni almacena solicitudes o documentos. El correo sirve como contacto de privacidad, pero todavía no es un canal operativo para solicitar la eliminación de cuentas ni verifica identidad. No compartas contraseñas, tokens o documentos innecesarios por correo.</p>
+              <p>Contacto del proyecto: <a href="mailto:rutitas.rutitas@gmail.com">rutitas.rutitas@gmail.com</a>. El Equipo de Rutitas atenderá los mensajes; se propone asignar una persona responsable a cada solicitud. El correo puede contener los datos que decidas incluir y será procesado para responderte. La Landing no tiene formulario. Este contacto no verifica por sí solo tu identidad ni es un canal operativo de eliminación de cuentas.</p>
             </section>
 
             <section id="analitica" aria-labelledby="h-analitica" className="pr-section">
               <span className="pr-section-num">10 / SITIO WEB</span>
               <h2 id="h-analitica">Analítica y almacenamiento del navegador</h2>
-              <p>La Landing no tiene configurado el ID de medición y no envía eventos a GA4. El código preparado solo cargaría la etiqueta tras el consentimiento afirmativo; permite rechazar o revocar la preferencia y, tras una nueva aceptación, reanudar la medición sin recargar. El ID real permanece desactivado y Google Tag Manager no está habilitado.</p>
-              <p>La propiedad de GA4 tiene desactivada la medición mejorada y guardada la ocultación de correo y de claves de parámetros URL. La revisión de retención de eventos, restablecimiento de actividad, Google Signals, personalización publicitaria y recopilación de datos proporcionados por usuarios no se completó en esta revisión. Si se autoriza en el futuro, los eventos preparados se limitan a vistas de página sin query y acciones generales; no incluyen texto libre ni identificadores personales. El proveedor puede recibir datos técnicos de conexión, dispositivo o navegador; las categorías, plazos y condiciones deben confirmarse antes de activar el servicio.</p>
-              <p>La propiedad de Search Console se creó para esta dirección, pero aún no está verificada. Google indica que la recopilación de datos de esa propiedad puede comenzar desde su creación; no se confirmó que Rutitas ya tenga informes disponibles.</p>
+              <p>GA4 no está activo en la Landing y Google Tag Manager permanece deshabilitado. El código consulta en <code>localStorage</code> si existe una preferencia anterior de analítica; la preferencia puede permanecer en este navegador hasta que se cambie o se borren los datos del sitio. La lectura no envía esa preferencia a Rutitas ni a Google. Sin ID real configurado, la interfaz de consentimiento no aparece y no se transmiten eventos. La analítica no forma parte de la primera publicación informativa.</p>
+              <p>Search Console se utiliza para administrar la presencia del sitio en búsquedas; no equivale a un código de seguimiento instalado en la Landing. Los resultados vistos en la consola no significan que GA4 esté recopilando datos.</p>
             </section>
 
             <section id="cambios" aria-labelledby="h-cambios" className="pr-section">
               <span className="pr-section-num">11 / ACTUALIZACIONES</span>
               <h2 id="h-cambios">Cambios al aviso</h2>
-              <p>Las actualizaciones al aviso deberán comunicarse mediante esta misma dirección y, cuando el cambio lo requiera, por los medios adicionales definidos por el responsable. La fecha de entrada en vigor y la versión aprobada aparecerán en la parte superior.</p>
+              <p>La versión y fecha de vigencia se publicarán aquí cuando el aviso sea aprobado. El Equipo de Rutitas propone informar los cambios en esta misma página y, cuando corresponda, por los medios que el responsable determine conforme a la ley.</p>
               <div className="pr-pending"><strong>Pendiente:</strong> ratificar legalmente la identidad y el carácter del responsable; confirmar tratamientos, proveedores y plazos; aprobar el procedimiento ARCO y obtener revisión legal final. El Equipo de Rutitas aún no ha ratificado este texto como aviso definitivo.</div>
             </section>
           </div>
