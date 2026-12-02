@@ -234,6 +234,32 @@
 - [ ] Mark confirma únicamente SHA/runtime, categorías/finalidades y estados efectivos pendientes; sin investigación general nueva.
 - [ ] Ratificación legal y validación operativa ARCO. La aceptación escrita del riesgo técnico acotado está registrada y no significa riesgo cero. PR #19 queda Draft; GA4/GTM apagados y producción sin autorizar.
 
+### LANDING-CIERRE-003 — adenda de evidencia y simplificación de privacidad (2026-12-01)
+
+- [x] Corregir titularidad GitHub con API oficial: `rutitasrutitas-eng` es `owner.type=User`, repo público; no inferir organización por el namespace.
+- [x] Confirmar en metadatos del conector oficial Vercel que proyecto/equipo tienen conectado `rutitasrutitas-eng/LandingPage_Rutitas`; el SHA `e831067…` figura en un deployment `CANCELED` por Ignored Build Step, sin target/build verificado.
+- [x] Recalcular Hobby: no aplica la restricción documentada para Git organizations; uso académico no comercial es favorable en términos, pero no equivale a aprobación individual. La correspondencia del autor `DxRxXgSo` con owner Hobby/Login Connections sigue pendiente de confirmar por el owner.
+- [x] Registrar las prácticas generales Vercel para IP, telemetría y retención de logs separadas de lo verificado en Rutitas; Team Data Preferences devolvió 403 y no se cambió. Se recomienda revisión del owner y opt-out de entrenamiento de modelos si coordinación lo decide.
+- [x] Simplificar la candidata visitante `/privacidad`; mantenerla BORRADOR NO RATIFICADO, domicilio particular omitido, tratamientos/plazos/proveedores con estados diferenciados, GA4/GTM apagados y eliminación remota NO OPERATIVA.
+- [x] Registrar la recepción/respuesta/cierre del correo de prueba ficticia, confirmada por coordinación; no repetir búsqueda/envío. El ensayo no confirma asignación individual, identidad, plazos ni proceso completo.
+- [x] Preparar registro ARCO mínimo, ACL restringida, dueña por caso, clasificación, seguimiento, verificación proporcional, escalamiento, resolución y cierre en el procedimiento existente; aún NO HABILITADO.
+- [x] Validación local afectada (2026-12-01): `npm run lint`, `npm run typecheck`, Vitest focal 18/18, Playwright focal 2/2 escritorio+móvil, `npm run build`, `npm run sdd:verify` (30 documentos/71 requisitos) y `git diff --check` pasan. `git diff --cached --check` se registra al cierre; npm audit/Lighthouse y suites completas no repetidos por ausencia de cambios asociados.
+- [ ] Owner confirma identidad Git conectada/autoría antes de depender de builds Hobby; elegibilidad específica académica no ratificada por Vercel.
+- [ ] Coordinación/asesoría valida identidad/capacidad y domicilio legal, tratamientos efectivos, finalidad, proveedores/transferencias, retención por categoría, mecanismo ARCO, plazos y revisión final del aviso.
+- [ ] PR #19 permanece Draft. Los cambios locales aún no tienen commit/CI; no push, Ready, merge, despliegue, GA4/GTM, cambio Vercel ni gasto/créditos en esta actividad.
+
+### LANDING-CIERRE-004 — armonización legal, ARCO y conservación (2026-12-02)
+
+- [x] Separar en `/privacidad` la identidad jurídica pendiente del contacto operativo Equipo de Rutitas; no publicar nombre candidato ni domicilio particular.
+- [x] Documentar opciones verificables para limitar lo que se envía y borrar preferencias locales; avisar que el proceso formal ARCO sigue no habilitado.
+- [x] Revisar el almacenamiento de la aplicación: solo lectura de clave local de consentimiento en el código examinado; sin cookies/sessionStorage/IndexedDB/Cache Storage encontrados en el alcance de búsqueda.
+- [x] Preparar matriz de conservación por categoría; mantener los dos meses como propuesta, sin atribuirlos a logs/respaldos de terceros.
+- [x] Contrastar LFPDPPP vigente (reforma 14-11-2025), arts. 2, 15, 28, 29 y 31; separar los plazos legales de los internos.
+- [x] Documentar simulación ARCO ficticia con dueña de caso, seguimiento y cierre, sin interacción ni datos reales.
+- [ ] Owner coteja manualmente Vercel Login Connections con la autoría Git de `e831067…`; no cambiar conexión/autoría ni configuración.
+- [ ] Ratificar identidad/capacidad y domicilio legal publicable, contenido y tratamientos aplicables; ARCO continúa NO HABILITADO.
+- [ ] PR #19 sigue Draft. No push, Ready, merge, despliegue, activación de GA4/GTM ni cambios Vercel en LANDING-CIERRE-004.
+
 ### Ajuste de alcance académico — LANDING-FINAL-001 (2026-12-01)
 
 - [x] Registrar decisión escrita de coordinación: proyecto universitario sin finalidad comercial prevista y sin mantenimiento postentrega.

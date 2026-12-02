@@ -495,6 +495,37 @@ Alcance: solo documentación/trazabilidad, sin cambios de React, pruebas, config
 - Los merges Backend PR #19/#20 y Actions #91/#92 se consultaron directamente en GitHub. No se consultaron recursos Azure/Atlas ni se ejecutaron pruebas contra infraestructura.
 - Tras el commit/push autorizado de esta actualización documental, GitHub Actions debe ejecutar sobre el nuevo SHA; el resultado se anotará en el paquete de entrega, sin otro commit creado solo para copiar métricas históricas.
 
+## LANDING-CIERRE-001 — validación local dirigida — 2026-12-01
+
+El árbol local se encuentra en la rama `feature/landing-final-001`, cuyo HEAD base es `e831067fc787a19bd6d1bdc5a8ed64bda3dbd3d1`. Los cambios de trabajo de esta actividad no tienen commit y no están incluidos en el CI remoto #52.
+
+| Control | Resultado real | Observación |
+|---|---|---|
+| `npm run lint` | PASS, exit 0 | ESLint sin warnings. |
+| `npm run typecheck` | PASS, exit 0 | `tsc --noEmit`. |
+| `npm run test` | PASS, 24/24; 4 archivos | Se actualizaron aserciones que aún exigían la descripción previa del Backend, para comprobar separación entre despliegue reportado, modelos y tratamiento real, además del aviso de IP/telemetría de Vercel. |
+| `npm run test:e2e` | PASS, 27 aprobadas, 7 omitidas, 0 fallidas; 34 totales | Las omisiones corresponden a pruebas sintéticas de Analytics que requieren `LANDING_E2E_GA_SYNTHETIC=1` (4 casos entre Chromium/escritorio y móvil), aislamiento modal que requiere `VITE_GA_MEASUREMENT_ID` sintético (2 casos), y una regresión de captura/reload del hero diseñada solo para Chromium de escritorio (1 caso móvil). No se configuró el ID real ni se enviaron solicitudes a Google. Las pruebas sintéticas omitidas no se cuentan como aprobadas; su evidencia separada previa se conserva en el historial. |
+| `npm run build` | PASS, exit 0 | Vite 6.4.5 generó `dist`; ningún paquete o lockfile fue modificado. |
+| `npm run sdd:verify` | PASS, exit 0 | 30 documentos; 39, 14, 8 y 9 requisitos en las cuatro especificaciones con trazabilidad. |
+| `git diff --check` | PASS, exit 0 | Solo advertencias de conversión LF/CRLF de PowerShell en cuatro Markdown, sin errores de whitespace. |
+| `git diff --cached --check` | PASS, exit 0 | No hay cambios staged. |
+
+En el primer intento Vitest falló 1 aserción y Playwright falló 2 casos por buscar literalmente el copy antiguo. Se corrigieron las expectativas para verificar el contenido vigente, sin quitar casos ni relajar sus criterios; la ejecución final completa pasó. No se repitieron `npm audit`, Lighthouse ni el test sintético aislado: no hubo cambios de dependencias ni necesidad técnica para volverlos a ejecutar. No se inició Preview, deployment ni Analytics real.
+
+GitHub confirma PR #19 Draft, remoto `e831067…` hacia `main` `e869bd2…`; Actions run #52 (`46715205297`) es `success` en el SHA remoto. Este run no valida las ediciones locales sin commit de LANDING-CIERRE-001.
+
+## LANDING-CIERRE-002 — Analytics sintético — 2026-12-01
+
+Se ejecutaron los seis escenarios E2E de Analytics que estaban omitidos en la corrida completa anterior, con `G-SYNTHETIC123`; el Measurement ID real permaneció vacío. El primer filtro ejecutó cuatro escenarios y dejó dos pruebas de aislamiento modal omitidas porque su guard requiere también la variable sintética en el proceso de Playwright. Se repitieron esos dos escenarios con el valor sintético y ambos pasaron.
+
+| Escenario | Resultado | Aislamiento |
+|---|---|---|
+| Consentimiento sintético: rechazo, aceptación, revocación, reaceptación, persistencia, evento único y solicitudes tras revocar | 2/2 PASS (Chromium y móvil) | `google-analytics.com` y `googletagmanager.com` fueron interceptados/abortados. No se transmitieron eventos a Google. |
+| Integración GA4 sintética: opt-in, una vista de página, revocación y ausencia de GTM | 2/2 PASS (Chromium y móvil) | La única carga de `gtag.js` fue servida por la ruta local interceptada de Playwright; no hubo solicitud externa efectiva. |
+| Aislamiento de los controles Analytics mientras un diálogo está abierto | 2/2 PASS (Chromium y móvil) | No se observó solicitud externa; los controles quedaron inertes detrás del diálogo. |
+
+En consecuencia, los seis casos omitidos relativos a Analytics en el E2E completo cuentan ahora con ejecución local sintética satisfactoria. Permanece omitido el caso del hero diseñado para Chromium de escritorio al ejecutarse en móvil; esa omisión no corresponde a Analytics. No se activaron GA4/GTM ni se llamó a endpoints reales.
+
 ## LANDING-RELEASE-001 — observación de Vercel y Search Console (2026-12-01)
 
 Esta es evidencia de inspección visual de solo lectura, no una prueba automatizada de la aplicación:
@@ -504,3 +535,36 @@ Esta es evidencia de inspección visual de solo lectura, no una prueba automatiz
 - Search Console, propiedad URL-prefix oficial: `/sitemap.xml` en estado Correcto, enviado 2026-11-26, leído 2026-11-28, una URL descubierta; vista general muestra una URL indexada. No se solicitó indexación en esta revisión.
 - Evidencia visual: observación y transcripción de la UI autenticada; no se guardó captura sanitizada como archivo.
 - Pruebas de aplicación: no se repitieron lint, typecheck, Vitest, Playwright, build, npm audit o Lighthouse porque el delta es exclusivamente documental. La aceptación ARCO continúa siendo un ejercicio de escritorio; no se envió correo ni se completó prueba operativa del buzón.
+
+## LANDING-CIERRE-003 — aviso público y trazabilidad — 2026-12-01
+
+Cambios de texto en `/privacidad`, aserciones unitarias/E2E y documentación interna sobre Hobby, Vercel/privacidad y ARCO. No se modificó configuración ni dependencias.
+
+| Comprobación | Resultado | Detalle |
+|---|---|---|
+| `npm run lint` | PASS | ESLint, exit 0. |
+| `npm run typecheck` | PASS | TypeScript, exit 0. |
+| `npx vitest run src/App.test.tsx` | PASS | 18/18 tests, una suite. |
+| `npm run test:e2e -- --grep "privacy and account deletion distinguish local DEMO code from remote service"` | PASS | 2/2 (Chromium y mobile-Chromium), ruta de privacidad/eliminación. |
+| `npm run build` | PASS | Vite 6.4.5, exit 0; `dist` generado. |
+| `npm run sdd:verify` | PASS | 30 documentos; requisitos trazados: 40+14+8+9 = 71. |
+| `git diff --check` | PASS | Exit 0; advertencias de normalización LF/CRLF de PowerShell, sin whitespace errors. |
+| `git diff --cached --check` | PASS | Sin errores; no hay archivos staged. |
+
+La primera ejecución tras el cambio encontró expectativas unitarias y E2E que buscaban copy antiguo; se ajustaron para verificar el contenido actual sin retirar escenarios ni debilitar criterios. Las ejecuciones finales anteriores arriba son satisfactorias. No se repitieron la suite Vitest completa, E2E completa, `npm audit`, Lighthouse o pruebas Analytics sintéticas porque no hubo cambios en dependencias, medición ni lógica Analytics. El ID real sigue desactivado, GTM apagado, sin solicitudes Google, deploy, costo ni créditos. CI #52 continúa siendo la única evidencia remota y cubre SHA `e831067…`, no estos cambios locales.
+
+## LANDING-CIERRE-004 — corrección factual de privacidad y trazabilidad — 2026-12-02
+
+Alcance probado: nueva redacción de identidad/contacto, opciones de limitación y almacenamiento local en la candidata pública; aserciones para evitar que la identidad candidata se publique; y descripción de `localStorage`. La inspección estática y el ensayo ARCO documental no acceden a datos reales.
+
+| Validación | Resultado | Evidencia |
+|---|---|---|
+| `npm run lint` | PASS | Exit 0. |
+| `npm run typecheck` | PASS | Exit 0. |
+| `npm run test -- --reporter=dot` | PASS | Vitest: 24/24, 4 archivos. Primera ejecución detectó 1 expectativa con texto anterior; se corrigió la expectativa y la suite final pasó. |
+| `npm run test:e2e -- --grep "privacy and account deletion distinguish local DEMO code from remote service"` | PASS | Playwright: 2/2, Chromium y mobile-Chromium. Primera ejecución detectó 2 aserciones con texto anterior; tras actualizar el test, ambos proyectos pasan. |
+| `npm run build` | PASS | Vite 6.4.5, exit 0. |
+| `npm run sdd:verify` | PASS | Exit 0; 30 documentos, 41 requisitos 001, 14 requisitos 002, 8 requisitos 003 y 9 requisitos 004 (72 requisitos trazados). |
+| `git diff --check` / `git diff --cached --check` | PASS | Exit 0, sin whitespace errors; repetir antes de commit. |
+
+No se ejecutó `npm audit`, Lighthouse, CI remoto ni pruebas contra servicios externos: las dependencias, medición, build runtime remoto y diseño no cambiaron. El PR #19 remoto continúa con el SHA previo y CI anterior; esta validación es local y no lo actualiza. Analytics/GTM permanecen apagados, no se transmitieron datos, no hubo cambio de Vercel, push, merge o despliegue.

@@ -27,7 +27,7 @@ Canal de contacto comunicado: `rutitas.rutitas@gmail.com`. Las páginas pública
 
 ### Plazos legales — control obligatorio antes de habilitar
 
-La versión de la LFPDPPP consultada en Cámara de Diputados establece, en términos generales, plazos para comunicar la determinación y hacer efectivo un derecho cuando proceda, además de una posibilidad de ampliación justificada. La aplicabilidad, autoridad competente, cómputo, notificaciones y requisitos deben ser confirmados por asesoría legal con el texto vigente antes de activar el procedimiento. No presentar los plazos de esta nota como SLA ni compromiso actualmente operativo. Referencia: [LFPDPPP, Cámara de Diputados](https://www.diputados.gob.mx/LeyesBiblio/pdf/LFPDPPP.pdf).
+La consulta del texto vigente de la LFPDPPP (última reforma DOF 14-11-2025) confirmó: el artículo 15 exige que el aviso incluya identidad y domicilio del responsable y opciones para limitar uso/divulgación; el artículo 28 enumera el contenido de una solicitud, incluido un medio para notificaciones y elementos de acreditación; el artículo 29 dispone designar a una persona o departamento que tramite solicitudes; y el artículo 31 establece comunicar la determinación en un máximo de 20 días y, si procede, hacerla efectiva dentro de los 15 días siguientes, con una sola ampliación por periodo igual cuando las circunstancias lo justifiquen. Los días se entienden hábiles conforme al artículo 2, fracción VIII. La aplicabilidad al responsable concreto, requisitos de identidad/representación, cómputo, avisos, excepciones y efecto de solicitudes incompletas requieren revisión legal. Estos plazos legales no son un SLA interno y no se presentan como proceso operativo de Rutitas. No se habilita el canal hasta validar un medio seguro para recibir los elementos que la ley requiera. Fuente oficial: [LFPDPPP, Cámara de Diputados](https://www.diputados.gob.mx/LeyesBiblio/pdf/LFPDPPP.pdf).
 
 ## 3. Plantillas internas (no enviar hasta habilitar el canal)
 
@@ -75,7 +75,7 @@ Folio: `[FOLIO]`. Equipo de Rutitas.
 
 ## 4. Ejercicio de escritorio realizado — datos completamente ficticios
 
-**Tipo/fecha:** simulación documental realizada el 2026-12-01, sin correo real, cuentas reales, producción ni datos de personas. **Resultado:** prueba del flujo de roles/controles; no prueba el canal operativo ni la capacidad de localizar o eliminar datos reales. No es aprobación humana ni constancia de ejecución por coordinación.
+**Tipo/fecha:** simulación documental realizada el 2026-12-01, sin correo real, producción ni datos de personas. **Resultado:** prueba del flujo de roles/controles; no prueba la capacidad de localizar o eliminar datos reales. Una prueba de correo separada se registra en la sección 5. No es aprobación legal ni constancia de operación completa.
 
 1. Persona ficticia `Sofía Ejemplo`, dirección `sofia@example.invalid`, solicita acceso a datos de prueba asociados con el identificador ficticio `DEMO-USER-0042` y además pregunta cómo cerrar la cuenta.
 2. Coordinación registra `DEMO-ARCO-001`, asigna una persona responsable y envía la plantilla A. El acuse dice que es recepción, no verificación ni baja.
@@ -95,4 +95,45 @@ Folio: `[FOLIO]`. Equipo de Rutitas.
 | Respuesta limitada a la evidencia y reconocimiento de datos no verificados | PASS |
 | Canal de correo autenticado, método seguro de identidad, repositorio de expedientes, plazos aplicables y capacidad de resolver contra sistemas reales | NOT TESTED; requieren aprobación y preparación operativa |
 
-Este resultado acredita únicamente que el guion documental incluye esos controles. Coordinación acepta el diseño preliminar por escrito. Para habilitarlo aún debe validar el buzón, asignación/seguimiento, método seguro de verificación, almacenamiento restringido, cómputo de plazos, escalamiento y respuesta operativa mediante una prueba ficticia conducida por coordinación. La prueba de escritorio de Codex no prueba el proceso real.
+Este resultado acredita únicamente que el guion documental incluye esos controles. Coordinación aceptó el diseño preliminar y asume la responsabilidad operativa propuesta. La prueba de correo real con datos ficticios solo acredita recepción, respuesta y cierre simulado; no habilita el proceso completo.
+
+## 7. Última prueba documental de escritorio — LANDING-CIERRE-004 — 2026-12-02
+
+Escenario exclusivamente ficticio, sin correo, buzón, producción ni datos de personas: el folio `ARCO-DEMO-20261202-01` recibe una solicitud sintética de acceso. Coordinación (rol supervisor ficticio) asigna a una única persona dueña del caso (rol `R1`); el registro mínimo contiene folio, fecha, tipo de derecho, estado y responsable, sin nombre, email ni copia del cuerpo. `R1` registra una actualización de seguimiento con fecha y un próximo paso, consulta un fixture local inventado y documenta que no representa datos de producción. Coordinación revisa la respuesta, registra la decisión simulada, comunica el cierre en la plantilla de prueba y marca el fixture para eliminación al terminar el ejercicio. No se envió ni respondió un correo y no se repitió el intercambio externo previamente verificado.
+
+| Control documental | Resultado |
+|---|---|
+| Persona responsable individual asignada y rol de supervisión identificado | PASS en el escenario ficticio |
+| Seguimiento y próximo paso registrados con fechas, usando solo metadatos mínimos | PASS en el escenario ficticio |
+| Decisión y cierre documentados; fixture local marcado para eliminación | PASS en el escenario ficticio |
+| Identidad real, cumplimiento de plazos, acceso efectivo al buzón/registro y resolución de derechos contra sistemas reales | NOT TESTED; requiere habilitación legal y operativa |
+
+Esta revisión de escritorio acredita coherencia del procedimiento escrito, no operación real. ARCO permanece **NO HABILITADO**.
+
+## 5. Controles mínimos listos para ratificar antes de habilitar
+
+La propuesta evita contratar herramientas. Usar el buzón oficial existente y, solo si ya existe un espacio institucional adecuado, una hoja/archivo existente con acceso restringido. Antes de registrar un caso, coordinación debe comprobar los permisos efectivos del archivo y del buzón; no crear cuentas, formularios ni servicios nuevos. Si no hay almacenamiento restringido disponible, mantener el seguimiento en el hilo de correo con acceso limitado y no copiar información a un documento compartido.
+
+### Registro mínimo propuesto
+
+| Campo | Regla de minimización |
+|---|---|
+| Folio aleatorio/no significativo | No incluir nombre, correo, ID de cuenta ni derecho en el folio. |
+| Fecha de recepción y estado | Registrar solo marcas de tiempo y etapa necesaria. |
+| Tipo de solicitud | Acceso, rectificación, cancelación, oposición, eliminación de cuenta o consulta. |
+| Persona responsable asignada | Una persona dueña por caso; suplente solo si es indispensable. |
+| Hitos y fechas de seguimiento | Acuse, aclaración, verificación, escalamiento, decisión, respuesta y cierre. |
+| Verificación | Registrar estado/método aprobado y fecha; no guardar documentos, contraseñas, tokens o evidencia de identidad en la hoja. |
+| Resultado/excepción | Categoría y referencia a decisión; detalle necesario solo en el hilo restringido. |
+
+No copiar el cuerpo completo del correo ni duplicar datos identificables en el registro. No fijar vencimientos internos antes de que asesoría valide los plazos legales y el cómputo aplicable.
+
+### Instrucción para ratificación operativa de coordinación
+
+Antes de habilitar el canal, coordinación debe aceptar por escrito en el registro de decisiones existente: (1) quién revisa el buzón y con qué periodicidad; (2) el criterio para asignar una persona dueña y suplente por folio; (3) quién tiene acceso al correo y al registro y cómo se comprueba/revoca ese acceso; (4) la herramienta existente y el lugar restringido elegido, o la decisión de mantener el seguimiento en el correo; (5) el método proporcional de identidad/representación aprobado por revisión legal, sin pedir secretos ni documentos innecesarios; (6) la persona que resuelve y el canal de escalamiento; (7) los plazos legales y la política de conservación del expediente; y (8) la prueba final ficticia con asignación individual, seguimiento y resolución documentados. Hasta que eso ocurra, el procedimiento permanece **NO HABILITADO**.
+
+## 6. Prueba de correo con cuentas autorizadas — 2026-12-01
+
+La coordinación verificó desde la cuenta oficial `rutitas.rutitas@gmail.com` el hilo sintético recibido de una cuenta externa autorizada. En la misma conversación se observó la respuesta oficial que acusa recibo, reporta revisión y cierre del ejercicio ficticio, y aclara que no se consultaron, modificaron ni eliminaron datos reales. No se buscaron conversaciones ajenas.
+
+**Resultado:** recepción externa, respuesta/acuse y cierre simulado verificados. La conversación no acredita asignación de responsable individual, verificación de identidad, cumplimiento de plazos, resguardo/seguimiento de casos reales ni capacidad de efectuar derechos contra sistemas de producción. No es habilitación del canal ARCO ni de eliminación remota. No repetir el envío/búsqueda; completar únicamente la ratificación de los controles de la sección 5.
