@@ -86,3 +86,21 @@ No se volvió a inspeccionar ni modificar la sesión de Vercel. El propietario d
 | Ignored Build Step | `Only build production` | Confirmado en dashboard 2026-12-01; no revisado de nuevo |
 
 Si la identidad GitHub conectada y autoría no coinciden, detenerse antes de depender de un nuevo build de producción y solicitar revisión de Vercel; no cambiar conexiones ni reescribir commits dentro de esta tarea.
+
+### LANDING-CIERRE-005 — lectura parcial del preflight (2026-12-02)
+
+| Control | Evidencia actual | Estado |
+|---|---|---|
+| Equipo/plan | Conector oficial Vercel reporta el equipo `rutitasrutitas-8977` como Hobby. | Verificado por API de solo lectura |
+| Proyecto/repositorio | `landing-page-rutitas` conectado a `rutitasrutitas-eng/LandingPage_Rutitas`; API GitHub indica repo público, propietario tipo User y default `main`. | Verificado |
+| Deployment productivo consultado | Estado `READY`, target `production`, branch `main`, SHA `e869bd2283dca9d11b633de5b78ed30df31d72c0`. | Verificado como registro; no prueba todas las rutas HTTP |
+| Deployment de feature | Para SHA `e831067fc787a19bd6d1bdc5a8ed64bda3dbd3d1`: `CANCELED`, target nulo; sin evidencia de build completado. | Verificado en API |
+| AI Gateway | Consulta de uso de 30 días devolvió filas/serie vacías. | Verificado solo en el resultado consultado; no es un ledger de costos |
+| Billing | Endpoint de costos respondió `costs_not_found`. | No verificado; no permite afirmar cero cargos |
+| Login Connections/autoría | Edge se identificó, pero la ventana estaba minimizada y no se pudo inspeccionar. | No verificado |
+| Ignored Build Step y reglas | El conector no expone el valor actual; evidencia visual del 2026-12-01 es histórica. | No verificado en este preflight |
+| Métodos de pago, facturas, add-ons/Priority, auto-reload/cuotas y Data Preferences | No expuestos por la consulta disponible; Edge no accesible. | No verificado |
+
+GitHub confirmó repositorio público y PR #19 Draft. El workflow de `main` escucha `pull_request` hacia `main`/`feature/landing-001-compliance` y `workflow_dispatch`, no `push`; usa `ubuntu-latest`. La documentación oficial GitHub indica que los runners hosted estándar son gratuitos para repos públicos. Esto cubre los minutos estándar del workflow, no almacenamiento, Vercel u otros servicios.
+
+**Gate de push: incompleto/bloqueado.** No se cotejó Login Connections con la autoría del commit y no se pudieron verificar configuraciones/billing actuales de Vercel. La autorización condicional no permite publicar mientras falten estos controles. Intervención puntual: coordinación debe restaurar/maximizar la ventana autenticada de Edge y avisar cuando quede visible. No cambiar identidad, ajustes, historial o servicios. No se creó Preview ni hubo push en esta tarea.

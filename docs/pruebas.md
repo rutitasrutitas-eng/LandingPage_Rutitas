@@ -568,3 +568,19 @@ Alcance probado: nueva redacción de identidad/contacto, opciones de limitación
 | `git diff --check` / `git diff --cached --check` | PASS | Exit 0, sin whitespace errors; repetir antes de commit. |
 
 No se ejecutó `npm audit`, Lighthouse, CI remoto ni pruebas contra servicios externos: las dependencias, medición, build runtime remoto y diseño no cambiaron. El PR #19 remoto continúa con el SHA previo y CI anterior; esta validación es local y no lo actualiza. Analytics/GTM permanecen apagados, no se transmitieron datos, no hubo cambio de Vercel, push, merge o despliegue.
+
+## LANDING-CIERRE-005 — preflight y ratificación interna ARCO — 2026-12-02
+
+Cambios solo documentales. No se repitieron lint, typecheck, Vitest, Playwright, build, audit ni Lighthouse porque no cambió código, dependencias ni superficie ejecutable.
+
+| Comprobación | Resultado | Evidencia |
+|---|---|---|
+| `npm run sdd:verify` | PASS | 30 documentos; 42 requisitos 001, 14 requisitos 002, 8 requisitos 003 y 9 requisitos 004 (73 trazados). |
+| `git diff --check` / `git diff --cached --check` | PASS | Exit 0, sin errores de whitespace; no hay cambios staged. |
+| GitHub remoto | PASS parcial | Repo público, default `main`, PR #19 Draft; head remoto `e831067fc787a19bd6d1bdc5a8ed64bda3dbd3d1`. El PR aún describe `dd74b37…`; no se actualizó su cuerpo. |
+| GitHub Actions | PASS en head remoto anterior | Workflow #52 (`46715205297`) terminó `success` para `e831067…`, no para el árbol local/HEAD `29f2d99…`. Workflow usa `ubuntu-latest`; runner estándar gratuito para repo público según docs oficiales. La cuota de artifacts/cache y facturación global no se inspeccionaron. |
+| Vercel | INCOMPLETO | API read-only confirma Hobby, repo conectado y deployment production READY. Para el head remoto `e831067…` figura deployment `CANCELED` con target nulo, sin evidencia de build terminado. Edge no accesible porque la ventana está minimizada. Sin acciones remotas. |
+
+Coordinación ratificó por escrito los controles organizativos ARCO el 2026-12-02. No se comprobaron ACL, método seguro de identidad, plazos ni retención legal; ARCO continúa NO HABILITADO. La conservación prevista de hasta dos meses sigue como propuesta y no se atribuye a hosting, proveedores o respaldos.
+
+Fuentes oficiales consultadas para costo de runners: [GitHub Actions billing and usage](https://docs.github.com/en/actions/concepts/billing-and-usage) y [Choosing the runner for a job](https://docs.github.com/en/actions/how-tos/write-workflows/choose-where-workflows-run/choose-the-runner-for-a-job). La gratuidad de runner estándar en repos públicos no prueba que toda la cuenta, el almacenamiento de artefactos o integraciones externas estén libres de cargos.

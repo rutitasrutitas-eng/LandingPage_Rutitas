@@ -270,3 +270,11 @@
 - [ ] Consulta Hobby por Vercel Community; respuesta pendiente. Aviso/legal final pendiente; la constancia de riesgo residual fue aceptada por escrito con alcance técnico acotado.
 - [x] Observación de solo lectura 2026-12-01: Hobby, configuración del proyecto y uso dentro de las cuotas visibles; Search Console indica sitemap Correcto y una URL indexada. No garantiza costo futuro ni confirma elegibilidad contractual.
 - [ ] Solicitar confirmación de elegibilidad Hobby solo después de aprobación humana; completar bajo coordinación la prueba operativa ARCO. El ejercicio de escritorio no habilita el canal.
+
+### LANDING-CIERRE-005 — preflight y ratificación interna ARCO (2026-12-02)
+
+- [x] Registrar la ratificación escrita de coordinación sobre controles internos ARCO y dejar explícito que el canal continúa NO HABILITADO.
+- [x] Conciliar los dos documentos legales pendientes sin publicar domicilio ni convertir el borrador en aviso ratificado.
+- [x] Consultar repo/PR/workflow GitHub y controles Vercel accesibles por API de solo lectura; registrar fuentes y límites.
+- [ ] Verificar en Edge Login Connections/autoría, Ignored Build Step, facturación, métodos de pago, add-ons/Priority, auto-reload, cuotas y Data Preferences. Ventana detectada minimizada; no se alteró nada.
+- [ ] Push condicionado: no ejecutar hasta cotejar todos los gates remotos requeridos y la identidad autora. PR #19 continúa Draft.

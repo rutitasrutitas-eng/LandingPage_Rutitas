@@ -4,6 +4,8 @@
 
 Responsabilidad operativa: coordinación confirma que asume la operación; el Equipo de Rutitas atenderá conjuntamente los mensajes y asignará una persona responsable (dueña del caso) por solicitud. Mark, Ame y el equipo técnico apoyan en la localización, rectificación, restricción o eliminación técnica que haya sido autorizada. Esta decisión no convierte el correo en un canal habilitado ni prueba identidad.
 
+**Ratificación de controles internos — coordinación, 2026-12-02:** quedan aceptadas, para organización interna, la supervisión por coordinación, atención conjunta del Equipo de Rutitas, revisión diaria del buzón, asignación de una persona responsable por solicitud, seguimiento en el hilo restringido del correo oficial, registro mínimo de folio/fechas/estado/responsable, minimización, acceso solo autorizado, escalamiento a coordinación/asesoría competente y documentación de resolución/cierre. Esta ratificación no acredita que los permisos estén configurados o verificados, no define por sí sola un mecanismo seguro de identidad ni plazos/conservación legales y **no habilita ARCO**.
+
 Canal de contacto comunicado: `rutitas.rutitas@gmail.com`. Las páginas públicas deben decir únicamente «Equipo de Rutitas» y mostrar el correo oficial. No pedir contraseñas, tokens, códigos de autenticación ni documentos de identidad innecesarios por correo ordinario. No usar datos reales en el ejercicio de escritorio.
 
 ## 1. Alcance y límites
@@ -128,9 +130,9 @@ La propuesta evita contratar herramientas. Usar el buzón oficial existente y, s
 
 No copiar el cuerpo completo del correo ni duplicar datos identificables en el registro. No fijar vencimientos internos antes de que asesoría valide los plazos legales y el cómputo aplicable.
 
-### Instrucción para ratificación operativa de coordinación
+### Requisitos operativos pendientes antes de habilitar
 
-Antes de habilitar el canal, coordinación debe aceptar por escrito en el registro de decisiones existente: (1) quién revisa el buzón y con qué periodicidad; (2) el criterio para asignar una persona dueña y suplente por folio; (3) quién tiene acceso al correo y al registro y cómo se comprueba/revoca ese acceso; (4) la herramienta existente y el lugar restringido elegido, o la decisión de mantener el seguimiento en el correo; (5) el método proporcional de identidad/representación aprobado por revisión legal, sin pedir secretos ni documentos innecesarios; (6) la persona que resuelve y el canal de escalamiento; (7) los plazos legales y la política de conservación del expediente; y (8) la prueba final ficticia con asignación individual, seguimiento y resolución documentados. Hasta que eso ocurra, el procedimiento permanece **NO HABILITADO**.
+La ratificación interna de coordinación (2026-12-02) cubre supervisión, revisión diaria, responsable por caso, hilo restringido, registro mínimo, minimización, acceso autorizado, escalamiento y cierre. Antes de habilitar el canal aún deben: (1) comprobar efectivamente los permisos del buzón y cualquier registro; (2) definir un método seguro y proporcional de identidad/representación validado legalmente; (3) confirmar quién puede emitir la determinación y los plazos legales/cómputos; (4) aprobar conservación y excepciones; y (5) probar el proceso operativo de punta a punta sin datos reales. La aceptación de controles internos no demuestra que se hayan configurado ni ejecutado. Hasta satisfacer estos puntos y recibir ratificación legal/operativa de habilitación, el procedimiento permanece **NO HABILITADO**.
 
 ## 6. Prueba de correo con cuentas autorizadas — 2026-12-01
 
