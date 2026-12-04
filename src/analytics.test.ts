@@ -80,9 +80,24 @@ describe('consented Rutitas interaction events', () => {
       page_location: `${window.location.origin}/`,
       page_referrer: '',
       ignore_referrer: true,
+      cookie_expires: 60 * 24 * 60 * 60,
+      cookie_update: false,
     })
     expect(JSON.stringify(runtime.dataLayer)).not.toContain('student@example.com')
     expect(JSON.stringify(runtime.dataLayer)).not.toContain('private-fragment')
     expect(JSON.stringify(runtime.dataLayer)).not.toContain('synthetic')
+  })
+
+  it('sets the GA cookie lifetime to 60 days without sliding renewal only after opt-in', () => {
+    const runtime = window as TestAnalyticsWindow
+    expect(trackAnalyticsEvent('G-SYNTHETIC123', { name: 'social_click', params: { network: 'youtube' } })).toBe(false)
+    expect(runtime.dataLayer).toBeUndefined()
+
+    saveAnalyticsConsent('granted')
+    expect(trackAnalyticsEvent('G-SYNTHETIC123', { name: 'social_click', params: { network: 'youtube' } })).toBe(true)
+
+    const config = runtime.dataLayer?.find(entry => entry[0] === 'config')?.[2] as Record<string, unknown>
+    expect(config.cookie_expires).toBe(5_184_000)
+    expect(config.cookie_update).toBe(false)
   })
 })

@@ -2,7 +2,7 @@
 
 > **BORRADOR NO RATIFICADO. No usar como aviso definitivo ni como aprobación de tratamientos.**
 >
-> Versión candidata: 2 de diciembre de 2026. Fecha de entrada en vigor: pendiente de aprobación.
+> Versión candidata: 4 de diciembre de 2026. Fecha de entrada en vigor: pendiente de aprobación.
 
 Esta candidata está redactada para que las personas visitantes entiendan el uso actual de la Landing y distingan las funciones futuras. Los detalles técnicos, inventarios y límites de evidencia se conservan en [`VALIDACIONES_PRIVACIDAD.md`](VALIDACIONES_PRIVACIDAD.md) y en las referencias SDD; no se presentan como prácticas confirmadas de tratamiento.
 
@@ -20,7 +20,9 @@ El proveedor de alojamiento Vercel declara que sus servicios pueden procesar IP,
 
 La Landing no tiene formularios. Para limitar lo que se comunica, puedes no enviar una consulta o incluir solo los datos necesarios. El procedimiento formal de solicitudes ARCO todavía no está habilitado. El código del sitio consulta en el navegador una preferencia local de analítica guardada previamente; esa lectura no transmite la preferencia al equipo ni a Google. Si una versión futura muestra el control de preferencias, podrás rechazar o cambiar esa opción allí; con la configuración actual, puedes borrar los datos locales del sitio desde la configuración de tu navegador.
 
-Google Analytics 4 (GA4) y Google Tag Manager (GTM) están apagados en la Landing. No se envían eventos de Analytics. Search Console no es una etiqueta de seguimiento instalada en la página. No se afirma ausencia de tratamiento técnico del proveedor de alojamiento.
+Google Analytics 4 (GA4) y Google Tag Manager (GTM) están apagados en la Landing. No se envían actualmente eventos de Analytics. Search Console no es una etiqueta de seguimiento instalada en la página. No se afirma ausencia de tratamiento técnico del proveedor de alojamiento.
+
+Si GA4 se habilita tras la ratificación del aviso y una autorización de activación, solo se cargará después de una aceptación expresa de analítica. La medición prevista se limita a identificadores seudónimos y datos técnicos de visitas e interacciones generales (visita, CTA, apertura de FAQ y clic social), sin texto libre, parámetros de URL, fragmentos ni referente. La configuración candidata establece cookies de Analytics por 60 días desde su creación, sin renovar automáticamente su expiración por actividad nueva. La propiedad existente tiene configurada retención de datos de usuario y eventos de dos meses. Google Signals, publicidad, remarketing, datos proporcionados por usuarios, GTM y BigQuery permanecen desactivados. Estas son condiciones para una futura activación, no una afirmación de recopilación actual en producción.
 
 ## 3. Android DEMO y funciones futuras
 
@@ -36,7 +38,7 @@ Azure, MongoDB Atlas, Google Maps Platform y Google Play corresponden a infraest
 
 ## 5. Conservación y seguridad
 
-Rutitas propone una conservación general de hasta **dos meses**, pendiente de validación técnica y legal y de definir su aplicación por categoría. No se ha confirmado el plazo efectivo de los mensajes de correo, registros del proveedor, copias de seguridad o datos de futuros servicios.
+Rutitas propone una conservación general de hasta **dos meses**, pendiente de validación técnica y legal y de definir su aplicación por categoría. No se ha confirmado el plazo efectivo de los mensajes de correo, registros del proveedor, copias de seguridad o datos de futuros servicios. La retención de dos meses configurada en la propiedad GA4 es un control específico de Analytics y no define la conservación de otros proveedores ni vuelve activa la recopilación.
 
 La página se ofrece mediante HTTPS. No se ha verificado la configuración específica de registros, accesos y conservación de Rutitas en los proveedores. No compartas información sensible por formularios —la Landing no tiene— ni por correo ordinario.
 
@@ -54,10 +56,10 @@ La versión aprobada y su fecha de vigencia se indicarán aquí. El Equipo de Ru
 
 ## Decisiones para ratificar antes de publicación definitiva
 
-- Confirmar la identidad, capacidad legal y domicilio publicable del responsable; no se incluye domicilio particular en esta candidata.
-- Validar los datos y finalidades actuales, incluidos mensajes de contacto y el tratamiento concreto del alojamiento y correo.
-- Confirmar proveedores, funciones, posibles transferencias y retención efectiva por categoría.
-- Aprobar el mecanismo ARCO, la verificación proporcional y los plazos legales aplicables.
-- Realizar revisión legal final y fijar versión/fecha de vigencia.
+- Confirmar la identidad y capacidad legal de la persona o entidad responsable, y su domicilio legal publicable o una alternativa jurídicamente válida. No se incluye domicilio particular.
+- Confirmar el marco legal aplicable al proyecto académico, sin atribuir responsabilidad a la institución educativa por su sola participación.
+- Ratificar esta versión candidata y el procedimiento de derechos de la Landing, y fijar su fecha de vigencia. La operación del canal ARCO requiere además completar los controles operativos descritos en el procedimiento.
+
+Las decisiones técnicas ya comunicadas por coordinación —consentimiento expreso, cookies GA4 de 60 días sin renovación, retención GA4 de dos meses y controles publicitarios desactivados— están incorporadas y no se vuelven a solicitar aquí. Los datos del alojamiento, correo y proveedores que no se han comprobado permanecen explícitamente calificados en el texto; esta candidata no los presenta como hechos verificados.
 
 La evidencia histórica de Android/Backend, el reporte de infraestructura, la configuración leída de GA4/Search Console y sus límites permanecen en [`VALIDACIONES_PRIVACIDAD.md`](VALIDACIONES_PRIVACIDAD.md). Esta referencia interna no sustituye la validación del contenido público.

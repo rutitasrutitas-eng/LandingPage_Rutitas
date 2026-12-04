@@ -1,5 +1,6 @@
 const CONSENT_KEY = 'rutitas.analytics-consent'
 const PUBLIC_ANALYTICS_PATHS = new Set(['/', '/privacidad', '/eliminar-cuenta'])
+const ANALYTICS_COOKIE_EXPIRES_SECONDS = 60 * 24 * 60 * 60
 
 type Consent = 'granted' | 'denied' | null
 type Gtag = (...args: unknown[]) => void
@@ -87,6 +88,8 @@ export function enableAnalytics(measurementId: unknown): boolean {
       send_page_view: false,
       allow_google_signals: false,
       allow_ad_personalization_signals: false,
+      cookie_expires: ANALYTICS_COOKIE_EXPIRES_SECONDS,
+      cookie_update: false,
       page_location: getSanitizedPageLocation(),
       page_referrer: '',
       ignore_referrer: true,
