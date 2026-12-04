@@ -584,3 +584,41 @@ Cambios solo documentales. No se repitieron lint, typecheck, Vitest, Playwright,
 Coordinación ratificó por escrito los controles organizativos ARCO el 2026-12-02. No se comprobaron ACL, método seguro de identidad, plazos ni retención legal; ARCO continúa NO HABILITADO. La conservación prevista de hasta dos meses sigue como propuesta y no se atribuye a hosting, proveedores o respaldos.
 
 Fuentes oficiales consultadas para costo de runners: [GitHub Actions billing and usage](https://docs.github.com/en/actions/concepts/billing-and-usage) y [Choosing the runner for a job](https://docs.github.com/en/actions/how-tos/write-workflows/choose-where-workflows-run/choose-the-runner-for-a-job). La gratuidad de runner estándar en repos públicos no prueba que toda la cuenta, el almacenamiento de artefactos o integraciones externas estén libres de cargos.
+
+## LANDING-ANALYTICS-003 — validación de revocación e integración local (2026-12-04)
+
+| Control | Ejecución | Resultado |
+|---|---|---|
+| `npm ci` | Instalación desde lockfile en worktree independiente | PASS; 233 paquetes instalados/234 auditados, 0 vulnerabilidades reportadas por la instalación. El lockfile no cambió. npm avisó que `esbuild@0.25.12` tiene un `postinstall` no aprobado por la política local; Vite build sí funcionó. |
+| Vitest afectado | `npm test -- --reporter=dot src/analytics.test.ts src/AnalyticsConsent.test.tsx src/App.test.tsx` | PASS: 3 archivos, 23/23 pruebas. Comprueba `ga-disable` al rechazo/revocación, su liberación al reaceptar, consentimiento/persistencia y una sola `page_view`. |
+| Playwright sintético | `LANDING_E2E_GA_SYNTHETIC=1 npm run test:e2e -- e2e/analytics-synthetic.spec.ts` | PASS: 2/2, Chromium y mobile-Chromium; ID `G-SYNTHETIC123`, gtag interceptado localmente. Ningún evento se transmitió a Google. |
+| Lint / typecheck / build | `npm run lint`; `npm run typecheck`; `npm run build` | PASS en los tres; Vite 6.4.5. |
+| SDD / diff | `npm run sdd:verify`; `git diff --check` | PASS: SDD registra 30 documentos y 44 requisitos LP-001, 14 LP-002, 8 LP-003 y 9 LP-004; diff check exit 0. |
+| CI remoto | GitHub Actions para candidato | NOT_RUN; no hubo push. Requiere autorización del push y de una Preview automática asociada. |
+| Google real | Solicitudes de etiqueta real, DebugView y Realtime | NOT_RUN. No se activó el ID real ni se enviaron eventos; pruebas locales sintéticas no prueban recepción/procesamiento real. |
+
+La revisión de la consola GA4 fue de solo lectura. Propiedad/flujo mostrados: `565238699` / `G-MKN6YXXZ8Y`; Google Signals y recopilación de datos proporcionados por usuarios aparecían apagados. Enhanced Measurement no pudo revalidarse; existe evidencia histórica del 2026-11-26 que lo registró apagado. La pantalla no mostraba datos recibidos al momento de consulta, sin demostrar ausencia de historial. El perfil de navegador indicaba “Personal”, por lo que la identidad de la sesión oficial no se reconfirmó. No se guardó ningún ajuste externo.
+
+## LANDING-FINAL-DELIVERY-001 — regresión final del candidato local — 2026-12-04
+
+Base reproducida: `origin/main` `2b98aa1548dd6e7fb3192accb4450c4f4ea2518e`; rama local `codex/landing-analytics-003-current`. El lockfile no cambió. No se hizo push, PR, merge, despliegue ni cambio remoto.
+
+| Validación | Resultado actual | Alcance/evidencia |
+|---|---|---|
+| `npm ci` | PASS, ejecutado previamente en este worktree/lockfile; 233 instalados/234 auditados; lockfile sin cambio | npm reportó 0 vulnerabilidades. `esbuild@0.25.12` mostró aviso de `postinstall` no aprobado por política local; no se usaron opciones force/legacy. |
+| `npm run lint` | PASS | Exit 0. |
+| `npm run typecheck` | PASS | Exit 0. |
+| Vitest (`npm test -- --reporter=dot`) | PASS 25/25; 4 archivos | `resultados/vitest.log`. |
+| Playwright general (`npm run test:e2e`) | PASS 27; SKIP 7; FAIL 0; 34 casos | Seis casos necesitan el ID sintético y se omiten en esta corrida general; el séptimo prueba recarga del hero solo en Chromium escritorio. Suite sintética se ejecutó aparte. |
+| Playwright Analytics/consentimiento/modal con ID sintético | PASS 10/10; SKIP 0; FAIL 0 | Escritorio/móvil; `G-SYNTHETIC123`; cargador interceptado/abortado; sin medición transmitida. Verifica consentimiento, revocación, reaceptación, una `page_view`, eventos cerrados, URL/referrer saneados y aislamiento modal. |
+| `npm run build` | PASS | Vite 6.4.5; build estático externo sin ID GA4. JS 264.58 kB (81.97 kB gzip); CSS 21.48 kB (5.48 kB gzip). |
+| `npm run sdd:verify` | PASS | 30 documentos; 45 requisitos LP-001, 14 LP-002, 8 LP-003 y 9 LP-004 trazados. |
+| `npm run test:vercel-headers` | PASS | 4 rutas legales; SPA rewrite preservado; portada sin noindex. Es validación local de configuración, no HTTP de Vercel. |
+| `npm audit --audit-level=high` | PASS | Cero vulnerabilidades reportadas en la auditoría completa. |
+| `npm audit --omit=dev --audit-level=high` | PASS | Cero vulnerabilidades reportadas en dependencias de producción. |
+| Gitleaks 8.30.0 `dir --redact` | PASS | Árbol de trabajo actual, ~2.33 MB; ningún leak. Informe JSON sin hallazgos en paquete externo. `.gitleaksignore` mantiene una excepción documental exacta ya cotejada como falso positivo, no una credencial. |
+| `git diff --check` | PASS antes del cierre final | Repetir tras últimos documentos/commit. |
+| Lighthouse CLI 13.6.0 local | PASS, laboratorio | Escritorio 100/100/100/100; móvil emulado 98/100/100/100 (Performance/Accessibility/Best Practices/SEO). LCP 0.6/2.4 s; CLS 0; TBT 0 ms. Se midió `http://127.0.0.1:4173/`, no producción. |
+| CI candidato, etiqueta real, DebugView/Realtime | NOT_RUN | Sin push ni tráfico real de Analytics. |
+
+Capturas locales finales de home, cómo funciona, seguridad, FAQ, privacidad y eliminación a 1440×900 y 390×844; el capturador esperó `decode()` del hero y registró 0 solicitudes GA. Logs y JSON Lighthouse están en el ZIP `LANDING_FINAL_20261204.zip`.

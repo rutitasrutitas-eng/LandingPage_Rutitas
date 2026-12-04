@@ -43,12 +43,15 @@ describe('consented Rutitas interaction events', () => {
 
     saveAnalyticsConsent('granted')
     expect(trackAnalyticsEvent('G-SYNTHETIC123', event)).toBe(true)
+    expect((window as unknown as Record<string, unknown>)['ga-disable-G-SYNTHETIC123']).toBe(false)
     revokeAnalyticsConsent()
     expect(readAnalyticsConsent()).toBe('denied')
+    expect((window as unknown as Record<string, unknown>)['ga-disable-G-SYNTHETIC123']).toBe(true)
     expect(trackAnalyticsEvent('G-SYNTHETIC123', event)).toBe(false)
 
     saveAnalyticsConsent('granted')
     expect(trackAnalyticsEvent('G-SYNTHETIC123', event)).toBe(true)
+    expect((window as unknown as Record<string, unknown>)['ga-disable-G-SYNTHETIC123']).toBe(false)
 
     const entries = runtime.dataLayer ?? []
     const updates = entries.filter(entry => entry[0] === 'consent' && entry[1] === 'update')
@@ -59,5 +62,27 @@ describe('consented Rutitas interaction events', () => {
     expect(pageViews).toHaveLength(1)
     expect(interactionEvents).toHaveLength(2)
     expect(readAnalyticsConsent()).toBe('granted')
+  })
+
+  it('sends only a known public path and suppresses arbitrary query, fragment, and referrer data', () => {
+    window.history.replaceState({}, '', '/?utm_source=student%40example.com&token=synthetic#private-fragment')
+    Object.defineProperty(document, 'referrer', {
+      configurable: true,
+      value: 'https://referrer.example/private?email=student%40example.com',
+    })
+    saveAnalyticsConsent('granted')
+
+    expect(trackAnalyticsEvent('G-SYNTHETIC123', { name: 'social_click', params: { network: 'youtube' } })).toBe(true)
+
+    const runtime = window as TestAnalyticsWindow
+    const config = runtime.dataLayer?.find(entry => entry[0] === 'config')?.[2] as Record<string, unknown>
+    expect(config).toMatchObject({
+      page_location: `${window.location.origin}/`,
+      page_referrer: '',
+      ignore_referrer: true,
+    })
+    expect(JSON.stringify(runtime.dataLayer)).not.toContain('student@example.com')
+    expect(JSON.stringify(runtime.dataLayer)).not.toContain('private-fragment')
+    expect(JSON.stringify(runtime.dataLayer)).not.toContain('synthetic')
   })
 })

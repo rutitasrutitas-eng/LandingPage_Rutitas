@@ -278,3 +278,23 @@
 - [x] Consultar repo/PR/workflow GitHub y controles Vercel accesibles por API de solo lectura; registrar fuentes y límites.
 - [ ] Verificar en Edge Login Connections/autoría, Ignored Build Step, facturación, métodos de pago, add-ons/Priority, auto-reload, cuotas y Data Preferences. Ventana detectada minimizada; no se alteró nada.
 - [ ] Push condicionado: no ejecutar hasta cotejar todos los gates remotos requeridos y la identidad autora. PR #19 continúa Draft.
+
+### LANDING-ANALYTICS-003 — preparación de activación controlada (2026-12-04)
+
+- [x] Conciliar con `origin/main` `2b98aa1548dd6e7fb3192accb4450c4f4ea2518e`; el consentimiento previo y sus pruebas ya estaban en main.
+- [x] Activar `ga-disable-<ID>` al revocar/rechazar y liberarlo solo al reaceptar con consentimiento afirmativo.
+- [x] Validar el cambio con Vitest focal 23/23, Playwright sintético 2/2, lint, typecheck, build, SDD y `git diff --check`.
+- [x] Preparar propuesta de variable Production, activación, verificación y rollback sin aplicarla.
+- [ ] Reconfirmar Enhanced Measurement y redacciones en la sesión oficial de GA4.
+- [ ] Ratificar legalmente el aviso, finalidad/base y tratamiento/transferencias aplicables a GA4.
+- [ ] Aprobar el uso de un stream de pruebas aislado existente o autorizar eventos ficticios en la propiedad oficial; DebugView y Realtime siguen NOT_RUN.
+- [ ] Autorizar push, cualquier Preview, CI remoto y apertura del Draft PR.
+- [ ] Autorizar separadamente la variable Production, Ready/merge y despliegue; GA4/GTM continúan apagados.
+
+### LANDING-FINAL-DELIVERY-001 — entrega académica local (2026-12-04)
+
+- [x] Revalidar calidad local (Vitest 25/25; E2E general 27 PASS/7 SKIP/0 FAIL; sintética 10/10; lint/typecheck/build/SDD/headers/npm audit PASS).
+- [x] Generar capturas y build estático sin ID de Analytics; verificar carga y decodificación del hero y ausencia de solicitudes GA.
+- [x] Registrar Lighthouse de laboratorio, controles de seguridad, límites y estados PASS_LOCAL/PASS_SYNTHETIC/NOT_RUN.
+- [x] Preparar paquete académico con informe, guion, guía de demo, matriz de métricas, instrucciones locales, build, logs y manifiesto SHA-256.
+- [ ] No declarar GA4 real, DebugView/Realtime, CI candidato, aviso legal, Hobby o despliegue como verificados; son gates independientes.

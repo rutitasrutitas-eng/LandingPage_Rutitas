@@ -1,4 +1,5 @@
 const CONSENT_KEY = 'rutitas.analytics-consent'
+const PUBLIC_ANALYTICS_PATHS = new Set(['/', '/privacidad', '/eliminar-cuenta'])
 
 type Consent = 'granted' | 'denied' | null
 type Gtag = (...args: unknown[]) => void
@@ -38,10 +39,24 @@ export function saveAnalyticsConsent(consent: Exclude<Consent, null>): boolean {
   }
 }
 
-export function revokeAnalyticsConsent(): void {
+function setGoogleTagDisabled(measurementId: string, disabled: boolean): void {
+  const runtime = window as unknown as Record<string, unknown>
+  runtime[`ga-disable-${measurementId}`] = disabled
+}
+
+function getSanitizedPageLocation(): string {
+  const path = window.location.pathname.replace(/\/+$/, '') || '/'
+  const safePath = PUBLIC_ANALYTICS_PATHS.has(path) ? path : '/'
+  return `${window.location.origin}${safePath}`
+}
+
+export function revokeAnalyticsConsent(measurementId?: unknown): void {
   saveAnalyticsConsent('denied')
   const runtime = window as AnalyticsWindow
   runtime.__rutitasConsentGranted = false
+  const configuredIds = new Set(runtime.__rutitasConfiguredAnalytics ?? [])
+  if (isValidMeasurementId(measurementId)) configuredIds.add(measurementId.trim())
+  configuredIds.forEach(id => setGoogleTagDisabled(id, true))
   runtime.gtag?.('consent', 'update', {
     analytics_storage: 'denied',
     ad_storage: 'denied',
@@ -72,6 +87,9 @@ export function enableAnalytics(measurementId: unknown): boolean {
       send_page_view: false,
       allow_google_signals: false,
       allow_ad_personalization_signals: false,
+      page_location: getSanitizedPageLocation(),
+      page_referrer: '',
+      ignore_referrer: true,
     })
     runtime.__rutitasConfiguredAnalytics.add(measurementId)
   }
@@ -88,6 +106,7 @@ export function enableAnalytics(measurementId: unknown): boolean {
     })
     runtime.__rutitasConsentGranted = true
   }
+  setGoogleTagDisabled(measurementId, false)
 
   const scriptId = `rutitas-ga-${measurementId}`
   if (!document.getElementById(scriptId)) {
@@ -98,12 +117,12 @@ export function enableAnalytics(measurementId: unknown): boolean {
     document.head.append(script)
   }
 
-  const pagePath = window.location.pathname
+  const pagePath = getSanitizedPageLocation()
   if (!runtime.__rutitasPageViews.has(pagePath)) {
     runtime.__rutitasPageViews.add(pagePath)
     runtime.gtag('event', 'page_view', {
       page_title: document.title,
-      page_location: `${window.location.origin}${pagePath}`,
+      page_location: pagePath,
     })
   }
 
