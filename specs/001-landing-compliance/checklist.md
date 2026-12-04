@@ -298,3 +298,12 @@
 - [x] Registrar Lighthouse de laboratorio, controles de seguridad, límites y estados PASS_LOCAL/PASS_SYNTHETIC/NOT_RUN.
 - [x] Preparar paquete académico con informe, guion, guía de demo, matriz de métricas, instrucciones locales, build, logs y manifiesto SHA-256.
 - [ ] No declarar GA4 real, DebugView/Realtime, CI candidato, aviso legal, Hobby o despliegue como verificados; son gates independientes.
+
+### LANDING — CIERRE DEFINITIVO GA4 (preparación local)
+
+- [x] Comprobar en la configuración de `gtag` 5,184,000 segundos y `cookie_update: false`; no afirmar duración real de cookie emitida sin cargar la etiqueta de Google.
+- [x] Probar aceptación, rechazo inicial, revocación, reaceptación y persistencia con ID sintético; bloquear solicitudes externas y comprobar ausencia de eventos posteriores a revocación.
+- [x] Actualizar el aviso candidato con propósito, datos técnicos/seudónimos, consentimiento, cookie de 60 días, retención GA4 de dos meses y controles publicitarios apagados; conservar BORRADOR NO RATIFICADO.
+- [x] Documentar y ejecutar solo en escritorio el escenario ARCO sintético de Landing; sin correo real, sistemas reales ni borrado; ARCO sigue NO HABILITADO.
+- [ ] Dejar pendientes la identidad/capacidad legal, vía legal de domicilio/contacto y marco aplicable/ratificación final.
+- [ ] Mantener GA4 Production y GTM apagados; no desplegar ni alterar Vercel en esta actividad.

@@ -42,7 +42,7 @@ export default function PrivacyRutitas() {
               <span className="pr-notice-dot" aria-hidden="true" />
               <p><strong>Borrador no ratificado.</strong> La identidad y capacidad legal de la persona responsable, así como el domicilio legal que corresponda, están pendientes de validación. No se publica domicilio particular. También deben confirmarse los tratamientos efectivos, los proveedores y los plazos antes de usar este texto como aviso vigente.</p>
             </div>
-            <p className="pr-version">Versión de trabajo: 2 de diciembre de 2026 · Entrada en vigor: pendiente de aprobación</p>
+            <p className="pr-version">Candidata para ratificación: 4 de diciembre de 2026 · Entrada en vigor: pendiente de aprobación</p>
           </div>
         </div>
 
@@ -78,7 +78,7 @@ export default function PrivacyRutitas() {
               <span className="pr-section-num">03 / FINALIDADES</span>
               <h2 id="h-finalidades">Para qué usamos tu información</h2>
               <p>En la Landing, el propósito es presentar el proyecto y responder los mensajes que las personas envíen voluntariamente al correo oficial. Search Console se utiliza para revisar cómo aparece el sitio en búsquedas; no es una etiqueta de seguimiento instalada en esta página.</p>
-              <p>GA4 y Google Tag Manager están apagados en la Landing: no se envían eventos de Analytics. Android DEMO se usa para pruebas locales. El uso del Backend con cuentas reales y cualquier finalidad adicional no están confirmados.</p>
+              <p>GA4 y Google Tag Manager están apagados en la Landing: actualmente no se envían eventos de Analytics. Si GA4 se habilita en el futuro, se usaría para analizar visitas e interacciones generales del sitio, solo después de que la persona acepte la analítica. Android DEMO se usa para pruebas locales. El uso del Backend con cuentas reales y cualquier finalidad adicional no están confirmados.</p>
               <p>La coordinación futura de rutas y viajes es un objetivo del proyecto, no un servicio disponible actualmente. Antes de habilitar nuevas funciones o tratamientos, se deberá confirmar y comunicar su finalidad y datos involucrados.</p>
             </section>
 
@@ -107,7 +107,7 @@ export default function PrivacyRutitas() {
             <section id="retencion" aria-labelledby="h-retencion" className="pr-section">
               <span className="pr-section-num">07 / CONTROL</span>
               <h2 id="h-retencion">Conservación y eliminación</h2>
-              <p>El proyecto propone una conservación general de hasta <strong>2 meses</strong>, pero su aplicación por tipo de dato y el plazo real de correos, registros o respaldos aún no están confirmados. No se debe tratar esa propuesta como un plazo ya aplicado.</p>
+              <p>El proyecto propone una conservación general de hasta <strong>2 meses</strong>, pero su aplicación por tipo de dato y el plazo real de correos, registros o respaldos aún no están confirmados. No se debe tratar esa propuesta como un plazo ya aplicado. Por separado, la propiedad de GA4 tiene configurada una retención de datos de usuario y eventos de dos meses; esto no modifica los plazos de otros proveedores ni significa que Analytics esté activo en la Landing.</p>
               <p>La eliminación remota de cuentas no está operativa. Un plazo de recuperación de <strong>7 días</strong> es una función futura que solo empezaría tras confirmación del Backend de una solicitud válida. Enviar un correo o pulsar un botón no inicia el plazo ni confirma la eliminación. Android DEMO solo permite borrar datos locales.</p>
               <a className="pr-inline-link" href="/eliminar-cuenta">Consultar el estado de eliminación de cuenta <span aria-hidden="true">↗</span></a>
             </section>
@@ -130,7 +130,9 @@ export default function PrivacyRutitas() {
             <section id="analitica" aria-labelledby="h-analitica" className="pr-section">
               <span className="pr-section-num">10 / SITIO WEB</span>
               <h2 id="h-analitica">Analítica y almacenamiento del navegador</h2>
-              <p>GA4 no está activo en la Landing y Google Tag Manager permanece deshabilitado. El código consulta en <code>localStorage</code> si existe una preferencia anterior de analítica; la preferencia puede permanecer en este navegador hasta que se cambie o se borren los datos del sitio. La lectura no envía esa preferencia a Rutitas ni a Google. Sin ID real configurado, la interfaz de consentimiento no aparece y no se transmiten eventos. La analítica no forma parte de la primera publicación informativa.</p>
+              <p>GA4 no está activo en la Landing y Google Tag Manager permanece deshabilitado. El código consulta en <code>localStorage</code> si existe una preferencia anterior de analítica; la preferencia puede permanecer en este navegador hasta que se cambie o se borren los datos del sitio. La lectura no envía esa preferencia a Rutitas ni a Google.</p>
+              <p>Si GA4 se habilita tras las aprobaciones correspondientes, solo se cargará después de una aceptación expresa. La medición prevista se limita a identificadores seudónimos y datos técnicos de visitas e interacciones generales, sin enviar parámetros de URL, fragmentos, referentes ni texto libre. La configuración candidata fija las cookies de Analytics a 60 días desde su creación, sin renovar automáticamente su expiración con actividad nueva. La propiedad conserva datos de usuario y eventos durante dos meses. Google Signals, publicidad, remarketing, datos proporcionados por usuarios, GTM y BigQuery permanecen desactivados.</p>
+              <p>Estas condiciones describen la configuración aprobada para una activación futura; no indican que ya haya recopilación en producción. Sin el ID real configurado, no aparece el control de consentimiento y no se transmiten eventos. No uses esta descripción como aviso vigente hasta que se ratifique el texto y se autorice la activación.</p>
               <p>Search Console se utiliza para administrar la presencia del sitio en búsquedas; no equivale a un código de seguimiento instalado en la Landing. Los resultados vistos en la consola no significan que GA4 esté recopilando datos.</p>
             </section>
 

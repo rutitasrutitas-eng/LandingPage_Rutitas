@@ -139,3 +139,19 @@ La ratificación interna de coordinación (2026-12-02) cubre supervisión, revis
 La coordinación verificó desde la cuenta oficial `rutitas.rutitas@gmail.com` el hilo sintético recibido de una cuenta externa autorizada. En la misma conversación se observó la respuesta oficial que acusa recibo, reporta revisión y cierre del ejercicio ficticio, y aclara que no se consultaron, modificaron ni eliminaron datos reales. No se buscaron conversaciones ajenas.
 
 **Resultado:** recepción externa, respuesta/acuse y cierre simulado verificados. La conversación no acredita asignación de responsable individual, verificación de identidad, cumplimiento de plazos, resguardo/seguimiento de casos reales ni capacidad de efectuar derechos contra sistemas de producción. No es habilitación del canal ARCO ni de eliminación remota. No repetir el envío/búsqueda; completar únicamente la ratificación de los controles de la sección 5.
+
+## 7. Simulación acotada de derechos de la Landing — 2026-12-04
+
+**Alcance:** ejercicio de escritorio con datos ficticios; exclusivo para una solicitud relacionada con la Landing. No se envió correo, no se abrió el buzón, no se consultaron sistemas reales y no se ejecutó eliminación. Este ejercicio no reutiliza ni reemplaza la prueba externa del 2026-12-01.
+
+**Caso sintético:** `ARCO-DEMO-20261204-01`; solicitante ficticia `Persona Ejemplo`; dirección ficticia `persona@example.invalid`; objeto ficticio `LANDING-CONTACT-TEST-01`. La solicitud simulada pide acceso y rectificación de un mensaje de contacto de prueba. Ninguno de esos datos representa una persona, cuenta o mensaje real.
+
+| Paso | Acción simulada | Resultado |
+|---|---|---|
+| Recepción y alcance | Clasificar como solicitud de privacidad sobre un mensaje ficticio de la Landing; mantenerla separada de una baja Android. | PASS documental; sin correo real. |
+| Folio y asignación | Registrar únicamente folio, fecha de ejercicio, tipo, estado y rol de la persona dueña del caso. | PASS documental; no se copió cuerpo de mensaje. |
+| Acuse y seguimiento | Preparar acuse de recepción y actualización con siguiente paso, sin afirmar verificación o resolución. | PASS documental; plantillas, no enviadas. |
+| Identidad y búsqueda | Detener la consulta porque no existe un método seguro ratificado para verificar identidad; no consultar producción ni pedir documentos por correo ordinario. | PASS como control de bloqueo; verificación real NOT_RUN. |
+| Resolución simulada | Preparar una respuesta que dice que no se encontró ni alteró un registro real y que no se inició eliminación. Cerrar solo el fixture. | PASS documental; sin cambios en datos. |
+
+**Límites:** el ensayo valida la secuencia y la minimización del guion, no la recepción del buzón, la identidad del solicitante, plazos legales, acceso a datos, resolución efectiva ni capacidad de borrar registros. La operación ARCO de la Landing continúa **NO HABILITADA**. Para habilitarla faltan las decisiones legales enumeradas en el aviso, un método seguro de verificación ratificado, confirmación de permisos/acceso operativo y aprobación final del procedimiento. La eliminación remota de cuentas Android sigue siendo independiente y no operativa.

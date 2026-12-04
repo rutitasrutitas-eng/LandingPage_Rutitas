@@ -398,3 +398,8 @@ Se concilió el código de consentimiento con `origin/main` `2b98aa1548dd6e7fb31
 ### Estado remoto conciliado en LANDING-FINAL-DELIVERY-001 — 2026-12-04
 
 GitHub API confirma Landing PR #19 `closed/merged` el 2026-12-02, merge commit `c391ce91085e8c2c42c24bcbbfbd8224bbe6877e`; `origin/main` se verificó directamente en `2b98aa1548dd6e7fb3192accb4450c4f4ea2518e`. Los pasajes previos de esta Memoria que indican PR #19 Draft son registros históricos de cortes anteriores, no el estado actual. Vercel de solo lectura muestra Production `READY` en main SHA `2b98aa1…`. La rama candidata `codex/landing-analytics-003-current` sigue local, sin PR/CI/deployment.
+
+
+### LANDING — CIERRE DEFINITIVO GA4 (preparación local) — 2026-12-04
+
+En una worktree nueva basada en `origin/main` `0d2b903923ab67725718b1b69d3f1d3f5954783c` y rama `codex/landing-ga4-60-days`, se añadió a la configuración gtag `cookie_expires=5,184,000` (60 días) y `cookie_update=false`; solo se invoca tras consentimiento afirmativo. Vitest focal: 25/25 en tres archivos; Playwright sintético: 2/2 desktop/móvil, con endpoints Google bloqueados; lint, typecheck, build, SDD y diff-check PASS. No se probó la etiqueta real, cookie Google, evento real, DebugView o Realtime; no se modificó Production, no hubo push/PR/merge/deployment. El aviso candidato se actualizó con las decisiones aprobadas, pero sigue BORRADOR NO RATIFICADO por identidad/capacidad y domicilio/vía legal, marco aplicable y ratificación final pendientes. Ejercicio ARCO de escritorio con datos ficticios documentado; ARCO Landing NO HABILITADO y eliminación remota Android NO OPERATIVA. No se incorporó el laboratorio UTM; la worktree de origen y sus reportes/evidence permanecieron intactos.

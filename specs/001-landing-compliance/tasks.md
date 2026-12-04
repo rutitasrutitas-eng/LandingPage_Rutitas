@@ -89,6 +89,14 @@ Estados permitidos: `no_iniciado`, `en_progreso`, `bloqueado`, `completado`, `no
 |---|---|---|---|
 | LFD-T-001 | PASS_LOCAL | Preparar informe final, matriz de pruebas/trazabilidad, capturas, build estático, resultados Lighthouse, seguridad, borrador de PR, guía de publicación/rollback y material para exposición. No publicar ni activar Analytics. | `LANDING_FINAL_DELIVERY_20261204.md`; paquete `C:\Users\rafle\.codex\deliveries\LANDING_FINAL_20261204.zip`; capturas locales en `capturas/`; SHA final y manifiesto. Vercel leído: último Production READY sobre `main` en SHA base 2b98aa1; proyecto candidato no publicado; configuración avanzada no modificada. PR/CI candidato, GA real, DebugView/Realtime, ratificación legal y publicación pública siguen pendientes. |
 
+## LANDING — CIERRE DEFINITIVO GA4 (preparación local)
+
+| ID | Estado | Resultado objetivo | Verificación |
+|---|---|---|---|
+| LGA4-T-001 | PASS_LOCAL; etiqueta real no probada | Configurar expiración de cookies de Analytics a 60 días sin renovación (`cookie_expires=5184000`, `cookie_update=false`), solo al aceptar. No agregar el ID real ni activar GA4 en Production. | Vitest 25/25 en 3 archivos; Playwright sintético Chromium y móvil 2/2; solicitudes Google interceptadas/bloqueadas. Parámetros gtag comprobados; cookie emitida por la biblioteca real no inspeccionada. |
+| LGA4-T-002 | PASS_LOCAL; ratificación legal pendiente | Preparar candidata del aviso con las decisiones de Analytics aprobadas, distinguir configuración futura de recopilación actual y conservar los campos legales/factuales sin ratificar. | `src/PrivacyRutitas.tsx`, `docs/AVISO_PRIVACIDAD_RUTITAS_BORRADOR.md`; prueba de contenido incluida en Vitest 25/25. Aviso aún no ratificado. |
+| LGA4-T-003 | PASS_DOCUMENTAL; operación pendiente | Preparar procedimiento de derechos exclusivo de Landing y probar su secuencia con datos ficticios; mantenerlo separado de eliminación Android. | `docs/PROCEDIMIENTO_ARCO_LANDING_FINAL_001.md`; simulación documental 2026-12-04 sin correo real, sistemas ni datos reales. Identidad, método seguro y canal operativo no comprobados; ARCO no habilitado. |
+
 ### Revalidación LANDING-FINAL-DELIVERY-001 (2026-12-04)
 
 La corrida final queda registrada en `LANDING_FINAL_DELIVERY_20261204.md` y `docs/pruebas.md`. Unitarias 25/25; E2E general 27 PASS/7 SKIP/0 FAIL; sintética 10/10; lint/typecheck/build/SDD/headers/npm audit/Gitleaks PASS. Métricas reales solo locales/lab. No se ejecutó CI del candidato, etiqueta real, DebugView, Realtime, GA4 ni GTM.

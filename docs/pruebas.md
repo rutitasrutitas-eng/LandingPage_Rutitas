@@ -622,3 +622,24 @@ Base reproducida: `origin/main` `2b98aa1548dd6e7fb3192accb4450c4f4ea2518e`; rama
 | CI candidato, etiqueta real, DebugView/Realtime | NOT_RUN | Sin push ni tráfico real de Analytics. |
 
 Capturas locales finales de home, cómo funciona, seguridad, FAQ, privacidad y eliminación a 1440×900 y 390×844; el capturador esperó `decode()` del hero y registró 0 solicitudes GA. Logs y JSON Lighthouse están en el ZIP `LANDING_FINAL_20261204.zip`.
+
+
+
+## LANDING — CIERRE DEFINITIVO GA4 (2026-12-04)
+
+Base de trabajo: `origin/main` `0d2b903923ab67725718b1b69d3f1d3f5954783c`; rama local `codex/landing-ga4-60-days`. No se incorporó el laboratorio UTM ni se modificaron Vercel/GitHub.
+
+| Validación | Resultado | Alcance |
+|---|---|---|
+| `npm ci` | PASS; 233 paquetes añadidos, 234 auditados, 0 vulnerabilidades reportadas | Lockfile sin cambios. npm mostró aviso de `esbuild@0.25.12` con postinstall no aprobado por política local; no se aprobó ni ejecutó manualmente. |
+| `npm test -- --reporter=dot src/analytics.test.ts src/AnalyticsConsent.test.tsx src/App.test.tsx` | PASS; 3 archivos, 25/25 pruebas | Incluye config de cookie, aceptación, rechazo, revocación/reaceptación, persistencia y texto del aviso. |
+| `$env:LANDING_E2E_GA_SYNTHETIC='1'; npm run test:e2e -- e2e/analytics-consent.spec.ts` | PASS; 2/2 (Chromium y mobile-Chromium) | ID `G-SYNTHETIC123`. Playwright interceptó/bloqueó endpoints Google; antes del consentimiento y tras rechazo inicial no hubo solicitudes; después de aceptar solo se intentó cargar la etiqueta interceptada. Tras revocar no hubo nuevas solicitudes de medición; la reaceptación no duplicó `page_view`. No hubo transmisión a Google. |
+| Configuración de cookie | PASS de configuración local | Objeto `gtag` incluye `cookie_expires=5,184,000` y `cookie_update=false`, invocado tras consentimiento. La cookie que emitiría la etiqueta real no fue observada ni validada. |
+| `npm run lint` | PASS | Exit 0. |
+| `npm run typecheck` | PASS | Exit 0. |
+| `npm run build` | PASS | Vite 6.4.5; artefactos estáticos generados localmente. |
+| `npm run sdd:verify` | PASS | 30 documentos; 48 requisitos 001, 14 requisitos 002, 8 requisitos 003 y 9 requisitos 004. |
+| `git diff --check` | PASS | Sin errores de whitespace. |
+| Ejercicio de escritorio ARCO Landing | PASS documental, no operativo | Caso totalmente ficticio en `docs/PROCEDIMIENTO_ARCO_LANDING_FINAL_001.md`; no hubo correo, acceso a sistemas ni datos reales. Canal ARCO sigue NO HABILITADO. |
+
+NOT_RUN: suite Vitest completa, E2E completa, audit separada, etiqueta GA real, duración observada de una cookie Google, DebugView, Tiempo real, recepción de eventos, Vercel Production env, deployment/Preview y operación externa de derechos. GA4/GTM permanecen apagados y no se hizo commit, push, merge ni deployment.

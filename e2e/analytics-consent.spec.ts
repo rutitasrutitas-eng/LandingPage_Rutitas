@@ -52,11 +52,13 @@ test('LANDING-021: synthetic GA consent can be rejected, revoked and re-granted 
       updates: entries.filter(entry => entry[0] === 'consent' && entry[1] === 'update').map(entry => (entry[2] as { analytics_storage?: string }).analytics_storage),
       pageViews: entries.filter(entry => entry[0] === 'event' && entry[1] === 'page_view').length,
       ctaClicks: entries.filter(entry => entry[0] === 'event' && entry[1] === 'primary_cta_click').length,
+      config: entries.find(entry => entry[0] === 'config')?.[2] as Record<string, unknown> | undefined,
     }
   })
   expect(state.updates).toEqual(['granted', 'denied', 'granted'])
   expect(state.pageViews).toBe(1)
   expect(state.ctaClicks).toBe(1)
+  expect(state.config).toMatchObject({ cookie_expires: 5_184_000, cookie_update: false })
   expect(googleRequests).toHaveLength(1)
   expect(measurementRequests).toEqual(requestsAtRevocation)
 
