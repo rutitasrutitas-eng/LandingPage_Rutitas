@@ -263,7 +263,7 @@ test('privacy and account deletion distinguish local DEMO code from remote servi
   const analytics = page.locator('#analitica')
   await expect(analytics).toContainText('GA4 no está activo en la Landing')
   await expect(analytics).toContainText('localStorage')
-  await expect(analytics).toContainText('Sin ID real configurado, la interfaz de consentimiento no aparece y no se transmiten eventos')
+  await expect(analytics).toContainText('Sin el ID real configurado, no aparece el control de consentimiento y no se transmiten eventos')
   await expect(analytics).toContainText('Search Console se utiliza para administrar la presencia del sitio en búsquedas')
   await page.goto('/eliminar-cuenta')
   const deletionDetails = page.locator('section[aria-labelledby="deletion-request"]')
