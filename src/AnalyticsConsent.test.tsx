@@ -23,6 +23,7 @@ describe('LANDING-021 consent lifecycle with a synthetic Measurement ID', () => 
     delete runtime.__rutitasConfiguredAnalytics
     delete runtime.__rutitasPageViews
     delete runtime.__rutitasConsentGranted
+    delete (window as unknown as Record<string, unknown>)['ga-disable-G-SYNTHETIC123']
     document.querySelectorAll('script[id^="rutitas-ga-"]').forEach(script => script.remove())
   })
 
@@ -39,6 +40,7 @@ describe('LANDING-021 consent lifecycle with a synthetic Measurement ID', () => 
     await user.click(screen.getByRole('button', { name: 'Rechazar' }))
 
     expect(readAnalyticsConsent()).toBe('denied')
+    expect((window as unknown as Record<string, unknown>)['ga-disable-G-SYNTHETIC123']).toBe(true)
     expect(trackAnalyticsEvent('G-SYNTHETIC123', { name: 'social_click', params: { network: 'youtube' } })).toBe(false)
     expect(document.querySelector('script[id^="rutitas-ga-"]')).not.toBeInTheDocument()
     expect((window as TestAnalyticsWindow).dataLayer).toBeUndefined()
@@ -53,10 +55,12 @@ describe('LANDING-021 consent lifecycle with a synthetic Measurement ID', () => 
     await waitFor(() => expect(readAnalyticsConsent()).toBe('granted'))
     await waitFor(() => expect(runtime.dataLayer?.filter(entry => entry[0] === 'consent' && entry[1] === 'update')).toHaveLength(1))
     expect(document.querySelector('script[id="rutitas-ga-G-SYNTHETIC123"]')).toHaveAttribute('src', expect.stringContaining('googletagmanager.com'))
+    expect((window as unknown as Record<string, unknown>)['ga-disable-G-SYNTHETIC123']).toBe(false)
 
     await user.click(screen.getByRole('button', { name: 'Preferencias de analítica' }))
     await user.click(screen.getByRole('button', { name: 'Rechazar' }))
     expect(readAnalyticsConsent()).toBe('denied')
+    expect((window as unknown as Record<string, unknown>)['ga-disable-G-SYNTHETIC123']).toBe(true)
     const eventsAtRevocation = runtime.dataLayer?.filter(entry => entry[0] === 'event') ?? []
     expect(trackAnalyticsEvent('G-SYNTHETIC123', { name: 'social_click', params: { network: 'youtube' } })).toBe(false)
     expect(runtime.dataLayer?.filter(entry => entry[0] === 'event')).toEqual(eventsAtRevocation)
@@ -65,6 +69,7 @@ describe('LANDING-021 consent lifecycle with a synthetic Measurement ID', () => 
     await user.click(screen.getByRole('button', { name: 'Aceptar analítica' }))
     await waitFor(() => expect(readAnalyticsConsent()).toBe('granted'))
     await waitFor(() => expect(runtime.dataLayer?.filter(entry => entry[0] === 'consent' && entry[1] === 'update' && (entry[2] as { analytics_storage: string }).analytics_storage === 'granted')).toHaveLength(2))
+    expect((window as unknown as Record<string, unknown>)['ga-disable-G-SYNTHETIC123']).toBe(false)
 
     expect(trackAnalyticsEvent('G-SYNTHETIC123', { name: 'social_click', params: { network: 'youtube' } })).toBe(true)
     expect(runtime.dataLayer?.filter(entry => entry[0] === 'event' && entry[1] === 'page_view')).toHaveLength(1)

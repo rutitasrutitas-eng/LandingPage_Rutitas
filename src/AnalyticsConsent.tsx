@@ -15,7 +15,7 @@ export default function AnalyticsConsent() {
 
   const choose = (choice: 'granted' | 'denied') => {
     if (saveAnalyticsConsent(choice)) {
-      if (choice === 'denied') revokeAnalyticsConsent()
+      if (choice === 'denied') revokeAnalyticsConsent(gaMeasurementId)
       setConsent(choice)
       setIsOpen(false)
     }

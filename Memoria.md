@@ -381,3 +381,20 @@ La verificación técnica de repositorios que faltaba en esta primera pasada se 
 - Se prepara la entrega local/controlada y el plan de retiro postcuatrimestre en docs/CIERRE_ACADEMICO_RUTITAS.md; describen operaciones futuras, no ejecutadas. Los datos de demo siguen ficticios. La guía no vuelve privado el dominio productivo.
 - Estados separados: cierre técnico/académico favorable; PR #19 sigue Draft; aviso BORRADOR NO RATIFICADO; identidad/capacidad legal, tratamientos/finalidades/proveedores, conservación y revisión legal pendientes; Hobby/elegibilidad contractual pendiente; ARCO NO HABILITADO; eliminación remota NO OPERATIVA; GA4/GTM apagados. Sin merge, producción, cambios de Azure/Atlas ni borrado de datos.
 - Estado Git de arranque: feature/landing-final-001, 09019e0…, sin cambios rastreados y con LANDING_013.diff y evidence/ sin seguimiento. Se excluyen de este trabajo.
+
+### LANDING-ANALYTICS-003 — preparación controlada — 2026-12-04
+
+Se concilió el código de consentimiento con `origin/main` `2b98aa1548dd6e7fb3192accb4450c4f4ea2518e`; no se modificó `feature/landing-final-001`. En rama independiente basada en main se añadió `ga-disable-<Measurement ID>` para bloquear envíos posteriores tras revocación y reactivarlo solo después de consentimiento afirmativo. Validación local: Vitest 23/23 focal, E2E sintética 2/2, lint/typecheck/build/SDD/diff-check PASS; el mock no prueba recepción real. No se configuró el Measurement ID de Rutitas, no se transmitieron eventos, y GA4/GTM permanecen apagados. DebugView/Realtime NOT_RUN. Push, Preview, CI, configuración de Vercel Production, merge y despliegue pendientes de aprobación específica; aviso BORRADOR NO RATIFICADO.
+
+### LANDING-FINAL-DELIVERY-001 — corte académico local — 2026-12-04
+
+- [x] Regresión sobre `origin/main` `2b98aa1548dd6e7fb3192accb4450c4f4ea2518e`: lint, typecheck, Vitest 25/25, E2E general 27 PASS/7 SKIP/0 FAIL, E2E sintética 10/10, build, SDD, headers, npm audit completa y producción PASS.
+- [x] Capturas finales de escritorio/móvil de home, cómo funciona, seguridad, FAQ, privacidad y eliminación; el script esperó el decode del hero y observó cero solicitudes de Analytics.
+- [x] Lighthouse 13.6.0 local: desktop 100/100/100/100; mobile emulado 98/100/100/100; LCP 0.6/2.4 s, CLS 0, TBT 0 ms.
+- [x] Gitleaks 8.30.0 del árbol de trabajo sin hallazgos; la única excepción `.gitleaksignore` queda identificada como falso positivo documental histórico revisado, no credencial.
+- [ ] CI remoto del candidato, GA4 real/DebugView/Realtime, ratificación legal, elegibilidad Hobby y publicación no verificados o no ejecutados. GA4/GTM apagados; aviso borrador, ARCO no habilitado, eliminación remota no operativa.
+- [ ] Informe, artefactos externos, build estático, diffs y manifiesto se consolidan localmente; sin push/PR/merge/despliegue.
+
+### Estado remoto conciliado en LANDING-FINAL-DELIVERY-001 — 2026-12-04
+
+GitHub API confirma Landing PR #19 `closed/merged` el 2026-12-02, merge commit `c391ce91085e8c2c42c24bcbbfbd8224bbe6877e`; `origin/main` se verificó directamente en `2b98aa1548dd6e7fb3192accb4450c4f4ea2518e`. Los pasajes previos de esta Memoria que indican PR #19 Draft son registros históricos de cortes anteriores, no el estado actual. Vercel de solo lectura muestra Production `READY` en main SHA `2b98aa1…`. La rama candidata `codex/landing-analytics-003-current` sigue local, sin PR/CI/deployment.
