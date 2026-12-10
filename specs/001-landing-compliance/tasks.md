@@ -97,6 +97,12 @@ Estados permitidos: `no_iniciado`, `en_progreso`, `bloqueado`, `completado`, `no
 | LGA4-T-002 | PASS_LOCAL; ratificación legal pendiente | Preparar candidata del aviso con las decisiones de Analytics aprobadas, distinguir configuración futura de recopilación actual y conservar los campos legales/factuales sin ratificar. | `src/PrivacyRutitas.tsx`, `docs/AVISO_PRIVACIDAD_RUTITAS_BORRADOR.md`; Vitest 25/25 y E2E de privacidad/elegibilidad del consentimiento en Chromium y móvil 2/2. Tras CI #64, la expectativa E2E obsoleta se alineó con la redacción vigente; nuevo CI pendiente. Aviso aún no ratificado. |
 | LGA4-T-003 | PASS_DOCUMENTAL; operación pendiente | Preparar procedimiento de derechos exclusivo de Landing y probar su secuencia con datos ficticios; mantenerlo separado de eliminación Android. | `docs/PROCEDIMIENTO_ARCO_LANDING_FINAL_001.md`; simulación documental 2026-12-04 sin correo real, sistemas ni datos reales. Identidad, método seguro y canal operativo no comprobados; ARCO no habilitado. |
 
+### DARA-LANDING-CLOSE-001 — Consolidación local de dependencias
+
+| ID | Estado | Resultado objetivo | Verificación |
+|---|---|---|---|
+| DLC-T-001 | completado localmente; remoto no ejecutado | En rama local independiente basada en el `main` vigente, consolidar Vite 8/Plugin React 6/TypeScript compatible; conservar lockfile generado por npm, workflow y comportamiento. Sin flags que omitan conflictos ni ocultamiento de auditorías. | LP-REQ-009/022; `npm ci`, `npm ls`, lint, typecheck, build, Vitest, Playwright general y sintético, headers, SDD, `npm audit`, Gitleaks, revisión browser local, `git diff --check` y `git fsck` PASS. Vercel remoto no alterado; Node 26.x reportado en API del proyecto; Ignored Build Step no comprobado en esta sesión. SHA y artefactos externos en `DARA-LANDING-CLOSE-001_reporte.md`. PR #6/#12/#22 estrategia de sustitución propuesta; no cierres remotos. Sin push/PR/merge/deployment ni Analytics real. |
+
 ### Revalidación LANDING-FINAL-DELIVERY-001 (2026-12-04)
 
 La corrida final queda registrada en `LANDING_FINAL_DELIVERY_20261204.md` y `docs/pruebas.md`. Unitarias 25/25; E2E general 27 PASS/7 SKIP/0 FAIL; sintética 10/10; lint/typecheck/build/SDD/headers/npm audit/Gitleaks PASS. Métricas reales solo locales/lab. No se ejecutó CI del candidato, etiqueta real, DebugView, Realtime, GA4 ni GTM.

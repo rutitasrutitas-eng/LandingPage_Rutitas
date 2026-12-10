@@ -643,3 +643,24 @@ Base de trabajo: `origin/main` `0d2b903923ab67725718b1b69d3f1d3f5954783c`; rama 
 | Ejercicio de escritorio ARCO Landing | PASS documental, no operativo | Caso totalmente ficticio en `docs/PROCEDIMIENTO_ARCO_LANDING_FINAL_001.md`; no hubo correo, acceso a sistemas ni datos reales. Canal ARCO sigue NO HABILITADO. |
 
 NOT_RUN: suite Vitest completa, E2E completa, audit separada, etiqueta GA real, duración observada de una cookie Google, DebugView, Tiempo real, recepción de eventos, Vercel Production env, deployment/Preview y operación externa de derechos. GA4/GTM permanecen apagados y no se hizo commit, push, merge ni deployment.
+
+### DARA-LANDING-CLOSE-001 — validación local de tooling (2026-12-09)
+
+Base verificada: `origin/main` `8ca9450e771f0eb34ca5ff7a998b5a536f13cf69`; rama local independiente `fix/landing-dependencies-consolidated`. Se actualizaron solo herramientas de desarrollo y trazabilidad: Vite 6.4.5→8.4.0, `@vitejs/plugin-react` 4.7.0→6.3.1, TypeScript 5.7.3→5.9.3. React, ESLint, Vitest, Testing Library, workflows y código de la aplicación no cambiaron. Plugin React 6 requiere Vite 8; Vitest 5.1 admite Vite 6.4/7/8; TypeScript 5.9.3 satisface el peer de typescript-eslint 8.74 (`>=4.8.4 <6.1`). Node local 24.20.0; npm 11.19.0; el proyecto Vercel fue reportado por su API con Node 26.x.
+
+| Control | Resultado local | Alcance |
+|---|---|---|
+| `npm install` fijado + `npm ci` | PASS; 227 paquetes instalados, 228 auditados, 0 vulnerabilidades | No se usaron flags force/legacy. |
+| `npm ls vite @vitejs/plugin-react typescript vitest typescript-eslint` | PASS | Árbol válido; versiones únicas esperadas. |
+| Lint / typecheck / build | PASS | Build Vite 8.4.0; JS 262.29 kB (81.65 kB gzip), CSS 21.17 kB (5.42 kB gzip). |
+| Vitest | PASS 26/26; 4 archivos | XML JUnit en paquete externo. |
+| Playwright completo | PASS 27; SKIP 7; FAIL 0 | Seis pruebas requieren ID sintético y se omitieron por seguridad en corrida general; la séptima valida recarga del hero solo en Chromium escritorio. |
+| Playwright sintético (Analytics/consentimiento/modal) | PASS 10/10; SKIP 0 | Chromium y móvil; `G-SYNTHETIC123`; la suite bloquea/intercepta requests y no envía datos a Google. |
+| Headers / SDD | PASS | 4 patrones legales; rewrite SPA preservado; 30 documentos y los requisitos trazados según el verificador. |
+| `npm audit` completa / producción | PASS; 0/0 vulnerabilidades | 253 dependencias registradas (prod 4, dev 250, optional 29, peer 8 según npm audit). |
+| Gitleaks 8.30.1 | PASS; sin hallazgos | Escaneo del directorio completo, ~2.50 MB, con configuración/excepciones existentes. |
+| `git diff --check` / `git fsck --full` | PASS | fsck reportó objetos dangling existentes en el almacenamiento Git compartido; exit 0 y sin errores de integridad. |
+| Preview local | PASS_LAB_ONLY | Título correcto, enlaces/secciones presentes, consola sin errores, sin script Google ni `window.gtag`; `body.scrollWidth` igual al viewport; capturas de escritorio/móvil/FAQ/privacidad. |
+| CI remoto / Vercel deployment / costo remoto | NOT_RUN | Prohibidos por alcance; no se hizo push, Preview, deployment ni cambio de configuración. La API Vercel reporta Node 26.x; los settings actuales de Ignored Build Step no se confirmaron desde Edge. |
+
+La actualización de Vite sustituye la pareja incompatible de PR #12 y #22; Plugin React 6.3.1, un parche posterior a 6.3.0, incorpora el ajuste para Vite 8.4. TypeScript 5.9.3 evita el rango no compatible de PR #6 sin saltar a TypeScript 7. No se modificó workflow ni se hizo CI remoto. GA4/GTM siguen apagados; no se configuró Measurement ID real. El dictamen es PASS_LOCAL / listo para revisión, no CI remoto ni autorización de merge. SDD-1 permanece NO APROBADO.

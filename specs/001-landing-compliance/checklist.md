@@ -307,3 +307,12 @@
 - [x] Documentar y ejecutar solo en escritorio el escenario ARCO sintético de Landing; sin correo real, sistemas reales ni borrado; ARCO sigue NO HABILITADO.
 - [ ] Dejar pendientes la identidad/capacidad legal, vía legal de domicilio/contacto y marco aplicable/ratificación final.
 - [ ] Mantener GA4 Production y GTM apagados; no desplegar ni alterar Vercel en esta actividad.
+
+### DARA-LANDING-CLOSE-001 — consolidación local de dependencias (2026-12-09)
+
+- [x] Fijar la base vigente de `main` y conservar el checkout de origen.
+- [x] Confirmar peer dependencies/engines y generar el lockfile mediante npm, sin flags que omitan conflictos.
+- [x] Ejecutar regresión local afectada, auditoría y escaneo de secretos; registrar versiones y resultados reales.
+- [x] Revisar el build local en navegador y verificar que no cargue GA4/GTM.
+- [x] Crear commit local, patch reproducible desde la base y SHA-256 de los entregables.
+- [x] Mantener PR #6/#12/#22 sin cambios remotos; documentar recomendación de cierre tras revisión humana.
