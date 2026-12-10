@@ -66,3 +66,11 @@
 - La consola GA4 se inspecciona solo en lectura para retención, reset de actividad, Signals, personalización y datos de usuario. No activar la Landing, guardar cambios de cuenta ni usar el ID real.
 - Mantener la web de eliminación informativa; el correo se presenta como contacto ARCO sujeto al procedimiento y no como confirmación de identidad ni inicio de los 7 días.
 - Ejecutar solo las pruebas afectadas y controles indicados en L21-T-004. Extender de forma fechada y limitada la excepción de gobernanza para el commit y PR #15; no hacer merge ni deployment.
+
+### DARA-LANDING-CLOSE-001 — consolidación local de dependencias (2026-12-09)
+
+- Base: `origin/main` `8ca9450e771f0eb34ca5ff7a998b5a536f13cf69`; conservar el checkout principal sin modificaciones.
+- Alcance limitado a herramientas de desarrollo: Vite, `@vitejs/plugin-react`, TypeScript y lockfile; no alterar producto, Analytics ni dependencias fuera de lo necesario.
+- Resolver los pares incompatibles de PR #6/#12/#22 sin desactivar controles; considerar el parche vigente compatible de Plugin React para Vite 8.4.
+- Reproducir la instalación con `npm ci`; correr controles de calidad, pruebas y auditoría local; registrar ambiente y límites.
+- Producir commit únicamente local y patch verificable desde la base, con manifiesto SHA-256. No push, PR, merge, despliegue, cambio Vercel o activación GA4/GTM.
